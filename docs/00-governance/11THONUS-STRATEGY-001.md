@@ -1,0 +1,54 @@
+# 11THONUS-STRATEGY-001 — Strategic repositioning working record
+
+Date: 2026-12-27
+Status: Living strategic discussion; Founder directions recorded below; not implementation authority.
+Baseline: main at ebcc5d06771f69cf4f8001948e10646f451a83ab.
+Scope: documentation only. Development remains on hold. No code, deployment, migration, integration or programme restart authorised.
+
+## Founder direction (27 December 2026)
+
+- Reposition 11thONUS from a primarily standalone product towards reusable loyalty infrastructure, retaining independent business and customer experiences and commercial independence.
+- Expose reusable capabilities to PEWA and other menus, platforms, websites and applications. PEWA is close to launch and must not depend on this work; integration is a later-phase opportunity.
+- Businesses adopting 11thONUS through PEWA incur separate 11thONUS consumption units. Exact charging and settlement rules remain open.
+- Reevaluate the technology stack for reuse; Firebase dependencies are progressively being removed, not assumed eliminated.
+- Review documentation progressively; preserve existing accepted engineering and historical decisions pending formal reconciliation.
+- Integrated customers do not need a separate 11thONUS account. Their relationship remains with PEWA or the respective distributor; 11thONUS supports the loyalty experience in the background.
+- Co-branding is the standard integration model.
+- A business should be able to operate the same loyalty programme across multiple authorised channels.
+
+Founder evidence (verbatim excerpts from discussion):
+> Individuals experiencing 11thONUS through PEWA know PEWA as the one whom they have a relationship. No need of 11thONUS account. 11thONUS works in the background to support the loyalty experience. So no need for an 11thONUS account for the PEWA user or similar distributors
+
+> I agree on co-branding as the standard integration model,
+> also agreed that a business should be able to operate the same loyalty programme across multiple authorised channels.
+
+## Existing foundations to preserve
+
+Fixed 10+1 mechanism, business-defined qualifying items, verification, verified units, cycles, reward issuance, redemption and trust. See [qualifying-item Founder decision](decisions/evidence/FD-REWARD-QUALIFYING-ITEM-001-founder-decision-2026-09-18.md). Existing PostgreSQL transactional engine is a reuse candidate, not a newly approved stack. No existing decision is superseded by this working record.
+
+## Technical Lead proposals — not yet approved specifications
+
+- One authoritative loyalty engine consumed by standalone and integrated experiences.
+- Logical separation of core loyalty, platform identity/commercial services, integration interfaces and distribution experiences; no decision to split into microservices.
+- Host-owned catalogue and customer relationship; 11thONUS-owned loyalty rules and records. External item references rather than duplicated catalogue management.
+- Integration models: standalone, embedded, connected POS/systems and native platform integration.
+- Partner-scoped opaque customer identifiers and authorised business/channel mappings; no automatic cross-partner identity matching or account creation. Cross-channel recognition requires a safe mechanism, still to be decided.
+- Direct or partner-mediated billing, wholesale and revenue-sharing are options only; white-label is not approved.
+
+## Open discussion sequence
+
+1. Identity and business/channel mapping: how a business is recognised across channels; how a customer is recognised without a separate account; consent, privacy, account recovery, partner exit.
+2. Commercial architecture: consumption event, payer, settlement, partner arrangements, refunds and reconciliation.
+3. Integration and trust: API boundaries, transaction evidence, idempotency, verification and redemption; accepted orders are not automatically proof of purchase.
+4. Technology assessment: current Firebase dependencies, transactional engine reuse, authentication, hosting, recovery and operational costs.
+5. Documentation and programme reconciliation: map affected Constitution, PRD, TRD, decision register and traceability records; apply formal decision workflow and amendments before implementation.
+
+## Portfolio boundary
+
+PEWA launch continues independently. Possible non-food offerings expansion is a separate strategic workstream, not an approved PEWA engineering assignment. No cross-project implementation is authorised.
+
+## Governance and continuity
+
+This record captures Founder direction and discussion proposals separately. It does not amend the Constitution or replace the decision register. Follow [decision governance workflow](decision-governance-workflow.md) and [decision update procedure](decision-update-procedure.md) for formal reconciliation, including change log, affected documents and required review. Maintain this working record progressively as discussion advances.
+
+Documentation-only starting-point receipt: remote main checked via GitHub API; exact baseline above; repository AGENTS.md and decision governance workflow consulted. Local worktrees and runtime not inspected; no application changes or preview involved. No engineering START-01 pass claimed. Next owner: Technical Lead with Founder, identity and channel discussion. No coding agent assignment.
