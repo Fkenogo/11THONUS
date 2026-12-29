@@ -4825,3 +4825,7 @@ Requirement-ID renumbering (FR-RP/OP collisions remain); Decision Register; Trac
 - **Date:** 16 July 2026
 - **Performed by:** Claude (AI agent)
 - **Action:** Full-suite audit (35 documents); 9 reports created in `AUDIT_REPORTS_2026-07-16/`; verdict "Not ready for freeze"; 4 P0, 10 P1, 8 P2, 10 P3 findings, ~45 external dependencies catalogued. **No source documents modified.**
+
+
+## 2026-12-29 — 11THONUS-REALIGN-001 / R01
+Founder explicitly approved D-01 and D-02, documentation only, engineering remains on hold. DEC-GOV-012 and DEC-LOY-019 recorded; Constitution v1.2 amendment candidate revises Articles 1–4 and Pillar One. DEC-LOY-008 superseded; DEC-LOY-002 restriction on outstanding rewards alongside further earning is superseded to that extent only. New earning is independent of redemption subject to commercial admission. Historical text remains evidence, not current direction where conflicting. PRD/TRD/RTM, canonical reference body, documentation index and programme reconciliation remain pending; no implementation authority. Changes classified Major / Constitutional amendment. Register and Constitution commits f0c3a8c09270ba34e801d218abb13bb4097804fc and 016aaf0ddea616594a39d2d5fc41cfd41a8e76ea. PR #320 remains unmerged.
