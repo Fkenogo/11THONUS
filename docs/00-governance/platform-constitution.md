@@ -1,8 +1,8 @@
 > **Title:** 11thONUS Platform Constitution  
-> **Version:** 1.1 · **Status:** Foundational Governance Document · **Classification:** Governing  
+> **Version:** 1.2 · **Status:** Foundational Governance Document · **Classification:** Governing  
 > **Governing document:** — (highest platform governance document)  
 > **Source-of-truth path:** `docs/00-governance/platform-constitution.md`  
-> **Last controlled update:** 2026-07-16 (Phase 3B — Part VII amended per DEC-GOV-001, Founder-approved; see Amendment Record in Part VII)
+> **Last controlled update:** 2026-12-29 (DEC-GOV-012; Founder D-01; amendment candidate pending merge)
 
 # 11thONUS Platform Constitution
 
@@ -40,40 +40,29 @@ Where conflicts exist, this Constitution shall prevail unless formally amended.
 
 ## Article 1 — Who We Are
 
-11thONUS is a **Customer-Verified Loyalty Platform**.
+11thONUS is an independent, customer-verified loyalty infrastructure platform that enables businesses to acquire and retain customers through transparent, trusted and performance-based rewards.
 
-It enables businesses to recognise loyal customers through transparent, customer-verified Reward Programs that strengthen long-term relationships rather than encourage short-term discounting.
-
-The platform is designed to evolve into the broader **Verified Commerce™** ecosystem while preserving its foundational principles.
+Its capabilities are delivered through its own business and customer experiences and through authorised third-party platforms, applications and distribution partners.
 
 ---
 
 ## Article 2 — Why We Exist
 
-Businesses thrive because customers return.
+Businesses grow when customers return and when people recommend their products and services.
 
-Customers return because relationships are built on trust.
-
-11thONUS exists to help businesses recognise and strengthen that trust through simple, transparent and meaningful loyalty experiences.
-
-The platform exists to help businesses say:
-
-> **"This one's on us."**
-> 
-
-with confidence.
+11thONUS exists to help businesses recognise and reward both contributions through simple, transparent and accountable loyalty experiences.
 
 ---
 
 ## Article 3 — Our Mission
 
-To strengthen customer-business relationships through trusted loyalty experiences that are simple to understand, fair to everyone and rewarding for both businesses and customers.
+To help businesses acquire and retain customers through trusted loyalty experiences that are accessible, reusable and rewarding for all participants.
 
 ---
 
 ## Article 4 — Our Vision
 
-To become Africa's most trusted platform for verified customer relationships by expanding from Verified Loyalty into the broader Verified Commerce™ ecosystem.
+To become Africa's leading trusted loyalty infrastructure platform, connecting businesses, customers, referrers and distribution partners while progressively expanding into the broader Verified Commerce ecosystem.
 
 ---
 
@@ -150,9 +139,9 @@ Every feature introduced into the platform must strengthen at least one of these
 
 ## Pillar One — Loyalty
 
-Reward customers for returning.
+Recognise and reward repeat purchases and authorised referrals that generate genuine commercial activity.
 
-Encourage lasting relationships rather than one-time promotions.
+Encourage enduring business relationships rather than short-term discounting.
 
 ---
 
@@ -343,6 +332,8 @@ Amendments to this Constitution are deliberate, documented, versioned and backwa
 | # | Date | Change | Authority | Version |
 |---|---|---|---|---|
 | 1 | 2026-07-16 | Part VII hierarchy replaced with the list above (adopted from TRD Chapter 23 §23.3): removed **Vision & Product Strategy** — no such document will be authored — and added **Decision Register** and **Implementation Change Log**. Preamble reference to Vision & Product Strategy also removed. | DEC-GOV-001 (Founder-approved, Kenogo) | 1.0 → 1.1 |
+
+| 2 | 2026-12-29 | Articles 1–4 and Pillar One revised for independent loyalty infrastructure, acquisition and distribution. | DEC-GOV-012 / Founder D-01 | 1.1 → 1.2 |
 
 ---
 
