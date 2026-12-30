@@ -2,9 +2,9 @@
 > **Version:** 1.0 · **Status:** Draft for review (pre-freeze) · **Classification:** Authoritative Product  
 > **Governing document:** 11thONUS Platform Constitution  
 > **Source-of-truth path:** `docs/01-product/prd/03-business-registration.md`  
-> **Last controlled update:** 2026-12-30 (R02-D02 / DEC-ID-008 — Founder-approved business identity and distributor participation; documentation only). Prior: 2026-12-30 (11THONUS-REALIGN-001 / R02 candidate; documentation only). Prior: 2026-07-16 (Phase 2 — relocated and renamed; metadata block added)
+> **Last controlled update:** 2026-12-30 (R02-D04 / DEC-SUB-015 — distributor commercial arrangements and fixed three-unit trial; documentation only). Prior: 2026-12-30 (R02-D02 / DEC-ID-008 — Founder-approved business identity and distributor participation; documentation only). Prior: 2026-12-30 (11THONUS-REALIGN-001 / R02 candidate; documentation only). Prior: 2026-07-16 (Phase 2 — relocated and renamed; metadata block added)
 
-> **R02-D02 — 2026-12-30. Approved (DEC-ID-008):** one permanent business identity independent of distributors, direct or authorised distributor-led adoption and multi-channel participation, business-owned Reward Programs and continuity of loyalty records on distributor change. No separate 11thONUS login solely for integrated adoption. DEC-BUS-ACT-001 canonical Platform Administrator activation, owner Terms acceptance, permissions, qualification and DEC-SUB-014 commercial admission remain. Distributor onboarding/enablement/request is not canonical activation. R03 must resolve business identity matching, authorisation, revocation and exit details. Commercial funding/settlement remain R02-D04. Documentation only; no engineering authority.
+> **R02-D02 — 2026-12-30. Approved (DEC-ID-008):** one permanent business identity independent of distributors, direct or authorised distributor-led adoption and multi-channel participation, business-owned Reward Programs and continuity of loyalty records on distributor change. No separate 11thONUS login solely for integrated adoption. DEC-BUS-ACT-001 canonical Platform Administrator activation, owner Terms acceptance, permissions, qualification and DEC-SUB-014 commercial admission remain. Distributor onboarding/enablement/request is not canonical activation. R03 must resolve business identity matching, authorisation, revocation and exit details. DEC-SUB-015 approves direct and distributor-managed commercial relationships, fixed three-unit trial and business-level consumption authority; specific partner agreements and funding/settlement mechanics remain open. Documentation only; no engineering authority.
 
 
 # 11thONUS
@@ -19,7 +19,7 @@
 
 # 1\. Purpose
 
-This section defines how businesses join the 11thONUS ecosystem, become verified subscribers, configure their loyalty program and prepare their staff before serving customers.
+This section defines how businesses join the 11thONUS ecosystem, become verified participating businesses, configure their loyalty program and prepare their staff before serving customers.
 
 The onboarding experience must be extremely simple.
 
@@ -73,13 +73,11 @@ Awaiting platform verification where applicable.
 
 ## Trial
 
-Business may begin operating under trial rules.
+Business may begin operating under the standard exactly-three-commercial-unit trial and existing admission rules (DEC-SUB-015).
 
 ## Active
 
-Subscription valid.
-
-Business fully operational.
+Business fully operational subject to separate commercial standing and capacity; lifecycle status is not commercial standing.
 
 ## Suspended
 
@@ -87,9 +85,7 @@ Business access restricted.
 
 ## Expired
 
-Subscription ended.
-
-Operational features disabled.
+Business lifecycle expired under existing governed transitions; commercial restriction is separately governed and earned rewards remain protected.
 
 ## Closed
 
@@ -129,7 +125,7 @@ Business contact information.
 
 ## Step 4
 
-Select subscription plan.
+Establish the direct or authorised distributor-managed commercial relationship and governed commercial standing; no subscription tier selection.
 
 ## Step 5
 
@@ -167,7 +163,7 @@ Business Phone
 
 Owner
 
-Subscription Plan
+Commercial Relationship and Standing
 
 Business Address
 
@@ -233,99 +229,21 @@ Categories are primarily used for reporting and discovery.
 
 They shall not restrict Reward Programs.
 
-# 8\. Subscription Philosophy
+# 8\. Commercial Philosophy
 
-Businesses subscribe to access the customer-verified loyalty platform.
+11thONUS is consumption-based and commercially independent (DEC-SUB-014 / DEC-SUB-015). Each completed ten-verified-unit earning circle consumes one commercial unit at USD 2 equivalent; redemption itself does not charge another unit. Business-level commercial records remain authoritative in 11thONUS.
 
-Subscription pricing is based primarily on platform capacity rather than transaction volume.
+# 9\. Commercial Relationships
 
-This makes pricing predictable for SMEs.
+Direct business payment or authorised distributor-managed collection, funding and settlement may support participation. Distributor-specific commercial terms, funding attribution, reconciliation and exit mechanics require separately approved arrangements and R03 design. No wholesale, commission, pooled credit, discount, credit limit or pricing decision is introduced. Existing subscription tiers are deferred.
 
-# 9\. Subscription Plans
+# 10\. Commercial Capacity
 
-The initial structure should remain simple.
+Usable commercial capacity, net of admitted commitments, governs new earning-circle admission. Existing active circles may finish under the grace rule. Preserve qualifying purchases held pending admission under existing policy; commercial restriction cannot cancel earned rewards, bar legitimate redemption or erase loyalty history. Integrated channels must not duplicate consumption or commercial capacity.
 
-## Starter
+# 11\. Standard Trial Allowance
 
-Designed for micro and small businesses.
-
-Includes
-
-Up to 10 active Reward Programs
-
-Limited staff accounts
-
-Single branch
-
-Basic reporting
-
-## Growth
-
-Designed for growing SMEs.
-
-Includes
-
-Up to 20 active products
-
-Additional staff
-
-Enhanced reporting
-
-Additional permissions
-
-## Professional
-
-Designed for larger businesses.
-
-Includes
-
-More than 20 products
-
-Future multi-branch support
-
-Advanced reporting
-
-API readiness
-
-Priority support
-
-The exact commercial pricing will be documented separately.
-
-# 10\. Product Limits
-
-Subscription plans shall limit:
-
-- active Reward Programs;
-- staff accounts;
-- branches;
-- advanced reporting;
-- exports;
-- promotional capabilities;
-- integrations.
-
-The platform shall never limit:
-
-- customers;
-- purchase recording;
-- customer verification.
-
-Businesses should never feel punished for growing customer loyalty.
-
-# 11\. Trial Period
-
-The MVP should support a trial.
-
-Possible example
-
-30 Days
-
-or
-
-100 Verified Purchases
-
-whichever occurs first.
-
-Commercial rules will be finalised separately.
+An eligible business receives exactly **3 free commercial units** under the standard trial (DEC-SUB-015), corresponding to three completed earning circles, not three purchases, three redemptions, 30 days or a discretionary 3–5 range. Existing canonical activation and auditable administration remain; no automatic repeat grant, additional standard unit, new lifetime cap or separately governed complimentary allowance is inferred. Historical grants and ledger records are not retrospectively rewritten.
 
 # 12\. Onboarding Checklist
 
@@ -333,7 +251,7 @@ Every business should complete:
 
 ✓ Business Profile
 
-✓ Subscription
+✓ Commercial relationship and standing
 
 ✓ First Reward Program
 
@@ -381,7 +299,7 @@ Today's Rewards
 
 Staff Activity
 
-Subscription Status
+Commercial Standing
 
 # 14\. Reward Program Creation
 
@@ -555,21 +473,9 @@ Business Sees Verified Progress
 
 This creates confidence.
 
-# 22\. Subscription Upgrades
+# 22\. Commercial service and settlement
 
-Businesses may upgrade at any time.
-
-Upgrades should apply immediately.
-
-Downgrades
-
-Should only occur
-
-if business configuration remains within the lower plan limits.
-
-Otherwise
-
-the owner should resolve the excess before downgrade.
+Businesses may fund and settle commercial consumption directly or via an authorised distributor under approved arrangements. The existing auditable commercial administration, standing, admission and reward-protection rules apply. Subscription upgrades/downgrades are deferred; no tiers govern this commercial model.
 
 # 23\. Business Verification
 
@@ -643,7 +549,7 @@ Every business shall have one primary owner; distributor relationships do not tr
 
 ## FR-BO-003
 
-Businesses shall select a subscription plan.
+Businesses shall establish a direct or authorised distributor-managed commercial relationship with exactly 3 standard trial units where eligible.
 
 ## FR-BO-004
 
@@ -663,7 +569,7 @@ Businesses shall view onboarding progress.
 
 ## FR-BO-008
 
-Subscription limits shall prevent exceeding plan capacity.
+Usable commercial capacity shall govern new earning-circle admission, preserving active-circle grace and earned rewards.
 
 ## FR-BO-009
 
@@ -691,7 +597,7 @@ Businesses shall view customer verification history.
 
 ## FR-BO-015
 
-Businesses shall upgrade or downgrade subscriptions.
+Businesses shall be able to fund and settle commercial consumption under their authorised commercial relationship without subscription-tier selection.
 
 # 27\. Business Rules
 
@@ -701,9 +607,7 @@ Every business requires one active owner; a distributor relationship alone confe
 
 BR-028
 
-Businesses subscribe to the platform.
-
-Customers do not.
+Businesses are commercial customers under the consumption-first model, directly or through an authorised distributor; participants do not pay for basic participation.
 
 BR-029
 
@@ -711,9 +615,7 @@ At least one Reward Program must exist before purchases can be recorded.
 
 BR-030
 
-Subscription plans limit platform capacity.
-
-Not customer participation.
+Usable business-level commercial capacity limits new earning-circle admission, not earned reward redemption or already-active-circle grace.
 
 BR-031
 
@@ -745,13 +647,13 @@ These will influence later commercial and technical design.
 
 ### 1\. Multiple Businesses
 
-Should one owner manage several businesses under one subscription account or should every business subscribe independently?
+How should an owner or authorised distributor view and reconcile commercial relationships for several distinct businesses?
 
 Recommendation (unapproved — open decision, see TRD23/Decision Register):
 
 One owner may manage multiple businesses.
 
-Each business has its own subscription.
+Each business retains its own authoritative commercial consumption and capacity records (DEC-SUB-015), independent of settlement presentation.
 
 This simplifies reporting and future franchising.
 
@@ -791,12 +693,12 @@ Approved when
 
 - Direct, distributor-led and multi-channel business onboarding preserve one business identity, programme ownership and loyalty records across authorised channels and distributor changes.
 - Distributor access is scoped to its authorised relationship; it cannot assume business ownership or bypass existing Platform Administrator activation and owner Terms acceptance. Exact lifecycle and revocation evidence follow R03.
-- Subscription workflow is defined.
-- Product limits are clear.
+- Direct or distributor-managed commercial relationship is defined, with distinct business-level capacity and no duplicate charging across channels.
+- Standard trial is exactly three commercial units; eligibility, admission and existing-circle grace are preserved. Detailed funding and settlement flows require R03 design.
 - Product creation is understood.
 - Staff invitation process is complete.
 - Dashboard objectives are defined.
-- Trial philosophy is defined.
+- Standard trial allowance and commercial admission boundaries are explicit.
 - Business lifecycle is complete.
 - Commercial responsibilities are documented.
 - Functional requirements are approved.

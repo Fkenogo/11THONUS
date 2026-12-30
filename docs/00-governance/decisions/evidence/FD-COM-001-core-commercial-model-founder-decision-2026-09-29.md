@@ -5,6 +5,8 @@
 > **Decision date:** 2026-09-29 · **Authority:** Founder · **Scope:** Core Phase 1 business monetisation model  
 > **Scope of this record:** Governance/documentation only. No application implementation, schema, migration, payment integration, Operator Console build or Experience Assembly is authorized by this record.
 
+> **Dated authority notice (2026-12-30, DEC-SUB-015 / R02-D04):** The standard trial is exactly **3 commercial units**, superseding the former discretionary 3–5 trial range/default clauses quoted in the historical decision/design below. Remaining DEC-SUB-014 principles are preserved. Direct and authorised distributor-managed commercial relationships are approved under DEC-SUB-015; specific agreements and technical reconciliation remain open. This document preserves its original dated evidence and implementation/design context, not current authority for the former trial range. No retrospective record rewrite or implementation authorised.
+
 # FD-COM-001 — 11thONUS Core Commercial Model (Founder Decision)
 
 ## 1. Status and provenance of this record

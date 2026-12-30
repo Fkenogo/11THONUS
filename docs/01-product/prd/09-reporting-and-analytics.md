@@ -2,9 +2,9 @@
 > **Version:** 1.0 · **Status:** Draft for review (pre-freeze) · **Classification:** Authoritative Product  
 > **Governing document:** 11thONUS Platform Constitution  
 > **Source-of-truth path:** `docs/01-product/prd/09-reporting-and-analytics.md`  
-> **Last controlled update:** 2026-12-30 (11THONUS-REALIGN-001 / R02 candidate; documentation only). Prior: 2026-07-16 (Phase 2 — relocated and renamed; metadata block added)
+> **Last controlled update:** 2026-12-30 (R02-D04 / DEC-SUB-015 — distributor commercial arrangements and fixed three-unit trial; documentation only). Prior: 2026-12-30 (11THONUS-REALIGN-001 / R02 candidate; documentation only). Prior: 2026-07-16 (Phase 2 — relocated and renamed; metadata block added)
 
-> **R02 realignment candidate — 2026-12-30.** **Approved:** customer experience distinguishes pending purchases, current earning progress and all available rewards. Business reporting distinguishes completed earning circles/commercial consumption from redeemed rewards. Aggregate the same programme across authorised channels without duplicate counts; retain business/programme separation. **Candidate:** authorised distributor reports show only scoped channel/business activity, consumption and reconciliation; commercial settlement reports and cross-channel customer visibility depend on approved permissions and commercial terms. This is documentation only, under DEC-GOV-012 / DEC-LOY-019 and the [strategic record](../../00-governance/11THONUS-STRATEGY-001.md). No engineering authority. Where historical text conflicts with these approved directions, the decisions govern.
+> **R02 realignment candidate — 2026-12-30.** **Approved:** customer experience distinguishes pending purchases, current earning progress and all available rewards. Business reporting distinguishes completed earning circles/commercial consumption from redeemed rewards. Aggregate the same programme across authorised channels without duplicate counts; retain business/programme separation. **Approved (DEC-SUB-015):** 11thONUS retains authoritative business-level consumption, capacity and reconciliation for direct and distributor-managed commercial relationships. **R03 design:** authorised distributor reports show only scoped channel/business activity, consumption and reconciliation; commercial settlement reports and cross-channel customer visibility depend on approved permissions and commercial terms. This is documentation only, under DEC-GOV-012 / DEC-LOY-019 and the [strategic record](../../00-governance/11THONUS-STRATEGY-001.md). No engineering authority. Where historical text conflicts with these approved directions, the decisions govern.
 
 
 # 11thONUS
@@ -270,7 +270,7 @@ Average reward frequency
 
 Estimated program participation
 
-These figures are indicative and do not replace financial accounting.
+These figures are indicative and do not replace financial accounting. Commercial consumption, capacity, three-unit standard trial and settlement records must be distinguished from earned rewards and be attributable to the participating business; authorised distributor settlement views must reconcile to those records without double counting. Existing business owner/manager/staff/participant commercial visibility rules remain.
 
 ---
 

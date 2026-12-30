@@ -2,7 +2,7 @@
 > **Version:** 1.0 · **Status:** **SUPERSESSION-BOUND — commercial model superseded by `DEC-SUB-014`; subscription-first body retained as historical text pending a governed rewrite** · **Classification:** Authoritative Technical  
 > **Governing document:** 11thONUS Platform Constitution; PRD  
 > **Source-of-truth path:** `docs/02-technical/trd/17-subscription-and-billing.md`  
-> **Last controlled update:** 2026-09-29 — **supersession banner added** per `DEC-SUB-014` (`FD-COM-001`, Founder decision, 2026-09-29). Previously: 2026-07-16 (Phase 2 — relocated and renamed; metadata block added)
+> **Last controlled update:** 2026-12-30 (R02-D04 / DEC-SUB-015 — distributor commercial arrangements and fixed three-unit trial; documentation only). Prior: 2026-09-29 — **supersession banner added** per `DEC-SUB-014` (`FD-COM-001`, Founder decision, 2026-09-29). Previously: 2026-07-16 (Phase 2 — relocated and renamed; metadata block added)
 
 > ## ⚠ SUPERSESSION NOTICE — 2026-09-29 (`DEC-SUB-014` / `FD-COM-001`)
 >
@@ -20,7 +20,9 @@
 >
 > Note the current governed commercial price is the **USD 2 equivalent per commercial unit** (`DEC-SUB-014` §2). §17.9's plan-catalogue pricing is superseded; §17.10 does not itself fix a price, and no USD 1 equivalent exists in canonical Product Truth.
 >
-> **Governed replacements, for reference:** trial = **3–5 commercial units** (range, no universal 5 default); commercial capacity governs whether **new** Loyalty Cycles may start (blocked when usable capacity is exhausted) and must not be reinterpreted as cancelling existing loyalty state; **grace** lets already-active Circles finish and creates no capacity for new Cycles; **negative credit** is recoverable with **no maximum negative balance and no hard negative floor** established; commercial restriction must never cancel an earned Reward, prevent legitimate redemption of an already-earned Reward, or destroy loyalty history.
+> **Governed replacements, for reference:** standard trial = **exactly 3 commercial units** (DEC-SUB-015 / R02-D04 supersedes the former discretionary 3–5 range); commercial capacity governs whether **new** Loyalty Cycles may start (blocked when usable capacity is exhausted) and must not be reinterpreted as cancelling existing loyalty state; **grace** lets already-active Circles finish and creates no capacity for new Cycles; **negative credit** is recoverable with **no maximum negative balance and no hard negative floor** established; commercial restriction must never cancel an earned Reward, prevent legitimate redemption of an already-earned Reward, or destroy loyalty history.
+>
+> **R02-D04 amendment (2026-12-30, DEC-SUB-015):** direct and authorised distributor-managed commercial relationships are approved; business-level consumption, capacity and reconciliation remain authoritative in 11thONUS. No new commission, wholesale pricing, settlement cadence or payment integration is approved. Technical design and implementation parity remain R03/R04 work.
 >
 > **Required next action:** a governed rewrite of this chapter for the consumption-first model, under a **separate** implementation/design authorization. No implementation is authorized by `DEC-SUB-014`.
 

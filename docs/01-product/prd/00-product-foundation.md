@@ -2,7 +2,7 @@
 > **Version:** 1.0 · **Status:** Draft for review (pre-freeze) · **Classification:** Authoritative Product  
 > **Governing document:** 11thONUS Platform Constitution  
 > **Source-of-truth path:** `docs/01-product/prd/00-product-foundation.md`  
-> **Last controlled update:** 2026-12-30 (R02-D03 / DEC-LOY-020 — Founder-approved individual and organisational referral participation; documentation only). Prior: 2026-12-30 (R02-D02 / DEC-ID-008 — Founder-approved business identity and distributor participation; documentation only). Prior: 2026-12-30 (R02-D01 / DEC-ID-007 — Founder-approved product identity direction; documentation only). Prior: 2026-12-30 (11THONUS-REALIGN-001 / R02 candidate; documentation only). Prior: 2026-07-16 (Phase 3B — §14.3 corrected per DEC-LOY-010: individual rejection confirmed)
+> **Last controlled update:** 2026-12-30 (R02-D04 / DEC-SUB-015 — distributor commercial arrangements and fixed three-unit trial; documentation only). Prior: 2026-12-30 (R02-D03 / DEC-LOY-020 — Founder-approved individual and organisational referral participation; documentation only). Prior: 2026-12-30 (R02-D02 / DEC-ID-008 — Founder-approved business identity and distributor participation; documentation only). Prior: 2026-12-30 (R02-D01 / DEC-ID-007 — Founder-approved product identity direction; documentation only). Prior: 2026-12-30 (11THONUS-REALIGN-001 / R02 candidate; documentation only). Prior: 2026-07-16 (Phase 3B — §14.3 corrected per DEC-LOY-010: individual rejection confirmed)
 
 > **R02 realignment candidate — 2026-12-30.** **Approved:** standalone and co-branded integrated experiences use the same loyalty rules, programme across authorised channels, no mandatory integrated customer account; PEWA launch is independent. **Approved (DEC-LOY-020):** individual and organisational code holders may earn from personal, shared or referred qualifying purchases where their programme permits, using the same customer-verified 10+1 engine. Organisations own their code independently of employee accounts; authorised representative mechanics require R03 design. **Approved (DEC-ID-008):** one permanent business identity with direct, distributor-led and multi-channel adoption, business-owned programmes and continuity on distributor change. **Candidate:** detailed distributor authorisation and organisational beneficiary representation/attribution workflows require resolution; technology reassessment is deferred to R03/R04. Existing MVP boundary describes the historical release, not permission to implement the expanded scope. This is documentation only, under DEC-GOV-012 / DEC-LOY-019 and the [strategic record](../../00-governance/11THONUS-STRATEGY-001.md). No engineering authority. Where historical text conflicts with these approved directions, the decisions govern.
 
@@ -859,11 +859,11 @@ Consumers should not pay a subscription to join the basic loyalty ecosystem.
 
 ## 18.2 Consumption-first commercial model
 
-DEC-SUB-014 / FD-COM-001 governs: USD 2 equivalent per completed earning circle, trial allowance 3–5, capacity admission for new circles, grace for already-active circles, earned-reward protection and auditable manual settlement. Redemption carries no consumption charge. Existing effective-dated local price rules remain in force.
+DEC-SUB-014 / FD-COM-001 as amended by DEC-SUB-015 governs: USD 2 equivalent per completed earning circle, exactly 3 free commercial units as the standard trial, capacity admission for new circles, grace for already-active circles, earned-reward protection and auditable manual settlement. Redemption carries no consumption charge. Existing effective-dated local price rules remain in force.
 
 ## 18.3 Distributor commercial relationship
 
-A business may participate directly or through an authorised distributor; 11thONUS remains commercially independent. Distributor-mediated billing, direct billing and wholesale arrangements are candidates, not approved settlement or pricing policy. No new pooled credits, commission, discount, trial allowance or PEWA launch dependency is authorised. Historical subscription tiers are superseded by DEC-SUB-014; no new tiers are selected.
+A business may maintain a direct or authorised distributor-managed commercial relationship; 11thONUS remains commercially independent with authoritative business-level consumption, capacity and reconciliation (DEC-SUB-015). Distributors may manage collection, funding and settlement under separately approved arrangements; no new pooled credits, commission, discount, wholesale price, unsecured credit or PEWA launch dependency is authorised. Standard trial is fixed at three units; historical subscription tiers remain deferred.
 
 ## 18.4 Possible Future Revenue Streams
 
@@ -1160,7 +1160,7 @@ The following decisions are approved for the current product direction:
 | PD-001 | The customer-facing brand is 11thONUS.                                                |
 | PD-002 | The initial launch market is Burundi.                                                 |
 | PD-003 | Rwanda, Uganda and Kenya are the first planned expansion markets.                     |
-| PD-004 | Businesses are the primary paying customers under the consumption-first model.                                                |
+| PD-004 | Businesses are the primary commercial customers under the consumption-first model, with direct or authorised distributor-managed relationships.                                                |
 | PD-005 | Consumers do not pay for basic participation.                                         |
 | PD-006 | The launch mechanic is ten verified paid units followed by one eligible On Us unit.   |
 | PD-007 | Businesses define their own eligible products and services.                           |
@@ -1175,7 +1175,7 @@ The following decisions are approved for the current product direction:
 | PD-016 | Approved purchases become locked and auditable.                                       |
 | PD-017 | Corrections occur through reversal and replacement, not deletion.                     |
 | PD-018 | The loyalty ledger is the source of truth.                                            |
-| PD-019 | Consumption-first commercial model applies; tier selection is deferred.     |
+| PD-019 | Consumption-first commercial model applies; standard trial is exactly 3 commercial units and tier selection is deferred.     |
 | PD-020 | Historical Firebase direction; target technology remains under reassessment, not selected.                           |
 | PD-021 | The product will launch as a mobile-first PWA.                                        |
 | PD-022 | Fraud controls must flag unusual activity without blocking legitimate bulk purchases. |
