@@ -573,6 +573,22 @@ The architecture shall support future Reward Lifecycle states without redesign.
 
 The architecture shall support future Verified Commerce capabilities.
 
+### FR-RP-013
+
+**Single eligible referral attribution** (DEC-LOY-020; DEC-LOY-007; DEC-PROD-002; DEC-LOY-019). Shared or referred sales may earn only when the applicable programme version permits attribution to the eligible beneficiary and the qualifying sale is verified and admitted. A referral or booking alone does not earn. A disputed or ambiguous attribution shall not create duplicate credit or speculative progress.
+
+**Candidate acceptance (not executed; Q-02/Q-03/Q-05/Q-08):** Booking without verified sale earns nothing; competing attribution cannot create duplicate progress; eligible verified/admitted sale uses the governed programme and beneficiary.
+
+**Deferred design:** Exact eligible event, attribution-conflict winner, cancellation/reversal and beneficiary choice pending R03/Founder only if additional policy needed.
+
+### FR-RP-014
+
+**No duplicate cross-channel progress or consumption** (DEC-ID-008; DEC-LOY-019; DEC-LOY-020; DEC-LOY-021; DEC-SUB-014; DEC-SUB-015). An authorised multi-channel programme retains one programme identity. A qualifying verified and admitted contribution shall be counted once for the eligible beneficiary, programme and qualifying item; a completed Circle shall consume commercial capacity once, independently of redemption. Repeated or cross-channel submissions shall not duplicate progress, rewards or consumption.
+
+**Candidate acceptance (not executed; Q-02/Q-05/Q-07/Q-08):** Same qualifying sale replayed across authorised channels cannot earn or charge twice; distinct item streams remain separate and redemption does not debit capacity.
+
+**Deferred design:** Deduplication, race handling, whole-record hold/grace and precise overflow allocation remain gated; no new partial admission or physical design approved.
+
 # 26\. Business Rules
 
 | Rule ID | Rule                                                                                                   |

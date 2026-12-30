@@ -599,6 +599,22 @@ Businesses shall view customer verification history.
 
 Businesses shall be able to fund and settle commercial consumption under their authorised commercial relationship without subscription-tier selection.
 
+## FR-BO-016
+
+**Scoped distributor participation** (DEC-ID-008; DEC-BUS-ACT-001; DEC-SUB-015). Distributor participation shall be limited to authorised business/channel functions and separately authorised commercial arrangements. It shall not grant business owner, staff or platform administrator privileges, access to unrelated data, or canonical business activation authority. Absent or revoked authorisation shall deny new actions outside valid scope.
+
+**Candidate acceptance (not executed; Q-03/Q-05):** Cross-business attempt, revoked relationship and attempted canonical activation by distributor are denied; owner Terms and Platform Administrator activation retained.
+
+**Deferred design:** Exact scope evidence, revocation and in-flight handling pending R03; commercial terms and settlement mechanics separately governed.
+
+## FR-BO-017
+
+**Continuity after distributor change** (DEC-ID-008; DEC-SUB-015). Changing, revoking or ending a distributor relationship shall preserve the business's permanent identity, business-owned Reward Programs, loyalty and commercial history and earned reward obligations. It shall not automatically transfer ownership or create a duplicate programme or identity.
+
+**Candidate acceptance (not executed; Q-03/Q-05/Q-08):** Distributor exit/change maintains IDs, existing programme ownership, historical records and earned rewards; no automatic ownership transfer.
+
+**Deferred design:** Exit obligations, outstanding funding/settlement and in-flight mechanics remain separately governed; no new liability policy.
+
 # 27\. Business Rules
 
 BR-027

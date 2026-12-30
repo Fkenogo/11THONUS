@@ -657,6 +657,30 @@ Disputed
 
 Redeemed
 
+## FR-CI-015
+
+**Ambiguous telephone recognition** (DEC-ID-007; DEC-IDENTITY-001). Telephone is the primary matching reference, not proof of ownership. A recycled, shared, changed or ambiguous number shall not by itself create a duplicate identity, transfer protected access or earned progress, disclose protected data or merge identities. Unresolved identity matching shall fail closed for the affected protected action; ordinary participation does not require mandatory telephone verification.
+
+**Candidate acceptance (not executed; Q-03/Q-05):** Recycled/shared-number and conflicting partner assertion examples deny protected access/transfer and preserve existing identity, code and progress; confirmed linking preserves the same ID. No new mandatory OTP.
+
+**Deferred design:** Normalisation, linking, recovery, conflict resolution and exact evidence pending R03; DEC-ID-004 staff lookup remains open.
+
+## FR-CI-016
+
+**Organisation-owned loyalty identity** (DEC-ID-007; DEC-LOY-020). An individual or an organisation may own one permanent loyalty identity and reusable code. The organisation's identity and code belong to the organisation, not to an employee's telephone or personal account.
+
+**Candidate acceptance (not executed; Q-03/Q-05):** Organisation and individual keep separate IDs/codes; changing representative or personal phone cannot replace organisation identity or erase its history.
+
+**Deferred design:** Organisation recognition evidence and identity linking design pending R03.
+
+## FR-CI-017
+
+**Organisational representative authority** (DEC-LOY-020; DEC-ID-007). An organisation acts through individually accountable representatives within explicitly authorised scope; an absent, expired or revoked authority shall not permit new protected actions on behalf of the organisation. Sharing a code does not grant access, representation or verification authority.
+
+**Candidate acceptance (not executed; Q-03/Q-05):** Unauthorised/revoked representative cannot initiate a new protected action; authorised representative action remains attributable to actor and beneficiary; historical activity preserved.
+
+**Deferred design:** Exact grant, revocation, timing, verification and conflict mechanics pending R03; no delegation of personal verification.
+
 # 27\. Business Rules
 
 BR-017

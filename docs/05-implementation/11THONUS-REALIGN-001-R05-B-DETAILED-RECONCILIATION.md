@@ -1,3 +1,5 @@
+> **R05-C-CORR-001 (2026-12-30):** The R05-B 934-record and work-package receipts below describe the reviewed parent, not the corrected count. [Correction candidate](11THONUS-REALIGN-001-R05-C-CORR-001.md) addresses four independent review findings; 934 original requirement IDs/statuses retained, seven new candidate safeguards, 941 total. Independent exact-head delta review pending; engineering/qualification/merge HOLD.
+
 # 11THONUS-REALIGN-001 — R05-B detailed reconciliation
 
 30 December 2026 · Technical Lead · **DOCUMENTATION CANDIDATE — INDEPENDENT REVIEW PENDING — ENGINEERING HOLD**

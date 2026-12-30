@@ -63,7 +63,7 @@ Founder explicitly approved D-01 and D-02, documentation only, engineering remai
 3. Verified Units are immutable credits/reversals, always traceable to their originating Purchase Record — never a mutable balance. (TRD10 §10.11.1, DA-002/DA-003; Consolidation Audit §3.6)
 4. **Shared/referral loyalty number (DEC-LOY-020 / DEC-LOY-007):** individuals and organisations may own codes; personal, shared and referred qualifying purchases may be attributed to the entitled beneficiary where the applicable Reward Program permits, with one beneficiary per record and mandatory verification. An organisation acts through authorised accountable representatives; exact grants and evidence are R03 items. Knowing a number never grants account access or authentication; no personal delegation, automatic double credit or business/distributor verification bypass. (BR-006/BR-016/BR-021/BR-022)
 5. Commercial history is immutable; corrections occur through reversal/replacement events, never edits or deletions. (PD-016/PD-017; TAP-007; DAP-004)
-6. **Clients never write authoritative records** (Purchase Records, verification outcomes, Verified Units, Loyalty Cycles, rewards, redemptions, subscriptions, roles, rules, taxonomy, Trust Events) — trusted server processes only. (DAP-003; Consolidation Audit §19.2)
+6. **Clients never write authoritative records** (Purchase Records, verification outcomes, Verified Units, Loyalty Cycles, rewards, redemptions, commercial accounts/ledgers, roles, rules, taxonomy, Trust Events) — trusted server processes only. (DAP-003; Consolidation Audit §19.2)
 7. Every significant action is attributable (individual accounts; shared staff accounts prohibited) and recorded as a **Trust Event**. (BR-001/BR-002; PRD5 PVL-007; TRD10 §10.13)
 8. Review before restriction: unusual activity becomes visible for review; it is not automatically punished or blocked. (PRD8 OI-004/OI-005, BR-080)
 9. **Rejection is strictly individual:** there is no batch or multi-select rejection; every rejected Purchase Record records its own reason. (DEC-LOY-010, confirmed 16 July 2026; PRD0 §14.3; TRD23 §23.13)
@@ -88,10 +88,10 @@ Founder explicitly approved D-01 and D-02, documentation only, engineering remai
 Backend vocabulary (**engine, ledger, lifecycle, state machine, event, token**) must never appear in customer copy. (TRD23 §23.9; Consolidation Audit §3)
 Sources: Consolidation Audit §3; TRD23 §23.9; PRD4 §3 (official vocabulary).
 
-## 5. Domain Model (15 domains — final)
+## 5. Domain Model (15 domains — current logical ownership)
 
-Identity · Commerce Knowledge · Rules · Reward Programs · Purchase · Loyalty · Reward · Trust · Notification · Reporting · Search · Subscription · Integration · Administration · Intelligence (future).
-(TRD23 §23.7; Consolidation Audit §5.1; applied to TRD1-7 and TRD10 in Phase 1)
+Identity · Commerce Knowledge · Rules · Reward Programs · Purchase · Loyalty · Reward · Trust · Notification · Reporting · Search · Commercial · Integration · Administration · Intelligence (future).
+(TRD23 §23.7; DEC-SUB-014/015 supersede the earlier Subscription mandate; Consolidation Audit §5.1 is historical for that domain.)
 
 ## 6. Ownership Model
 
@@ -110,14 +110,14 @@ Identity · Commerce Knowledge · Rules · Reward Programs · Purchase · Loyalt
 | Search | Search projections, indexing, discovery, search analytics |
 | Commercial | Business commercial accounts, consumption units, distributor attribution, capacity reservations, settlement and audit; subscriptions are historical where incompatible. |
 | Integration | Provider adapters, webhooks, external requests, delivery responses |
-| Administration | Platform governance, support cases, feature flags, administrator access — **workflows and interfaces only; never the authoritative identity, subscription or commercial records** |
+| Administration | Platform governance, support cases, feature flags, administrator access — **workflows and interfaces only; never the authoritative identity or commercial records** |
 | Intelligence | Future models, recommendations, analytical intelligence |
 
-(TRD23 §23.7–23.8) Key clarifications: Identity — not Administration — owns the business record; Subscription — not Administration — owns billing records; Integration exclusively owns provider adapters; Trust Events ≠ administrative audit records ≠ security logs. (Consolidation Audit §5)
+(TRD23 §23.7–23.8) Key clarifications: Identity — not Administration — owns the business record; Commercial — not Administration — owns business commercial accounts, capacity, consumption and settlement records; Integration exclusively owns provider adapters; Trust Events ≠ administrative audit records ≠ security logs. (Consolidation Audit §5)
 
 ## 7. Canonical State Models
 
-(Consolidation Audit §7 — canonical state models approved as the suite-wide target. Phase 1 applied the confirmed corrections listed in the Phase 1 implementation report; remaining decision-gated cases stay open.)
+(Consolidation Audit §7 is the historical Phase 1 baseline. Current product rules prevail under DEC-LOY-019/021 and DEC-SUB-014/015. Stored-state lists below retain useful baseline semantics, not approval of a new physical model; explicitly historical subscription and payment-attempt lists are not current target states.)
 
 - **User:** pending · active · locked · suspended · closed · archived
 - **Business:** draft · pending_verification · trial · active · suspended · expired · closed · archived
@@ -128,8 +128,9 @@ Identity · Commerce Knowledge · Rules · Reward Programs · Purchase · Loyalt
 - **Loyalty Cycle (historical stored-state model, R03 reconciliation pending):** active · reward_available · reward_redeemed · closed. DEC-LOY-021 governs independent earning and entitlement; this list is not a target state-model choice.
 - **Reward:** available · redeemed · cancelled · expired (expiry not auto-enabled in MVP)
 - **Redemption:** completed · reversed
-- **Subscription:** draft · trial · active · past_due · grace_period · suspended · cancelled · expired · archived
-- **Payment attempt:** created · submitted · pending_customer_approval · confirmed · failed · timed_out · cancelled · reversed · refunded · requires_review
+- **Commercial (current logical requirements):** business-level usable capacity, reservation and grace, recoverable negative balance, auditable consumption and settlement, restriction/restoration without loss of earned rewards. Exact physical state model remains subject to R04 qualification.
+- **Subscription (historical only — tier-first model superseded):** draft · trial · active · past_due · grace_period · suspended · cancelled · expired · archived
+- **Payment attempt (historical provider workflow; no launch payment integration required or selected):** created · submitted · pending_customer_approval · confirmed · failed · timed_out · cancelled · reversed · refunded · requires_review
 - **Notification:** queued · processing · partially_delivered · delivered · failed · suppressed · cancelled
 - **Knowledge object:** draft · in_review · approved · published · retired · archived
 - **Rule version:** draft · approved · scheduled · active · superseded · suspended · retired
@@ -173,7 +174,7 @@ Lower-level documents may not contradict higher-level documents; where they conf
 
 > **Note (`DEC-LOY-016` / `FD-REWARD-QUALIFYING-ITEM-001`, 2026-09-18):** "governed launch taxonomy" (above) and "Reward Programs with fixed 10-unit threshold" together no longer imply that a Reward Program's qualifying item(s) must themselves be governed-taxonomy (Commerce Knowledge `standard_product`/`standard_service`) entries. A Business defines its own qualifying item(s) directly; the governed launch taxonomy remains authoritative for Industry/Business Category/Business Type and for optional product/service classification, but is not a Phase 1 qualification prerequisite. See [Decision Register `DEC-LOY-016`](decisions/decision-register.md) and its [evidence file](decisions/evidence/FD-REWARD-QUALIFYING-ITEM-001-founder-decision-2026-09-18.md).
 
-**Explicitly deferred (TRD22 §22.6):** wallet, gift cards, reward gifting/transfer, marketplace, nearby search and map discovery, AI recommendations, configurable thresholds, points/tiers, stacked rewards, auto-expiry, legacy promotions/referrals/birthday rewards (historical MVP exclusions; DEC-LOY-020 now approves shared-code referral participation at product level, not a new promotional engine or implementation restart), benchmarking, predictive analytics, franchises, multi-branch operation, public API, POS/CRM/accounting integrations, complete Kirundi/Swahili/Kinyarwanda translation (architecture-ready only), Experience Studio, Intelligence Studio.
+**Explicitly deferred (TRD22 §22.6):** wallet, gift cards, reward gifting/transfer, marketplace, nearby search and map discovery, AI recommendations, configurable thresholds, points/tiers, combined promotional reward stacking (not independent outstanding earned rewards permitted by DEC-LOY-021), auto-expiry, legacy promotions/referrals/birthday rewards (historical MVP exclusions; DEC-LOY-020 now approves shared-code referral participation at product level, not a new promotional engine or implementation restart), benchmarking, predictive analytics, franchises, multi-branch operation, public API, POS/CRM/accounting integrations, complete Kirundi/Swahili/Kinyarwanda translation (architecture-ready only), Experience Studio, Intelligence Studio.
 
 **Offline MVP boundary (TRD22 §22.33; TRD23 §23.19):** offline permits only cached app shell, safe cached QR, cached reference data, queued Purchase Record creation with visible sync status. Customer verification, rejection, disputes, redemption, payment and administration always require online confirmation. Unsynchronized records are non-authoritative.
 
