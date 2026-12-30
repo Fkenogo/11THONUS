@@ -4,6 +4,9 @@
 > **Source-of-truth path:** `docs/02-technical/trd/09-physical-and-integration-architecture.md`  
 > **Last controlled update:** 2026-07-16 (Phase 2 — relocated and renamed; metadata block added)
 
+> **R03 realignment notice (2026-12-30):** DEC-GOV-012, DEC-ID-007/008 and DEC-LOY-020 require authorised channels and common identity/programme authority. [R03 candidate](../11THONUS-REALIGN-001-R03-CAPABILITY-ARCHITECTURE.md) supplies a candidate command/query/event boundary; no partner implementation authorised.
+
+
 **11thONUS**
 
 **Technical Requirements Document**

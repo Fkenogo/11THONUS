@@ -4,6 +4,9 @@
 > **Source-of-truth path:** `docs/02-technical/trd/01-07-platform-architecture.md`  
 > **Last controlled update:** 2026-07-16 (Phase 2 — relocated and renamed; metadata block added)
 
+> **R03 realignment notice (2026-12-30):** DEC-GOV-012 expands the mandate to independent reusable loyalty infrastructure. [R03 candidate](../11THONUS-REALIGN-001-R03-CAPABILITY-ARCHITECTURE.md) proposes logical boundaries; prior standalone/Firebase-deployment assumptions are historical where incompatible. No new provider or technical freeze.
+
+
 **11thONUS**
 
 **Technical Requirements Document (TRD)**

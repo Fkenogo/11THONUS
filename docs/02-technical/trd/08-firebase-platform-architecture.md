@@ -4,6 +4,9 @@
 > **Source-of-truth path:** `docs/02-technical/trd/08-firebase-platform-architecture.md`  
 > **Last controlled update:** 2026-07-31 (`RES-005.2a-R1` — §8.7 reconciled: replaced its stale, duplicated BaseMetadata field list with an explicit normative cross-reference to TRD10 §10.5, eliminating a TRD-chapter-to-TRD-chapter conflict) · Previously: 2026-07-16 (Phase 2 — relocated and renamed; metadata block added)
 
+> **R03 realignment notice (2026-12-30):** Firebase-specific topology is historical baseline evidence, not the selected target. [R03 candidate](../11THONUS-REALIGN-001-R03-CAPABILITY-ARCHITECTURE.md) documents remaining source dependencies and R04 portability requirements. No removal or replacement implemented.
+
+
 **11thONUS**
 
 **Technical Requirements Document (TRD)**

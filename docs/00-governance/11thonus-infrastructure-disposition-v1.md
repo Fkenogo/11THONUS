@@ -5,6 +5,9 @@
 > **Last controlled update:** 2026-08-28 (created — MTAIP-001 11thONUS Alignment Closure)
 > **Preceding governance chain:** [MTAIP-001 Product Alignment Assessment](../05-implementation/reports/mtaip-001-product-alignment-assessment-11thonus-2026-08-28.md) → Founder review and disposition → this document
 
+> **R03 realignment notice (2026-12-30):** The original Firebase-native disposition remains historical Founder-accepted evidence; source now contains PostgreSQL and Firebase dependencies. [R03 capability architecture](../02-technical/11THONUS-REALIGN-001-R03-CAPABILITY-ARCHITECTURE.md) is a candidate, not a new infrastructure classification or provider selection. R04 qualification and governed Miledge disposition update required; engineering held.
+
+
 # 11thONUS Infrastructure Disposition — Version 1.0
 
 ## 1. Purpose and Status

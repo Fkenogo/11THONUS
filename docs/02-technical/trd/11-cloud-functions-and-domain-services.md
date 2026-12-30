@@ -4,6 +4,9 @@
 > **Source-of-truth path:** `docs/02-technical/trd/11-cloud-functions-and-domain-services.md`  
 > **Last controlled update:** 2026-08-07 (`F9B-DEC-001` — §11.35 error-category governance note added recording the Founder decision on Architecture Review Finding F9b: the governed error taxonomy remains the existing 14 categories, unchanged; non-idempotency identity conflicts continue to map to `VALIDATION_FAILED`, `IDEMPOTENCY_CONFLICT` stays reserved for genuine idempotency conflicts, no general `CONFLICT` category is introduced. Previously: 2026-07-16 (Phase 2 — relocated and renamed; metadata block added))
 
+> **R03 realignment notice (2026-12-30):** DEC-LOY-019 requires subsequent earning independent of redemption; earlier pending-until-redemption allocation is superseded. [R03 candidate](../11THONUS-REALIGN-001-R03-CAPABILITY-ARCHITECTURE.md) preserves verified-unit, commercial admission, permission and idempotency invariants while identifying adaptation; Firebase transport is not selected target.
+
+
 # 11thONUS
 
 # Technical Requirements Document

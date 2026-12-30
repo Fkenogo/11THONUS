@@ -4,6 +4,9 @@
 > **Source-of-truth path:** `docs/02-technical/trd/23-traceability-and-completion-review.md`  
 > **Last controlled update:** 2026-07-16 (Phase 4 — §23.25 assumptions A-001..015 renamed to AS-001..015 per DEC-GOV-006; §23.28 note added; no wording changed)
 
+> **R03 realignment notice (2026-12-30):** R02 Founder directions and [R03 candidate](../11THONUS-REALIGN-001-R03-CAPABILITY-ARCHITECTURE.md) require a renewed capability and qualification crosswalk before technical freeze; historical closure, status and implementation evidence remain but confer no restart authority. Full row-level reconciliation remains R05.
+
+
 **11thONUS**
 
 **Technical Requirements Document**
