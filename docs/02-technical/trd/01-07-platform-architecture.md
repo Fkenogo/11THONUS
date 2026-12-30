@@ -4,6 +4,9 @@
 > **Source-of-truth path:** `docs/02-technical/trd/01-07-platform-architecture.md`  
 > **Last controlled update:** 2026-07-16 (Phase 2 — relocated and renamed; metadata block added)
 
+> **R05 reconciliation / 2026-12-30 (candidate):** Replace target domain assumptions with R03 logical boundaries; no separate service per capability; platform owns business, programme, item stream and commercial truth. See [R05 reconciliation register](../../05-implementation/11THONUS-REALIGN-001-R05-PROGRAMME-GOVERNANCE-RECONCILIATION.md); historical body retained where incompatible, not new engineering authority.
+
+
 > **R03 realignment notice (2026-12-30):** DEC-GOV-012 expands the mandate to independent reusable loyalty infrastructure. [R03 candidate](../11THONUS-REALIGN-001-R03-CAPABILITY-ARCHITECTURE.md) proposes logical boundaries; prior standalone/Firebase-deployment assumptions are historical where incompatible. No new provider or technical freeze.
 
 

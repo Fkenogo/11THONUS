@@ -4,7 +4,7 @@
 > **Source-of-truth path:** `docs/01-product/prd/01-accounts-roles-and-permissions.md`  
 > **Last controlled update:** 2026-12-30 (R02-D03 / DEC-LOY-020 — Founder-approved individual and organisational referral participation; documentation only). Prior: 2026-12-30 (R02-D02 / DEC-ID-008 — Founder-approved business identity and distributor participation; documentation only). Prior: 2026-12-30 (R02-D01 / DEC-ID-007 — Founder-approved product identity direction; documentation only). Prior: 2026-12-30 (11THONUS-REALIGN-001 / R02 candidate; documentation only). Prior: 2026-07-16 (Phase 4 — §18 FR-RP-001..010 renamed to FR-AUTHZ-001..010 per DEC-GOV-006; no wording changed)
 
-> **R02 realignment candidate — 2026-12-30.** **Approved:** integrated participation does not require a standalone 11thONUS account; loyalty identity, authentication, permissions and purchase verification remain distinct under DEC-IDENTITY-001. Existing individual accountability and business permission boundaries remain. **Approved (DEC-ID-008):** distributors act only within the authorised business/channel relationship; **R03 design:** distinguish distributor organisation, its authorised representatives and scoped channel/service actors from business owners and customers; no implicit access to another business or consumer history. **Approved (DEC-LOY-020):** an organisation may hold its own permanent loyalty identity and code, managed by authorised, individually accountable representatives. No personal verification delegation or shared account. Exact representative grant, revocation, conflict and consent model remain R03 work. This is documentation only, under DEC-GOV-012 / DEC-LOY-019 and the [strategic record](../../00-governance/11THONUS-STRATEGY-001.md). No engineering authority. Where historical text conflicts with these approved directions, the decisions govern.
+> **R02 realignment candidate — 2026-12-30.** **Approved:** integrated participation does not require a standalone 11thONUS account; loyalty identity, authentication, permissions and purchase verification remain distinct under DEC-IDENTITY-001. Existing individual accountability and business permission boundaries remain. **Approved (DEC-ID-008):** distributors act only within the authorised business/channel relationship; **R03 design:** distinguish distributor organisation, its authorised representatives and scoped channel/service actors from business owners and customers; no implicit access to another business or consumer history. **Approved (DEC-LOY-020):** an organisation may hold its own permanent loyalty identity and code, managed by authorised, individually accountable representatives. No personal verification delegation or shared account. Exact representative grant, revocation, conflict and consent model remain R03 work. This is documentation only, under DEC-GOV-012 / DEC-LOY-021 and the [strategic record](../../00-governance/11THONUS-STRATEGY-001.md). No engineering authority. Where historical text conflicts with these approved directions, the decisions govern.
 
 
 # 11thONUS
@@ -303,7 +303,7 @@ The business owner may:
 - complete business onboarding;
 - manage business profile;
 - manage business contact details;
-- select and change subscription plan;
+- manage the authorised commercial relationship within the applicable owner permissions (subscription-tier selection is deferred);
 - view billing status;
 - manage payment methods where supported;
 - create, edit, activate and deactivate Reward Programs;
@@ -499,7 +499,7 @@ A super administrator may:
 - view businesses;
 - approve or review business onboarding;
 - suspend or restore businesses;
-- manage subscription plans;
+- administer commercial standing and settlement only within existing Platform Administrator commercial authority (no subscription-plan management at launch);
 - manage countries;
 - manage currencies;
 - manage platform configuration;

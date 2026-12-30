@@ -10,6 +10,8 @@
 
 > **R04 notice (2026-12-30):** [Qualification requirements candidate](../02-technical/11THONUS-REALIGN-001-R04-TECHNOLOGY-QUALIFICATION-REQUIREMENTS.md) records evaluation criteria, candidate order and verified Miledge direction. The original disposition is not rewritten; new infrastructure classification, provider selection and operational qualification require separate authority. No tests or infrastructure changes performed.
 
+> **R05 notice:** Earlier CF-001 accepted disposition (PR #262) is not superseded by R04 candidates; reconsideration of Workers/Pages requires separate authority under expanded mandate. [R05 programme and governance reconciliation](../05-implementation/11THONUS-REALIGN-001-R05-PROGRAMME-GOVERNANCE-RECONCILIATION.md).
+
 # 11thONUS Infrastructure Disposition — Version 1.0
 
 ## 1. Purpose and Status

@@ -4,7 +4,13 @@
 > **Source-of-truth path:** `docs/02-technical/trd/10-firestore-data-architecture.md`  
 > **Last controlled update:** 2026-09-26 (Alignment with DEC-LOY-016, DEC-LOY-017, and PB-013A-E sequence: §10.9.2 Reward Program Qualification Model updated for Business-owned Qualifying Item authority, version binding via `reward_program_version_qualifying_items`, purchase qualification by `qualifyingItemId`, optional Commerce Knowledge classification only, legacy junction supersession under migration 0019, and migration 0019 target preflight/backup operational requirements). Previously: 2026-08-07 (`DEC-PROD-012` Option D — §10.6.2 `gender` removed from the MVP `customerProfiles` schema; future-additive governance note added). Previously: 2026-07-16 (Phase 3B — §10.10.1 schema gains optional monetary fields + non-influence rule per DEC-DATA-003)
 
-> **R03 realignment notice (2026-12-30):** DEC-LOY-019 supersedes redemption-dependent continuation; DEC-ID-007/008, DEC-LOY-020 and DEC-SUB-015 govern. Firestore schemas and one-current-cycle including reward_available are historical where conflicting. [R03 candidate](../11THONUS-REALIGN-001-R03-CAPABILITY-ARCHITECTURE.md) records PostgreSQL source evidence and required reconciliation; no new schema/migration approved.
+> **R05 reconciliation / 2026-12-30 (candidate):** Target item-specific stream and independent reward/earning semantics; inspect existing PostgreSQL and PR #312 additive schema separately. No schema change or migration approved. Q-02/Q-06. See [R05 reconciliation register](../../05-implementation/11THONUS-REALIGN-001-R05-PROGRAMME-GOVERNANCE-RECONCILIATION.md); historical body retained where incompatible, not new engineering authority.
+
+
+> **R05 authority reconciliation (2026-12-30):** DEC-LOY-019 is the Founder-approved October item-specific Circle decision from PR #311 (merged to the open Staff Counter branch, not main); DEC-LOY-021 is the December independent earning/redemption amendment originally mislabelled DEC-LOY-019 on PR #320. Each stream is business + permanent beneficiary + programme + qualifying item. No pooling across distinct items; one active earning Circle per item stream, independently outstanding rewards; different item streams may earn concurrently. Existing business-level capacity and item-specific reservation/grace apply. No engineering authority.
+
+
+> **R03 realignment notice (2026-12-30):** DEC-LOY-021 supersedes redemption-dependent continuation; DEC-ID-007/008, DEC-LOY-020 and DEC-SUB-015 govern. Firestore schemas and one-current-cycle including reward_available are historical where conflicting. [R03 candidate](../11THONUS-REALIGN-001-R03-CAPABILITY-ARCHITECTURE.md) records PostgreSQL source evidence and required reconciliation; no new schema/migration approved.
 
 
 # 11thONUS

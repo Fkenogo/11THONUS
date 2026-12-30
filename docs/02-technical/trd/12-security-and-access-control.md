@@ -4,6 +4,9 @@
 > **Source-of-truth path:** `docs/02-technical/trd/12-security-and-access-control.md`  
 > **Last controlled update:** 2026-08-07 (`DEC-PROD-012` Option D — sensitivity-example list annotated: gender not collected at MVP). Previously: 2026-08-01 (`IDENTITY-ALIGN-001` — §12.4.1 reframed: authentication providers are equal, per `DEC-IDENTITY-001`'s Authentication Principle, not a "preferred"-then-"future" hierarchy; the identity/authentication/verification separation §12.3 already established is unaffected and remains correct. See the [Decision Register](../../00-governance/decisions/decision-register.md) `DEC-IDENTITY-001` entry.) Previously: 2026-07-16 (Phase 2 — relocated and renamed; metadata block added)
 
+> **R05 reconciliation / 2026-12-30 (candidate):** Provider-independent participant registry, scoped assertions and grants; preserve sensitive authorization and deny rules. No login mandate for ordinary integrated participation. Q-03. See [R05 reconciliation register](../../05-implementation/11THONUS-REALIGN-001-R05-PROGRAMME-GOVERNANCE-RECONCILIATION.md); historical body retained where incompatible, not new engineering authority.
+
+
 > **R03 realignment notice (2026-12-30):** DEC-ID-007/008 and DEC-LOY-020 require separate actor, beneficiary, code, telephone recognition and channel grants, without a mandatory standalone account. Existing sensitive permission, recovery and verification controls remain; staff telephone lookup remains open. [R03 candidate](../11THONUS-REALIGN-001-R03-CAPABILITY-ARCHITECTURE.md); provider-specific mechanics are historical pending R04.
 
 

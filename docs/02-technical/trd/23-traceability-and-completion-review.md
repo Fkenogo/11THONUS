@@ -4,6 +4,12 @@
 > **Source-of-truth path:** `docs/02-technical/trd/23-traceability-and-completion-review.md`  
 > **Last controlled update:** 2026-07-16 (Phase 4 — §23.25 assumptions A-001..015 renamed to AS-001..015 per DEC-GOV-006; §23.28 note added; no wording changed)
 
+> **R05 reconciliation / 2026-12-30 (candidate):** Prior hold-until-redemption recommendation superseded by DEC-LOY-021; DEC-LOY-019 item scope preserved. No technical freeze; R05 initial matrix crosswalk and independent review required. See [R05 reconciliation register](../../05-implementation/11THONUS-REALIGN-001-R05-PROGRAMME-GOVERNANCE-RECONCILIATION.md); historical body retained where incompatible, not new engineering authority.
+
+
+> **R05 authority reconciliation (2026-12-30):** DEC-LOY-019 is the Founder-approved October item-specific Circle decision from PR #311 (merged to the open Staff Counter branch, not main); DEC-LOY-021 is the December independent earning/redemption amendment originally mislabelled DEC-LOY-019 on PR #320. Each stream is business + permanent beneficiary + programme + qualifying item. No pooling across distinct items; one active earning Circle per item stream, independently outstanding rewards; different item streams may earn concurrently. Existing business-level capacity and item-specific reservation/grace apply. No engineering authority.
+
+
 > **R03 realignment notice (2026-12-30):** R02 Founder directions and [R03 candidate](../11THONUS-REALIGN-001-R03-CAPABILITY-ARCHITECTURE.md) require a renewed capability and qualification crosswalk before technical freeze; historical closure, status and implementation evidence remain but confer no restart authority. Full row-level reconciliation remains R05.
 
 

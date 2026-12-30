@@ -751,7 +751,7 @@ This will include:
 - subscription workflow
 - onboarding wizard
 - product limits
-- subscription plans
+- commercial relationship (consumption-first; subscription plans deferred)
 - trial model
 - branch setup
 - business verification

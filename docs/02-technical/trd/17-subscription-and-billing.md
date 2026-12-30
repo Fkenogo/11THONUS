@@ -4,6 +4,9 @@
 > **Source-of-truth path:** `docs/02-technical/trd/17-subscription-and-billing.md`  
 > **Last controlled update:** 2026-12-30 (R02-D04 / DEC-SUB-015 — distributor commercial arrangements and fixed three-unit trial; documentation only). Prior: 2026-09-29 — **supersession banner added** per `DEC-SUB-014` (`FD-COM-001`, Founder decision, 2026-09-29). Previously: 2026-07-16 (Phase 2 — relocated and renamed; metadata block added)
 
+> **R05 reconciliation / 2026-12-30 (candidate):** Historical subscription-first body remains supersession-bound; exact three-unit standard trial, item-level admission/grace, business-level ledger, reward protection and direct/authorised distributor settlement. No wholesale/tier or extra redemption fees. Q-02/Q-07/Q-08. See [R05 reconciliation register](../../05-implementation/11THONUS-REALIGN-001-R05-PROGRAMME-GOVERNANCE-RECONCILIATION.md); historical body retained where incompatible, not new engineering authority.
+
+
 > ## ⚠ SUPERSESSION NOTICE — 2026-09-29 (`DEC-SUB-014` / `FD-COM-001`)
 >
 > **The commercial model governed by this chapter is superseded.** The Phase 1 commercial model is **consumption-first**, not subscription/tier-first. The **governed commercial price is USD 2 equivalent per commercial unit** (the billable commercial unit corresponds to the governed 10 qualifying-unit earning side of the 10+1 loyalty Circle). **Subscription tiers are deferred** and no capability tiering governs Phase 1.

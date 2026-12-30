@@ -4,6 +4,9 @@
 > **Source-of-truth path:** `docs/02-technical/trd/20-deployment-and-operational-resilience.md`  
 > **Last controlled update:** 2026-07-16 (Phase 4 — §20.75 rule table OP-001..018 renamed to OR-001..018 per DEC-GOV-006; no wording changed)
 
+> **R05 reconciliation / 2026-12-30 (candidate):** Qualify environment isolation, pricing, recovery and operational ownership before provider selection or hosted changes. Q-04/Q-06/Q-07. See [R05 reconciliation register](../../05-implementation/11THONUS-REALIGN-001-R05-PROGRAMME-GOVERNANCE-RECONCILIATION.md); historical body retained where incompatible, not new engineering authority.
+
+
 # 11thONUS
 
 # Technical Requirements Document

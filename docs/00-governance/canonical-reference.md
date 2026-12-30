@@ -1,9 +1,13 @@
+> **R05 navigation:** [R05 programme and governance reconciliation](../05-implementation/11THONUS-REALIGN-001-R05-PROGRAMME-GOVERNANCE-RECONCILIATION.md) is the current candidate reconciliation record; historic provider/programme detail needs review, not automatic adoption. No implementation or qualification authority.
+
+> **R05 authority reconciliation (2026-12-30):** DEC-LOY-019 is the Founder-approved October item-specific Circle decision from PR #311 (merged to the open Staff Counter branch, not main); DEC-LOY-021 is the December independent earning/redemption amendment originally mislabelled DEC-LOY-019 on PR #320. Each stream is business + permanent beneficiary + programme + qualifying item. No pooling across distinct items; one active earning Circle per item stream, independently outstanding rewards; different item streams may earn concurrently. Existing business-level capacity and item-specific reservation/grace apply. No engineering authority.
+
 > **2026-12-30 — R04 navigation (candidate, not new authority):** [Technology qualification requirements](../02-technical/11THONUS-REALIGN-001-R04-TECHNOLOGY-QUALIFICATION-REQUIREMENTS.md) record source and Miledge alignment, candidate comparison and required evidence. No provider selected, qualification run or engineering authority inferred. R05 closure and independent review remain.
 
 > **2026-12-30 — R03 navigation (candidate, not a new authority):** [Capability architecture](../02-technical/11THONUS-REALIGN-001-R03-CAPABILITY-ARCHITECTURE.md) maps approved R01/R02 directions to logical technical boundaries and source conflicts. Existing Firebase-native descriptions, coupled earning/redemption and 3–5 trial are historical where incompatible; no replacement provider, new technical decision or implementation selected. R04 qualification, R05 full TRD/RTM and governance reconciliation outstanding. Engineering held.
 
 ## 2026-12-29 — 11THONUS-REALIGN-001 / R01
-Founder explicitly approved D-01 and D-02, documentation only, engineering remains on hold. DEC-GOV-012 and DEC-LOY-019 recorded; Constitution v1.2 amendment candidate revises Articles 1–4 and Pillar One. DEC-LOY-008 superseded; DEC-LOY-002 restriction on outstanding rewards alongside further earning is superseded to that extent only. New earning is independent of redemption subject to commercial admission. Historical text remains evidence, not current direction where conflicting. PRD/TRD/RTM, canonical reference body, documentation index and programme reconciliation remain pending; no implementation authority. Changes classified Major / Constitutional amendment. Register and Constitution commits f0c3a8c09270ba34e801d218abb13bb4097804fc and 016aaf0ddea616594a39d2d5fc41cfd41a8e76ea. PR #320 remains unmerged.
+Founder explicitly approved D-01 and D-02, documentation only, engineering remains on hold. DEC-GOV-012 and DEC-LOY-021 recorded; Constitution v1.2 amendment candidate revises Articles 1–4 and Pillar One. DEC-LOY-008 superseded; DEC-LOY-002 restriction on outstanding rewards alongside further earning is superseded to that extent only. New earning is independent of redemption subject to commercial admission. Historical text remains evidence, not current direction where conflicting. PRD/TRD/RTM, canonical reference body, documentation index and programme reconciliation remain pending; no implementation authority. Changes classified Major / Constitutional amendment. Register and Constitution commits f0c3a8c09270ba34e801d218abb13bb4097804fc and 016aaf0ddea616594a39d2d5fc41cfd41a8e76ea. PR #320 remains unmerged.
 
 
 ---
@@ -42,7 +46,7 @@ Founder explicitly approved D-01 and D-02, documentation only, engineering remai
 - **Technical threshold:** `requiredVerifiedUnits = 10` — **fixed platform rule in the MVP, not business-configurable**, stored in versioned configuration. (Consolidation Audit §4.2; TRD10 §10.9.2 Threshold Rule)
 - Recommended progress wording: "7 of 10 toward your next one on us." (TRD23 §23.10)
 - One Purchase Record may contain multiple qualifying units (e.g., five coffees → five Verified Units after verification). Legitimate multi-item purchases are never auto-rejected; high quantities may trigger review visibility only. (PD-009/PD-022; PRD6 §11; Consolidation Audit §8)
-- **One active earning circle** per participant per Reward Program; multiple earned rewards may remain available. At ten verified units the reward becomes available and one commercial consumption unit is recorded; subsequent earning progresses independently of redemption, subject to existing commercial admission. (DEC-LOY-019; DEC-LOY-002 partially superseded; DEC-SUB-014; PRD6 BR-063/065)
+- **One active earning circle** per participant per Reward Program and qualifying item; multiple earned rewards may remain available. At ten verified units of that qualifying item the corresponding reward becomes available and one commercial consumption unit is recorded; subsequent earning progresses independently of redemption, subject to existing commercial admission. (DEC-LOY-021; DEC-LOY-002 partially superseded; DEC-SUB-014; PRD6 BR-063/065)
 - Earned rewards do not auto-expire in the MVP; expiry is architecturally supported. (PRD6 §20; Consolidation Audit §7.8)
 - **OPEN:** detailed overflow allocation, ordering/version binding and admission boundary behaviour must be reconciled in R03. DEC-LOY-008 is superseded; hold-until-redemption is not current direction. Redemption is performed by the authorized business user after online validation; it is atomic and once-only. (TRD23 §23.12)
 
@@ -119,7 +123,7 @@ Identity · Commerce Knowledge · Rules · Reward Programs · Purchase · Loyalt
 - **Reward Program:** draft · active · paused · retired · archived
 - **Purchase Record:** waiting_for_customer · verified · rejected · under_review · corrected · cancelled · expired · archived — UI may say "Pending verification"/"Waiting for You"; the stored state is `waiting_for_customer`
 - **Purchase dispute:** open · business_review · resolved_verified · resolved_rejected
-- **Loyalty Cycle (historical stored-state model, R03 reconciliation pending):** active · reward_available · reward_redeemed · closed. DEC-LOY-019 governs independent earning and entitlement; this list is not a target state-model choice.
+- **Loyalty Cycle (historical stored-state model, R03 reconciliation pending):** active · reward_available · reward_redeemed · closed. DEC-LOY-021 governs independent earning and entitlement; this list is not a target state-model choice.
 - **Reward:** available · redeemed · cancelled · expired (expiry not auto-enabled in MVP)
 - **Redemption:** completed · reversed
 - **Subscription:** draft · trial · active · past_due · grace_period · suspended · cancelled · expired · archived
@@ -133,7 +137,7 @@ Identity · Commerce Knowledge · Rules · Reward Programs · Purchase · Loyalt
 - **Customer-Verified Loyalty:** the defining differentiator — the business records, the customer verifies, only then does progress exist. (PRD0 §12)
 - **Purchase Record:** business-submitted record of qualifying commercial activity awaiting or having received customer action; not necessarily proof of payment. (Consolidation Audit §3.4)
 - **Verified Unit:** immutable credit created only from a customer-verified Purchase Record; the sole calculation unit of the Loyalty Engine. (PRD6 §9; Consolidation Audit §3.6)
-- **Loyalty Cycle:** one customer's progress toward one On Us reward within one Reward Program. (Consolidation Audit §3.7)
+- **Loyalty Cycle:** one beneficiary's progress toward one item-specific On Us reward within one Reward Program. (Consolidation Audit §3.7)
 - **On Us Moment:** the customer-facing redemption experience. (PRD4 §3; Consolidation Audit §3.8)
 - **Trust Ledger:** product-level concept for the append-only commercial history; implemented as the `trustEvents` collection. (PRD4 §21; TRD10 §10.13)
 - **Knowledge Studio:** editorial governance of the Commerce Knowledge Layer (one taxonomy platform-wide). (Knowledge Studio doc; CP-008)

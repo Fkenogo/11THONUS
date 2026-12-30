@@ -1,5 +1,8 @@
 # 11thONUS Version 1.0 Master Delivery Workflow
 
+> **R05 controlled hold / 2026-12-30 — 11THONUS-REALIGN-001:** [Programme and governance reconciliation candidate](11THONUS-REALIGN-001-R05-PROGRAMME-GOVERNANCE-RECONCILIATION.md) records current review/hold and proposed sequence. Prior Ready/Authorised labels below record historic authority only; no coding prompt or restart released. No historical completed status revoked.
+
+
 ## 1. Document Control
 
 | Field | Value |

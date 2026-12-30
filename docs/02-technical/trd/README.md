@@ -1,5 +1,7 @@
 # Technical Requirements Document (TRD) — Index
 
+> **R05 / 2026-12-30:** [Initial closure candidate](../../05-implementation/11THONUS-REALIGN-001-R05-PROGRAMME-GOVERNANCE-RECONCILIATION.md) reconciles item-specific DEC-LOY-019 with independent earning DEC-LOY-021 and annotates all 17 chapters; historical body/physical mappings remain until detailed rewrite. No provider approval, engineering or freeze.
+
 > **R04 / 2026-12-30:** [Technology qualification requirements candidate](../11THONUS-REALIGN-001-R04-TECHNOLOGY-QUALIFICATION-REQUIREMENTS.md) defines evaluation streams and evidence/no-go criteria pending R05 reconciliation and future authorised qualification. No provider selection or runtime test.
 
 > **R03 candidate / 2026-12-30:** [R03 candidate](../11THONUS-REALIGN-001-R03-CAPABILITY-ARCHITECTURE.md) maps the approved R02 product requirements to logical capabilities and existing source, and records R04 qualification needs. Chapter titles and old infrastructure mappings below remain historical where conflicting with approved direction; full technical rewrite/RTM remains outstanding. Engineering held.

@@ -4,7 +4,13 @@
 > **Source-of-truth path:** `docs/02-technical/trd/11-cloud-functions-and-domain-services.md`  
 > **Last controlled update:** 2026-08-07 (`F9B-DEC-001` — §11.35 error-category governance note added recording the Founder decision on Architecture Review Finding F9b: the governed error taxonomy remains the existing 14 categories, unchanged; non-idempotency identity conflicts continue to map to `VALIDATION_FAILED`, `IDEMPOTENCY_CONFLICT` stays reserved for genuine idempotency conflicts, no general `CONFLICT` category is introduced. Previously: 2026-07-16 (Phase 2 — relocated and renamed; metadata block added))
 
-> **R03 realignment notice (2026-12-30):** DEC-LOY-019 requires subsequent earning independent of redemption; earlier pending-until-redemption allocation is superseded. [R03 candidate](../11THONUS-REALIGN-001-R03-CAPABILITY-ARCHITECTURE.md) preserves verified-unit, commercial admission, permission and idempotency invariants while identifying adaptation; Firebase transport is not selected target.
+> **R05 reconciliation / 2026-12-30 (candidate):** Target same-item allocation independent of redemption, admission and durable completion evidence; provider-specific callables baseline only. Q-01/Q-02/Q-08. See [R05 reconciliation register](../../05-implementation/11THONUS-REALIGN-001-R05-PROGRAMME-GOVERNANCE-RECONCILIATION.md); historical body retained where incompatible, not new engineering authority.
+
+
+> **R05 authority reconciliation (2026-12-30):** DEC-LOY-019 is the Founder-approved October item-specific Circle decision from PR #311 (merged to the open Staff Counter branch, not main); DEC-LOY-021 is the December independent earning/redemption amendment originally mislabelled DEC-LOY-019 on PR #320. Each stream is business + permanent beneficiary + programme + qualifying item. No pooling across distinct items; one active earning Circle per item stream, independently outstanding rewards; different item streams may earn concurrently. Existing business-level capacity and item-specific reservation/grace apply. No engineering authority.
+
+
+> **R03 realignment notice (2026-12-30):** DEC-LOY-021 requires subsequent earning independent of redemption; earlier pending-until-redemption allocation is superseded. [R03 candidate](../11THONUS-REALIGN-001-R03-CAPABILITY-ARCHITECTURE.md) preserves verified-unit, commercial admission, permission and idempotency invariants while identifying adaptation; Firebase transport is not selected target.
 
 
 # 11thONUS
