@@ -2,9 +2,9 @@
 > **Version:** 1.0 · **Status:** Draft for review (pre-freeze) · **Classification:** Authoritative Product  
 > **Governing document:** 11thONUS Platform Constitution  
 > **Source-of-truth path:** `docs/01-product/prd/00-product-foundation.md`  
-> **Last controlled update:** 2026-12-30 (R02-D01 / DEC-ID-007 — Founder-approved product identity direction; documentation only). Prior: 2026-12-30 (11THONUS-REALIGN-001 / R02 candidate; documentation only). Prior: 2026-07-16 (Phase 3B — §14.3 corrected per DEC-LOY-010: individual rejection confirmed)
+> **Last controlled update:** 2026-12-30 (R02-D02 / DEC-ID-008 — Founder-approved business identity and distributor participation; documentation only). Prior: 2026-12-30 (R02-D01 / DEC-ID-007 — Founder-approved product identity direction; documentation only). Prior: 2026-12-30 (11THONUS-REALIGN-001 / R02 candidate; documentation only). Prior: 2026-07-16 (Phase 3B — §14.3 corrected per DEC-LOY-010: individual rejection confirmed)
 
-> **R02 realignment candidate — 2026-12-30.** **Approved:** standalone and co-branded integrated experiences use the same loyalty rules, programme across authorised channels, no mandatory integrated customer account; PEWA launch is independent. Referral-led acquisition is in scope at mandate level, not a separate reward mechanism. **Candidate:** distributor onboarding and organisational beneficiary journeys require detailed requirements and approval; technology reassessment is deferred to R03/R04. Existing MVP boundary describes the historical release, not permission to implement the expanded scope. This is documentation only, under DEC-GOV-012 / DEC-LOY-019 and the [strategic record](../../00-governance/11THONUS-STRATEGY-001.md). No engineering authority. Where historical text conflicts with these approved directions, the decisions govern.
+> **R02 realignment candidate — 2026-12-30.** **Approved:** standalone and co-branded integrated experiences use the same loyalty rules, programme across authorised channels, no mandatory integrated customer account; PEWA launch is independent. Referral-led acquisition is in scope at mandate level, not a separate reward mechanism. **Approved (DEC-ID-008):** one permanent business identity with direct, distributor-led and multi-channel adoption, business-owned programmes and continuity on distributor change. **Candidate:** detailed distributor authorisation and organisational beneficiary journeys require resolution; technology reassessment is deferred to R03/R04. Existing MVP boundary describes the historical release, not permission to implement the expanded scope. This is documentation only, under DEC-GOV-012 / DEC-LOY-019 and the [strategic record](../../00-governance/11THONUS-STRATEGY-001.md). No engineering authority. Where historical text conflicts with these approved directions, the decisions govern.
 
 
 # 11thONUS
@@ -98,7 +98,7 @@ It is positioned as:
 
 11thONUS is independent, reusable customer-verified loyalty infrastructure for customer acquisition and retention, delivered through its own experiences and authorised third-party experiences (DEC-GOV-012).
 
-Businesses operate eligible Reward Programs directly or via authorised distributors. Each participant has one permanent loyalty identity and one reusable loyalty code; telephone number is the primary matching reference rather than immutable identity (DEC-ID-007). Integrated participants use the host experience without mandatory separate 11thONUS registration or login.
+Each business has one permanent 11thONUS business identity and owns its eligible Reward Programs, operating directly, through authorised distributors or through multiple authorised channels (DEC-ID-008). Distribution changes do not replace identity, programmes or loyalty records. Each participant has one permanent loyalty identity and one reusable loyalty code; telephone number is the primary matching reference rather than immutable identity (DEC-ID-007). Integrated participants use the host experience without mandatory separate 11thONUS registration or login.
 
 Each business operates its own independent loyalty program within the 11thONUS ecosystem.
 
@@ -399,7 +399,7 @@ The customer's participation with one business must not affect or erase their pa
 
 ## OP-006 - Businesses Own Their Loyalty Offer
 
-Businesses decide which products or services participate in 11thONUS.
+Businesses decide which products or services participate in 11thONUS. They retain programme ownership and loyalty history independent of distribution channel (DEC-ID-008).
 
 The platform should not prescribe a fixed business product catalogue.
 

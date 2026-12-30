@@ -2,9 +2,9 @@
 > **Version:** 1.0 · **Status:** Draft for review (pre-freeze) · **Classification:** Authoritative Product  
 > **Governing document:** 11thONUS Platform Constitution  
 > **Source-of-truth path:** `docs/01-product/prd/01-accounts-roles-and-permissions.md`  
-> **Last controlled update:** 2026-12-30 (R02-D01 / DEC-ID-007 — Founder-approved product identity direction; documentation only). Prior: 2026-12-30 (11THONUS-REALIGN-001 / R02 candidate; documentation only). Prior: 2026-07-16 (Phase 4 — §18 FR-RP-001..010 renamed to FR-AUTHZ-001..010 per DEC-GOV-006; no wording changed)
+> **Last controlled update:** 2026-12-30 (R02-D02 / DEC-ID-008 — Founder-approved business identity and distributor participation; documentation only). Prior: 2026-12-30 (R02-D01 / DEC-ID-007 — Founder-approved product identity direction; documentation only). Prior: 2026-12-30 (11THONUS-REALIGN-001 / R02 candidate; documentation only). Prior: 2026-07-16 (Phase 4 — §18 FR-RP-001..010 renamed to FR-AUTHZ-001..010 per DEC-GOV-006; no wording changed)
 
-> **R02 realignment candidate — 2026-12-30.** **Approved:** integrated participation does not require a standalone 11thONUS account; loyalty identity, authentication, permissions and purchase verification remain distinct under DEC-IDENTITY-001. Existing individual accountability and business permission boundaries remain. **Candidate requirements:** distinguish distributor organisation, its authorised representatives and scoped channel/service actors from business owners and customers; no implicit access to another business or consumer history. An organisational referral beneficiary would require an accountable authorised representative; no automatic delegation or shared account. Exact authority and consent model remain open. This is documentation only, under DEC-GOV-012 / DEC-LOY-019 and the [strategic record](../../00-governance/11THONUS-STRATEGY-001.md). No engineering authority. Where historical text conflicts with these approved directions, the decisions govern.
+> **R02 realignment candidate — 2026-12-30.** **Approved:** integrated participation does not require a standalone 11thONUS account; loyalty identity, authentication, permissions and purchase verification remain distinct under DEC-IDENTITY-001. Existing individual accountability and business permission boundaries remain. **Approved (DEC-ID-008):** distributors act only within the authorised business/channel relationship; **R03 design:** distinguish distributor organisation, its authorised representatives and scoped channel/service actors from business owners and customers; no implicit access to another business or consumer history. An organisational referral beneficiary would require an accountable authorised representative; no automatic delegation or shared account. Exact authority and consent model remain open. This is documentation only, under DEC-GOV-012 / DEC-LOY-019 and the [strategic record](../../00-governance/11THONUS-STRATEGY-001.md). No engineering authority. Where historical text conflicts with these approved directions, the decisions govern.
 
 
 # 11thONUS
@@ -191,7 +191,7 @@ Represents the registered loyalty participant.
 
 ## 4.2 Business Account
 
-Represents the legal or commercial entity subscribed to 11thONUS.
+Represents the legal or commercial entity with one permanent 11thONUS business identity (DEC-ID-008), independent of distributor or channel relationships. The business retains ownership of its Reward Programs and records; integrated adoption requires no separate login solely for that purpose. Existing owner responsibility, member accountability and permissions remain. Distributor authorisation is a separate scoped relationship, not owner or member status by default.
 
 ## 4.3 Business Membership Account
 

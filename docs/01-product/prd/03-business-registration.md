@@ -2,9 +2,9 @@
 > **Version:** 1.0 · **Status:** Draft for review (pre-freeze) · **Classification:** Authoritative Product  
 > **Governing document:** 11thONUS Platform Constitution  
 > **Source-of-truth path:** `docs/01-product/prd/03-business-registration.md`  
-> **Last controlled update:** 2026-12-30 (11THONUS-REALIGN-001 / R02 candidate; documentation only). Prior: 2026-07-16 (Phase 2 — relocated and renamed; metadata block added)
+> **Last controlled update:** 2026-12-30 (R02-D02 / DEC-ID-008 — Founder-approved business identity and distributor participation; documentation only). Prior: 2026-12-30 (11THONUS-REALIGN-001 / R02 candidate; documentation only). Prior: 2026-07-16 (Phase 2 — relocated and renamed; metadata block added)
 
-> **R02 realignment candidate — 2026-12-30.** **Approved:** direct and distributor-led adoption are within the expanded mandate; one business may operate the same programme across authorised channels. Consumption-first commercial authority DEC-SUB-014 supersedes legacy subscription tier/trial wording. Preserve business ownership, qualification, active programme and capacity admission. **Candidate requirements:** business confirms distributor relationship and channel mapping, can review or revoke authority, and retains loyalty history on exit; reconcile existing business without duplication. Who initiates/accepts activation, funding party, settlement and transfer rules are open; no distributor can silently become business owner. This is documentation only, under DEC-GOV-012 / DEC-LOY-019 and the [strategic record](../../00-governance/11THONUS-STRATEGY-001.md). No engineering authority. Where historical text conflicts with these approved directions, the decisions govern.
+> **R02-D02 — 2026-12-30. Approved (DEC-ID-008):** one permanent business identity independent of distributors, direct or authorised distributor-led adoption and multi-channel participation, business-owned Reward Programs and continuity of loyalty records on distributor change. No separate 11thONUS login solely for integrated adoption. DEC-BUS-ACT-001 canonical Platform Administrator activation, owner Terms acceptance, permissions, qualification and DEC-SUB-014 commercial admission remain. Distributor onboarding/enablement/request is not canonical activation. R03 must resolve business identity matching, authorisation, revocation and exit details. Commercial funding/settlement remain R02-D04. Documentation only; no engineering authority.
 
 
 # 11thONUS
@@ -45,7 +45,7 @@ Business onboarding should:
 
 A business does not simply subscribe to software.
 
-A business joins the 11thONUS network.
+A business joins the 11thONUS network directly or via an authorised distributor. Its permanent business identity, programme ownership and loyalty records do not depend on a particular distributor. The same programme may be enabled across multiple authorised channels without duplication.
 
 By joining, the business commits to:
 
@@ -105,13 +105,15 @@ No operational activity.
 
 # 5\. Business Registration Flow
 
+The steps below describe the direct experience. For distributor-led adoption, a participating business may use its authorised host experience without an additional separate login; the distributor requests or enables authorised services, and the existing business identity is reused when reliably recognised. Owner responsibility and Terms acceptance must be established; matching, permission and handoff mechanisms are R03 design items.
+
 ## Step 1
 
-Create owner account (or sign in).
+Establish the authorised owner context (direct sign-in or authorised host experience).
 
 ## Step 2
 
-Create business.
+Create or recognise the permanent business identity without duplication.
 
 Business Name
 
@@ -147,7 +149,7 @@ Complete onboarding checklist.
 
 ## Step 9
 
-Business becomes operational.
+Business becomes operational only under the governed activation and commercial admission conditions. DEC-BUS-ACT-001 reserves canonical pending_verification → trial activation to an authorised Platform Administrator; the distributor may request activation but cannot perform that privileged transition merely by being a distributor.
 
 # 6\. Required Business Information
 
@@ -633,11 +635,11 @@ their loyalty identity.
 
 ## FR-BO-001
 
-The system shall allow businesses to register.
+The system shall allow direct or authorised distributor-led registration and recognise one permanent business identity across authorised channels without requiring a separate 11thONUS login solely for integrated adoption.
 
 ## FR-BO-002
 
-Every business shall have one primary owner.
+Every business shall have one primary owner; distributor relationships do not transfer ownership or replace owner authority.
 
 ## FR-BO-003
 
@@ -653,7 +655,7 @@ Businesses shall invite staff.
 
 ## FR-BO-006
 
-Businesses shall complete onboarding.
+Businesses shall complete governed onboarding directly or through an authorised distributor, preserving owner Terms acceptance and canonical Platform Administrator activation authority.
 
 ## FR-BO-007
 
@@ -665,7 +667,7 @@ Subscription limits shall prevent exceeding plan capacity.
 
 ## FR-BO-009
 
-Businesses shall manage Reward Programs.
+Businesses shall own and manage Reward Programs directly or via authorised distributor functions, preserving programme and loyalty history when channel relationships change.
 
 ## FR-BO-010
 
@@ -695,7 +697,7 @@ Businesses shall upgrade or downgrade subscriptions.
 
 BR-027
 
-Every business requires one active owner.
+Every business requires one active owner; a distributor relationship alone confers no ownership.
 
 BR-028
 
@@ -715,7 +717,7 @@ Not customer participation.
 
 BR-031
 
-Businesses define eligible Reward Programs.
+Businesses own and define eligible Reward Programs, which may operate across authorised channels without duplicating programme identity or loyalty progress.
 
 BR-032
 
@@ -787,7 +789,8 @@ Architecture should allow it later.
 
 Approved when
 
-- Business onboarding is complete.
+- Direct, distributor-led and multi-channel business onboarding preserve one business identity, programme ownership and loyalty records across authorised channels and distributor changes.
+- Distributor access is scoped to its authorised relationship; it cannot assume business ownership or bypass existing Platform Administrator activation and owner Terms acceptance. Exact lifecycle and revocation evidence follow R03.
 - Subscription workflow is defined.
 - Product limits are clear.
 - Product creation is understood.

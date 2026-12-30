@@ -2,7 +2,7 @@
 > **Version:** 1.0 · **Status:** Draft for review (pre-freeze) · **Classification:** Authoritative Product  
 > **Governing document:** 11thONUS Platform Constitution  
 > **Source-of-truth path:** `docs/01-product/prd/06-reward-programs-and-loyalty-cycles.md`  
-> **Last controlled update:** 2026-12-30 (11THONUS-REALIGN-001 / R02 candidate; documentation only). Prior: 2026-07-16 (Phase 2 — relocated and renamed; metadata block added)
+> **Last controlled update:** 2026-12-30 (R02-D02 / DEC-ID-008 — Founder-approved business identity and distributor participation; documentation only). Prior: 2026-12-30 (11THONUS-REALIGN-001 / R02 candidate; documentation only). Prior: 2026-07-16 (Phase 2 — relocated and renamed; metadata block added)
 
 > **R02 realignment candidate — 2026-12-30.** **Approved:** a programme can span authorised channels, but progress does not mix across programmes. The existing fixed qualifying-item and reward quantity policy, version binding and admission protection remain. One active earning circle and any number of legitimately earned outstanding rewards can coexist; no new overflow policy or storage model approved. This is documentation only, under DEC-GOV-012 / DEC-LOY-019 and the [strategic record](../../00-governance/11THONUS-STRATEGY-001.md). No engineering authority. Where historical text conflicts with these approved directions, the decisions govern.
 
@@ -57,7 +57,7 @@ A **Reward Program** is a business-defined loyalty program that specifies:
 - how the reward is redeemed;
 - what fraud rules apply.
 
-A Reward Program is the commercial agreement between the business and its customers.
+A Reward Program is the commercial agreement between the business and its customers. The business owns the programme independently of its distribution channels; the same programme can operate across authorised channels and retain identity, version history, progress and rewards if a distributor changes (DEC-ID-008).
 
 # 4\. Reward Program Structure
 
@@ -522,7 +522,7 @@ Future AI may recommend optimisation.
 
 ### FR-RP-001
 
-The system shall allow businesses to create Reward Programs.
+The system shall allow businesses to create and own Reward Programs directly or through authorised distributor functions; the same programme may operate across authorised channels.
 
 ### FR-RP-002
 

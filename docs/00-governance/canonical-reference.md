@@ -8,7 +8,7 @@ Founder explicitly approved D-01 and D-02, documentation only, engineering remai
 > **Version:** 1.0 (Phase 1 consolidation) · **Status:** Controlled navigation/reference document · **Classification:** Working (controlled reference — does not override Constitution, PRD or TRD)  
 > **Governing document:** 11thONUS Platform Constitution; PRD; TRD  
 > **Source-of-truth path:** `docs/00-governance/canonical-reference.md`  
-> **Last controlled update:** 2026-12-30 (R02-D01 / DEC-ID-007 — Founder-approved product identity direction; documentation only). Prior: 2026-12-30 (11THONUS-REALIGN-001 / R02 candidate; documentation only). Prior: 2026-08-01 (`IDENTITY-ALIGN-001` — §10 MVP Boundaries corrected: "customer identity (phone auth, loyalty number, QR)" baked phone authentication into the scope statement, contradicted by `DEC-IDENTITY-001`'s Authentication Principle (equal providers) and Standard Participation Principle (no mandatory phone verification); corrected to describe identity as provider-independent. See the [Decision Register](decisions/decision-register.md) `DEC-IDENTITY-001` entry.) Previously: 2026-07-16 (Phase 4 — §11 updated: requirement-ID renumbering executed per DEC-GOV-006)
+> **Last controlled update:** 2026-12-30 (R02-D02 / DEC-ID-008 — Founder-approved business identity and distributor participation; documentation only). Prior: 2026-12-30 (R02-D01 / DEC-ID-007 — Founder-approved product identity direction; documentation only). Prior: 2026-12-30 (11THONUS-REALIGN-001 / R02 candidate; documentation only). Prior: 2026-08-01 (`IDENTITY-ALIGN-001` — §10 MVP Boundaries corrected: "customer identity (phone auth, loyalty number, QR)" baked phone authentication into the scope statement, contradicted by `DEC-IDENTITY-001`'s Authentication Principle (equal providers) and Standard Participation Principle (no mandatory phone verification); corrected to describe identity as provider-independent. See the [Decision Register](decisions/decision-register.md) `DEC-IDENTITY-001` entry.) Previously: 2026-07-16 (Phase 4 — §11 updated: requirement-ID renumbering executed per DEC-GOV-006)
 
 # 11thONUS Canonical Reference
 
@@ -29,6 +29,8 @@ Founder explicitly approved D-01 and D-02, documentation only, engineering remai
 - **Initial market:** Burundi; planned expansion: Rwanda, Uganda, Kenya. (PRD0 §8; PD-002/PD-003)
 - **Technology direction:** historical Firebase-first direction is under reassessment. No target stack or provider is selected; R03/R04 will reconcile current implementation and qualification requirements. (PRD0 PD-020; strategic record)
 - **Delivery:** mobile-first standalone experience and authorised co-branded integrated experiences. Integrated participants do not need a separate 11thONUS account; the same business programme can operate across authorised channels. (DEC-GOV-012; strategic record; PRD0–3)
+
+**Business participation (DEC-ID-008):** one permanent business identity, direct or authorised distributor-led adoption, and multiple authorised channels. Reward Program ownership and loyalty records stay with the participating business when distributor relationships change. Integrated adoption requires no separate login solely for that purpose. Distributor permissions are scoped; DEC-BUS-ACT-001 canonical activation and current owner Terms acceptance remain unchanged. Exact matching, authorisation/exit and settlement are not resolved by this decision.
 
 ## 2. Core Reward Model
 
