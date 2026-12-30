@@ -1,3 +1,5 @@
+> **2026-12-30 — R04 navigation (candidate, not new authority):** [Technology qualification requirements](../02-technical/11THONUS-REALIGN-001-R04-TECHNOLOGY-QUALIFICATION-REQUIREMENTS.md) record source and Miledge alignment, candidate comparison and required evidence. No provider selected, qualification run or engineering authority inferred. R05 closure and independent review remain.
+
 > **2026-12-30 — R03 navigation (candidate, not a new authority):** [Capability architecture](../02-technical/11THONUS-REALIGN-001-R03-CAPABILITY-ARCHITECTURE.md) maps approved R01/R02 directions to logical technical boundaries and source conflicts. Existing Firebase-native descriptions, coupled earning/redemption and 3–5 trial are historical where incompatible; no replacement provider, new technical decision or implementation selected. R04 qualification, R05 full TRD/RTM and governance reconciliation outstanding. Engineering held.
 
 ## 2026-12-29 — 11THONUS-REALIGN-001 / R01

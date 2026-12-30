@@ -8,6 +8,8 @@
 > **R03 realignment notice (2026-12-30):** The original Firebase-native disposition remains historical Founder-accepted evidence; source now contains PostgreSQL and Firebase dependencies. [R03 capability architecture](../02-technical/11THONUS-REALIGN-001-R03-CAPABILITY-ARCHITECTURE.md) is a candidate, not a new infrastructure classification or provider selection. R04 qualification and governed Miledge disposition update required; engineering held.
 
 
+> **R04 notice (2026-12-30):** [Qualification requirements candidate](../02-technical/11THONUS-REALIGN-001-R04-TECHNOLOGY-QUALIFICATION-REQUIREMENTS.md) records evaluation criteria, candidate order and verified Miledge direction. The original disposition is not rewritten; new infrastructure classification, provider selection and operational qualification require separate authority. No tests or infrastructure changes performed.
+
 # 11thONUS Infrastructure Disposition — Version 1.0
 
 ## 1. Purpose and Status

@@ -100,6 +100,8 @@ TRD 1–7, 8, 9, 10, 11, 12 and 23 carry bounded authority notices; TRD17 alread
 
 ## 7. R04 qualification handover
 
+> Subsequent documentation: [R04 qualification requirements candidate](11THONUS-REALIGN-001-R04-TECHNOLOGY-QUALIFICATION-REQUIREMENTS.md). It elaborates these inputs, not evidence that qualification or independent review occurred.
+
 | Qualification stream | Required evidence before any selection or implementation |
 |---|---|
 | Q1 domain/transport separation | Portability inventory of Firebase callables/triggers/auth/session/Firestore access and web SDK; proposed provider-neutral boundaries with equivalence criteria; bounded cost and operational implications. |
