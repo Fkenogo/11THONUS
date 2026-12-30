@@ -1,8 +1,8 @@
 > **Title:** TRD Chapter 17 — Subscription, Billing and Plan Enforcement  
-> **Version:** 1.0 · **Status:** **SUPERSESSION-BOUND — commercial model superseded by `DEC-SUB-014`; subscription-first body retained as historical text pending a governed rewrite** · **Classification:** Authoritative Technical  
+> **Version:** 1.0 · **Status:** **SUPERSESSION-BOUND — commercial model superseded by `DEC-SUB-014`; R05-B consumption-first requirements candidate at §17.0; subscription-first body historical** · **Classification:** Authoritative Technical  
 > **Governing document:** 11thONUS Platform Constitution; PRD  
 > **Source-of-truth path:** `docs/02-technical/trd/17-subscription-and-billing.md`  
-> **Last controlled update:** 2026-12-30 (R02-D04 / DEC-SUB-015 — distributor commercial arrangements and fixed three-unit trial; documentation only). Prior: 2026-09-29 — **supersession banner added** per `DEC-SUB-014` (`FD-COM-001`, Founder decision, 2026-09-29). Previously: 2026-07-16 (Phase 2 — relocated and renamed; metadata block added)
+> **Last controlled update:** 2026-12-30 (R05-B active commercial technical requirements and 35 stable-ID dispositions; history retained). Prior: 2026-12-30 (R02-D04 / DEC-SUB-015 — distributor commercial arrangements and fixed three-unit trial; documentation only). Prior: 2026-09-29 — **supersession banner added** per `DEC-SUB-014` (`FD-COM-001`, Founder decision, 2026-09-29). Previously: 2026-07-16 (Phase 2 — relocated and renamed; metadata block added)
 
 > **R05 reconciliation / 2026-12-30 (candidate):** Historical subscription-first body remains supersession-bound; exact three-unit standard trial, item-level admission/grace, business-level ledger, reward protection and direct/authorised distributor settlement. No wholesale/tier or extra redemption fees. Q-02/Q-07/Q-08. See [R05 reconciliation register](../../05-implementation/11THONUS-REALIGN-001-R05-PROGRAMME-GOVERNANCE-RECONCILIATION.md); historical body retained where incompatible, not new engineering authority.
 
@@ -28,6 +28,74 @@
 > **R02-D04 amendment (2026-12-30, DEC-SUB-015):** direct and authorised distributor-managed commercial relationships are approved; business-level consumption, capacity and reconciliation remain authoritative in 11thONUS. No new commission, wholesale pricing, settlement cadence or payment integration is approved. Technical design and implementation parity remain R03/R04 work.
 >
 > **Required next action:** a governed rewrite of this chapter for the consumption-first model, under a **separate** implementation/design authorization. No implementation is authorized by `DEC-SUB-014`.
+
+
+
+# 17.0 R05-B — Consumption-first technical requirements (current candidate)
+
+This section is the reconciled Phase 1 technical requirements candidate under DEC-SUB-014/015, DEC-LOY-019/021, DEC-LOY-011, DEC-BUS-ACT-001, and the accepted [Commercial Domain Design](../../05-implementation/reports/11THONUS-COMMERCIAL-DESIGN-001-consumption-first-commercial-domain-and-architecture-design-2026-09-30.md). It supersedes only conflicting subscription-first instructions in the historical body below, preserves stable IDs and does not release implementation. Existing commercial design is read with fixed trial 3 and independent item streams; detailed overflow and distributor contracts remain unapproved.
+
+## 17.0.1 Authority and model
+
+- Business is commercial customer; permanent business owns account, programme and history, whether direct or authorised distributor-managed collection/funding/settlement. Separate payer relationship and commercial agreement from loyalty authority. No pooled credits, commission, wholesale, unsecured distributor credit, new tier or payment integration.
+- Commercial Unit is one completed 10-verified-unit item-specific earning Circle, not one purchase, Verified Unit or redemption. Business-level Commercial Account owns signed unit balance, reservations/earmarks, usable capacity, restriction and settlement; item stream is business + beneficiary + programme + qualifying item. One active earning Circle per item stream; independently earned rewards do not block progression. Ten admitted units of one item earn its reward and exactly one consumption; no extra redemption charge.
+- Exactly three standard trial commercial units; auditable initial grant under existing permission and idempotency rules. No routine fourth/fifth or automatic repeat grant; separately governed adjustments remain available for corrective purposes only. DEC-SUB-013 remains open; no lifetime cap invented.
+- Preserve approved USD 2 equivalent; local BIF/RWF effective-dated administrator-configured price schedule, immutable price snapshot/provenance; actual price values not set here. No live FX or launch-market expansion. Distinguish integer monetary amount, currency, effective price schedule, quantity and variance/provenance; legal tax/receipt/retention requirements separately governed.
+
+## 17.0.2 Admission, consumption and recovery
+
+- Preserve one canonical server-side admission boundary following entitled-beneficiary verification and business review if required. Whole-record hold where insufficient usable capacity, earlier stream hold or restriction; pending admission does not create Verified Units or reward/ledger consumption. Already admitted item-circle may finish under grace. New-position requirements and reservation/earmark must be proved under independent progression; exact threshold-crossing/insufficient-capacity interaction and ordering require technical reconciliation. No partial verification policy inferred.
+- Preserve durable immutable admission and per-position earmark/funding provenance. Commercial owner decides using business account state; Loyalty owns verified allocation/reward. Defer physical schema and locking changes to approved future design; existing transactional admission/SQL and idempotent consumption projection are reuse candidates.
+- Completion generates durable reward/commercial source identity at the tenth same-item admitted unit. Projection consumes once per completed item circle, from the correct earmarked bucket with price snapshot; reconciliation finds missing/duplicate effects and retries safely. No redemption charge. Protect already-admitted commitments from trial adjustment; recoverable negative paid balance has no new hard floor or maximum; new starts held when usable capacity insufficient. No retroactive charges or adjustments invented.
+- Restriction cannot erase history or cancel valid earned rewards solely for commercial reasons; legitimate redemption remains available under DEC-LOY-011 and existing governed fraud/security/legal/validity exceptions. Business remains responsible for fulfilment.
+- Manual operator commercial commands retain existing Platform Administrator-only authority, idempotency, reason/reference and audit; owner Terms and canonical activation separate. No distributor or commercial admin ability to record/verify purchases or redeem on business's behalf from commercial status alone. Payment-provider and complimentary arrangements deferred; record/confirm/cancel/void and compensating entries preserve original facts. Business projections scoped; participant experience does not expose commercial balance.
+- Q-02/Q-07/Q-08 acceptance: exact 3 grant and repeat denial, 36 same-item units -> 3 completion facts (2 outstanding if 1 redeemed), mixed items do not pool, no duplicate charge under replay/reconciliation, insufficient capacity and item grace, signed ledger/negative recovery, price provenance, scoped funding and revocation, no redemption fee or retroactive revision. Tests not run; R05-B evidence mapping and R04 Q streams govern later qualification.
+
+## 17.0.3 Existing requirement IDs — disposition and replacement
+
+The following 35 stable IDs are retained as traceability anchors. REPLACE/ADAPT change the applicable launch interpretation, RETAIN preserves the invariant, DEFER retains historical future requirement without scope authority. Historical body and old physical mappings remain below. Do not resurrect the original subscription-first wording where contradictory.
+
+| Existing ID | Candidate disposition | Current requirement or explicit deferral |
+|---|---|---|
+| FR-SUB-001 | REPLACE | Business commercial account and authorised direct/distributor relationship; no subscription purchase required. |
+| FR-SUB-002 | REPLACE | Server-side capacity admission under business-level account, net of reservations; item-specific stream. |
+| FR-SUB-003 | RETAIN | Essential trust and security never paywalled. |
+| FR-SUB-004 | REPLACE | Capacity limits new earning-circle admission only; admitted position grace and earned reward protection remain. |
+| FR-SUB-005 | ADAPT | USD 2 equivalent; effective-dated administrator-set BIF/RWF local unit prices; actual launch values separate. |
+| FR-SUB-006 | REPLACE | Audited confirmed manual settlement/activation; no payment provider needed for launch. |
+| FR-SUB-007 | REPLACE | Eligible standard trial exactly 3 commercial units; no automatic repeat grant or routine 4/5; governed corrections only. |
+| FR-SUB-008 | DEFER | Plan upgrades deferred; preserve historical business and loyalty data. |
+| FR-SUB-009 | DEFER | Plan downgrades deferred; no new reduction of admitted obligations. |
+| FR-SUB-010 | RETAIN | Commercial standing or relationship changes cannot delete business or customer history. |
+| FR-SUB-011 | ADAPT | Active item-circle grace and restriction/restoration of new starts; no time-based plan grace invented. |
+| FR-SUB-012 | RETAIN | Earned valid rewards and history protected; governed exception handling DEC-LOY-011. |
+| FR-SUB-013 | ADAPT | Manual settlement, adjustments and consumption commands idempotent and auditable; future payment attempts deferred. |
+| FR-SUB-014 | ADAPT | Settlement/consumption records preserve applied price schedule/version and immutable provenance; invoices/receipts as legally required separately. |
+| FR-SUB-015 | ADAPT | Original settlement retained; cancellation/void via governed audit and compensating ledger entries where applicable. |
+| FR-SUB-016 | REPLACE | Shared server-side capacity/standing decision and admission port, not tier entitlements. |
+| FR-SUB-017 | REPLACE | Fixed trial exactly 3 and approved capacity/grace policy; governed commercial administration, no new Rules Studio configurable entitlement. |
+| FR-SUB-018 | RETAIN | Future provider credentials confined to authorised integration/secret boundary; no payment integration selected. |
+| FR-SUB-019 | ADAPT | Commercial records/documents permission-scoped and securely retained; legal retention requirements unresolved. |
+| FR-SUB-020 | ADAPT | Revalidate current item-stream admission and authority at trusted server; queued operation does not confer verified or commercial eligibility. |
+| SB-001 | REPLACE | Businesses are commercial customers directly or via approved distributor arrangements; ordinary participants do not pay. |
+| SB-002 | REPLACE | New starts require capacity; active item-circle grace and valid earned redemption protected; no entitlement bypass. |
+| SB-003 | RETAIN | Essential trust/security remains non-paywalled. |
+| SB-004 | DEFER | Tier/plan names and entitlement machinery not target for launch. |
+| SB-005 | ADAPT | Trusted server-confirmed settlement evidence; manual launch administration; provider integration deferred. |
+| SB-006 | RETAIN | Client success never proves settlement/payment or grants credit. |
+| SB-007 | ADAPT | Historical commercial unit pricing provenance retained; plan versions historical/deferred. |
+| SB-008 | RETAIN | Commercial changes do not rewrite or erase history. |
+| SB-009 | RETAIN | Earned progress and valid On Us history persist through commercial restrictions. |
+| SB-010 | RETAIN | Provider-specific external integration logic isolated where used. |
+| SB-011 | ADAPT | Settlements retain original record; governed compensating reversal rather than deletion. |
+| SB-012 | REPLACE | Capacity-changing and admission actions validate standing, usable capacity, reservations and item-specific grace. |
+| SB-013 | DEFER | Complimentary commercial arrangements remain DEC-SUB-013 OPEN_FOUNDER; standard trial not complimentary arrangement. |
+| SB-014 | ADAPT | Queued actions revalidate trusted current authority and admission on reconnect; no offline redemption/verification bypass. |
+| SB-015 | RETAIN | Historical price/settlement records immutable across price changes; invoices governed separately. |
+
+---
+
+# Historical Version 1.0 subscription-first chapter — retained for traceability, not current launch authority
 
 
 # 11thONUS

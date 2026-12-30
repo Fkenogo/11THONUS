@@ -4,6 +4,8 @@
 > **Source-of-truth path:** `docs/02-technical/trd/10-firestore-data-architecture.md`  
 > **Last controlled update:** 2026-09-26 (Alignment with DEC-LOY-016, DEC-LOY-017, and PB-013A-E sequence: §10.9.2 Reward Program Qualification Model updated for Business-owned Qualifying Item authority, version binding via `reward_program_version_qualifying_items`, purchase qualification by `qualifyingItemId`, optional Commerce Knowledge classification only, legacy junction supersession under migration 0019, and migration 0019 target preflight/backup operational requirements). Previously: 2026-08-07 (`DEC-PROD-012` Option D — §10.6.2 `gender` removed from the MVP `customerProfiles` schema; future-additive governance note added). Previously: 2026-07-16 (Phase 3B — §10.10.1 schema gains optional monetary fields + non-influence rule per DEC-DATA-003)
 
+> **R05-B authority clarification:** DEC-DATA-008 already approves PostgreSQL as authoritative durable transactional datastore, with Cloud SQL for PostgreSQL the previously approved preferred server-side managed host/access direction. The mixed Firebase/PostgreSQL implementation is a transition baseline, not approved dual authoritative target. Neon/Cloudflare evaluation candidates require a governed comparison and new disposition if selected; no automatic supersession, provisioning or migration.
+
 > **R05 reconciliation / 2026-12-30 (candidate):** Target item-specific stream and independent reward/earning semantics; inspect existing PostgreSQL and PR #312 additive schema separately. No schema change or migration approved. Q-02/Q-06. See [R05 reconciliation register](../../05-implementation/11THONUS-REALIGN-001-R05-PROGRAMME-GOVERNANCE-RECONCILIATION.md); historical body retained where incompatible, not new engineering authority.
 
 
@@ -645,7 +647,7 @@ schemaVersion: number;
 >      4. Explicit business/operational disposition of ambiguous historical rows before schema drop;
 >      5. Verified pre-0019 logical backup of the target database.
 > 8. **Historical Immutability**: Like all version attributes, the set of bound qualifying items and their snapshot attributes are immutable once a version is published. Modifying qualification rules requires authoring and publishing a new reward program version.
-> 9. **Storage Authority Boundary**: Cloud Firestore remains authoritative for its existing operational domains (Business identity, workforce memberships, Customer profile/identity triad, Branch). The PostgreSQL loyalty engine (`FD-PVL-001`) is authoritative for the Reward Program, Versioning, Qualifying Item, Purchase Record, and Verification transactional lifecycle spine.
+> 9. **Storage Authority Boundary**: At the observed historical implementation baseline Cloud Firestore remains authoritative for its existing operational domains (Business identity, workforce memberships, Customer profile/identity triad, Branch). The PostgreSQL loyalty engine (`FD-PVL-001`) is authoritative for the Reward Program, Versioning, Qualifying Item, Purchase Record, and Verification transactional lifecycle spine.
 
 ### Version Integrity Rule
 
@@ -800,13 +802,7 @@ It must be reconcilable against verifiedUnits.
 
 ### Active Cycle Uniqueness
 
-Only one active or reward-available cycle may exist per:
-
-- customer;
-- business;
-- Reward Program.
-
-This shall be enforced through transactional server logic.
+**Current requirement (DEC-LOY-019/021, DEC-LOY-002):** one active earning Circle per permanent beneficiary, business, Reward Program and qualifying item. Distinct qualifying items may have concurrent earning Circles; their verified units never pool. Previously earned rewards do not occupy the active earning slot. The reward is item-specific and independently redeemable. Transactional server enforcement, immutable facts and version provenance required. The preceding Firestore-oriented stored-state shape is historical, not the chosen migration/schema.
 
 # 10.12 Reward Domain Collections
 

@@ -4,6 +4,8 @@
 > **Source-of-truth path:** `docs/02-technical/trd/12-security-and-access-control.md`  
 > **Last controlled update:** 2026-08-07 (`DEC-PROD-012` Option D — sensitivity-example list annotated: gender not collected at MVP). Previously: 2026-08-01 (`IDENTITY-ALIGN-001` — §12.4.1 reframed: authentication providers are equal, per `DEC-IDENTITY-001`'s Authentication Principle, not a "preferred"-then-"future" hierarchy; the identity/authentication/verification separation §12.3 already established is unaffected and remains correct. See the [Decision Register](../../00-governance/decisions/decision-register.md) `DEC-IDENTITY-001` entry.) Previously: 2026-07-16 (Phase 2 — relocated and renamed; metadata block added)
 
+> **R05-B authority clarification:** DEC-AUTH-002 already approves a separately controlled external managed IdP boundary (Firebase Auth is not the target) and DEC-SEC-004/005 TOTP-only internal Administrator recovery invariants remain binding, including R5 confirmed provider-session revocation before factor removal, R7 exact enrollment/stale replacement protection, no bypass, no self-approval. Project AUTH-ARCH-003 (PR #243) records Supabase Auth self-hosted qualification preference, Keycloak fallback/control, Auth0 incomplete/not selected; Miledge WorkOS preferred managed candidate is a proposed comparison, not automatic supersession. No provider chosen; MOA applicability and any change to prior project-specific policy require explicit reconciliation.
+
 > **R05 reconciliation / 2026-12-30 (candidate):** Provider-independent participant registry, scoped assertions and grants; preserve sensitive authorization and deny rules. No login mandate for ordinary integrated participation. Q-03. See [R05 reconciliation register](../../05-implementation/11THONUS-REALIGN-001-R05-PROGRAMME-GOVERNANCE-RECONCILIATION.md); historical body retained where incompatible, not new engineering authority.
 
 
@@ -69,7 +71,7 @@ The authentication and authorization architecture shall ensure that:
 - Customers access only their own personal loyalty data.
 - Business users access only businesses where they hold active memberships.
 - A business cannot view customer activity with other businesses.
-- Only the registered customer can verify purchases recorded against their customer account.
+- Only the entitled beneficiary may verify an attributed purchase; an organisational beneficiary acts through an individually accountable, authorised representative. Partner authentication alone cannot verify purchases.
 - Critical commercial operations execute through trusted server services.
 - Privileged actions are attributable and auditable.
 - Suspended accounts lose access promptly.
@@ -79,7 +81,7 @@ The authentication and authorization architecture shall ensure that:
 
 # 12.3 Identity Architecture
 
-Firebase Authentication shall provide the authentication identity.
+**Current target direction:** A separately controlled external identity-provider boundary authenticates the actor under DEC-AUTH-002; provider subject/reference resolves to the 11thONUS durable identity. Firebase Auth is historical implementation, not selected target. Ordinary loyalty participation and partner recognition need not entail a standalone account.
 
 The Identity Domain shall provide the platform identity and business context.
 
@@ -155,7 +157,7 @@ Examples:
 - Google;
 - Apple.
 
-All linked providers shall resolve to one Firebase Authentication user and one 11thONUS platform user.
+Linked authentication references resolve to one durable platform identity under controlled linking and assurance; no mandatory Firebase account.
 
 Account linking must prevent accidental creation of duplicate customer identities.
 
@@ -163,7 +165,7 @@ Account linking must prevent accidental creation of duplicate customer identitie
 
 ## AIR-001
 
-One Firebase Authentication UID shall map to one active platform user.
+A validated provider subject/reference shall resolve to at most one active internal platform identity; provider identifiers are never permanent participant IDs or authorization proof.
 
 ## AIR-002
 

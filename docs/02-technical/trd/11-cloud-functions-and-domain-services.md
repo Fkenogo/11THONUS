@@ -668,36 +668,11 @@ Potential outcome:
 - one reward becomes available;
 - remaining 3 units require a defined business rule.
 
-For the MVP, the default policy should be explicitly configured.
-
-Recommended MVP rule:
-
-Additional verified units shall not enter a new Loyalty Cycle until the current reward is redeemed.
-
-Those units shall remain recorded as unapplied verified units associated with the customer and Reward Program.
-
-Alternative rules may be introduced later through Rules Studio.
-
-This policy prevents silently losing legitimate units while preserving one open cycle per Reward Program.
+**Current direction (DEC-LOY-019/021, DEC-SUB-014/015):** the same qualifying item's admitted quantity completes at ten; the corresponding reward and durable completion/consumption identity are created once. With sufficient required new-position capacity the remaining quantity is eligible to progress the next Circle without waiting on redemption. Example 8 + 5 of one item -> 10 and 3/10, one reward and one consumption. No cross-item pooling. Exact overflow ordering, historic pending reconciliation, version binding and whole-record admission/grace interaction remain design/evidence items; no new partial-admission policy inferred.
 
 # 11.21 Pending Verified Unit Allocation
 
-Where verified units cannot yet be applied because a reward remains available, the Loyalty Domain shall track them as pending allocation.
-
-The system must not:
-
-- discard them;
-- merge them into another Reward Program;
-- create multiple active cycles in the MVP.
-
-Once the outstanding reward is redeemed:
-
-- close the completed cycle;
-- create the next cycle;
-- apply pending verified units in order;
-- determine whether another reward becomes available.
-
-This processing must be idempotent.
+Preserve all verified-unit provenance, immutable allocation history and item-specific sequence. The old hold-until-redemption rule (DEC-LOY-008) is superseded. Do not discard units, mix qualifying items/programmes, create multiple active Circles in the same item stream or let redemption create the next earning slot. Commercial pending admission is a distinct pre-admission purchase state, not reward-blocked verified progress. Existing whole-record hold and retry rules remain authoritative until expressly changed. Prior verified pending units require a governed migration/reconciliation plan, not automatic release or retroactive charge. Allocation and consumption must be idempotent.
 
 # 11.22 Purchase Rejection Flow
 

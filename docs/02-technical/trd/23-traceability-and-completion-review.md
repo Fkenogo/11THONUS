@@ -678,19 +678,7 @@ The Reward Program terms shall clearly define the qualifying and reward items.
 
 **23.11 Quantity and Cycle Policy Reconciliation**
 
-One open architectural policy concerns verified quantities that cross a Loyalty Cycle threshold.
-
-The TRD currently recommends:
-
-- complete the active cycle;
-- create one available reward;
-- retain remaining verified units as pending;
-- do not open another active cycle until the outstanding reward is redeemed;
-- apply pending units after redemption.
-
-This policy supports one outstanding reward and one active earning journey at a time.
-
-It shall be treated as the MVP default unless the product owner approves another policy before implementation of the Loyalty Domain.
+DEC-LOY-021 supersedes DEC-LOY-008's hold-until-redemption policy. DEC-LOY-019 preserves item-specific streams. Earning completes at ten admitted same-item verified units, earning the corresponding reward and one consumption fact; new earning is independent of redemption, subject to commercial admission. Existing whole-record hold, item-position grace, version binding, immutable correction and ordering evidence remain. Exact multi-quantity threshold crossing, historic pending allocation and capacity insufficiency mechanics require qualification and controlled design; no partial admission, retroactive charge or automatic release decided here.
 
 **23.12 Reward Redemption Actor Reconciliation**
 
@@ -917,11 +905,7 @@ Already-earned, validly earned rewards remain redeemable during suspension **by 
 
 **OPD-006 - Pending Unit Allocation Policy**
 
-The MVP recommendation is to hold overflow units until redemption.
-
-This requires formal confirmation.
-
-**Required before:** Loyalty Domain implementation.
+**Historical recommendation superseded:** DEC-LOY-008 superseded by DEC-LOY-021; DEC-LOY-019 item scope retained. Exact independent overflow/capacity reconciliation is a future technical gate, not a decision to hold until redemption.
 
 **OPD-007 - Customer Phone Lookup**
 

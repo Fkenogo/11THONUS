@@ -222,13 +222,13 @@ The following capabilities are included in the MVP.
 **Loyalty Progress**
 
 - Verified Unit creation;
-- one active Loyalty Cycle per customer per Reward Program;
+- one active earning Circle per business, beneficiary, programme and qualifying item; independent outstanding rewards;
 - customer progress display;
 - business-visible progress where permitted;
 - threshold detection;
 - reward creation;
-- pending Verified Unit handling where a reward remains available;
-- next-cycle creation after redemption;
+- governed commercial pending admission and historical pending-unit reconciliation;
+- independent next earning Circle when admitted, not triggered by redemption;
 - permanent history.
 
 **Reward Redemption**
@@ -830,7 +830,7 @@ Convert customer-verified activity into accurate loyalty progress.
 **Exit Criteria**
 
 - progress can be reconstructed from Verified Units;
-- one active or reward-available cycle exists per customer and Reward Program;
+- one active earning Circle per exact item stream; independently outstanding rewards coexist;
 - no Verified Units are lost;
 - retrying verification produces one commercial outcome;
 - reward availability is deterministic.
@@ -849,9 +849,8 @@ Complete the core customer promise.
 - online validation;
 - atomic redemption;
 - duplicate-redemption prevention;
-- cycle closure;
-- next-cycle creation;
-- pending-unit allocation;
+- selected reward closure and audit (earning completion occurs at ten, not redemption);
+- no next-circle or pending-allocation side effects on redemption;
 - On Us Moment history;
 - customer celebration;
 - business redemption history;
@@ -862,7 +861,7 @@ Complete the core customer promise.
 - an available reward can be redeemed once;
 - concurrent redemption attempts produce one success;
 - customer sees the completed On Us Moment;
-- next cycle begins correctly;
+- redeeming a reward does not change current earning progress or commercial consumption;
 - all reward history remains available.
 
 **22.19 Phase 9 - Notifications**

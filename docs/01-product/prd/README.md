@@ -1,3 +1,5 @@
+> **R05-B — 2026-12-30:** [Detailed reconciliation](../../05-implementation/11THONUS-REALIGN-001-R05-B-DETAILED-RECONCILIATION.md) records the current candidate: 934 requirement records, 35 commercial dispositions, 47 historical work packages mapped; no promotion of historical implementation/acceptance statuses. Independent R05-C review pending, engineering and qualification on HOLD. No merge or deployment authorised.
+
 # Product Requirements Document (PRD) — Index
 
 > **R05 / 2026-12-30:** [Governance reconciliation candidate](../../05-implementation/11THONUS-REALIGN-001-R05-PROGRAMME-GOVERNANCE-RECONCILIATION.md) preserves October item-specific DEC-LOY-019 and December independent earning DEC-LOY-021 (prior identifier corrected); no new approval or engineering.

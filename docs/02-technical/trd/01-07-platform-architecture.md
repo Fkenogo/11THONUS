@@ -4,6 +4,8 @@
 > **Source-of-truth path:** `docs/02-technical/trd/01-07-platform-architecture.md`  
 > **Last controlled update:** 2026-07-16 (Phase 2 — relocated and renamed; metadata block added)
 
+> **R05-B authority clarification:** DEC-DATA-008 already approves PostgreSQL as authoritative durable transactional datastore, with Cloud SQL for PostgreSQL the previously approved preferred server-side managed host/access direction. The mixed Firebase/PostgreSQL implementation is a transition baseline, not approved dual authoritative target. Neon/Cloudflare evaluation candidates require a governed comparison and new disposition if selected; no automatic supersession, provisioning or migration. DEC-AUTH-002 already approves a separately controlled external managed IdP boundary (Firebase Auth is not the target) and DEC-SEC-004/005 TOTP-only internal Administrator recovery invariants remain binding, including R5 confirmed provider-session revocation before factor removal, R7 exact enrollment/stale replacement protection, no bypass, no self-approval. Project AUTH-ARCH-003 (PR #243) records Supabase Auth self-hosted qualification preference, Keycloak fallback/control, Auth0 incomplete/not selected; Miledge WorkOS preferred managed candidate is a proposed comparison, not automatic supersession. No provider chosen; MOA applicability and any change to prior project-specific policy require explicit reconciliation.
+
 > **R05 reconciliation / 2026-12-30 (candidate):** Replace target domain assumptions with R03 logical boundaries; no separate service per capability; platform owns business, programme, item stream and commercial truth. See [R05 reconciliation register](../../05-implementation/11THONUS-REALIGN-001-R05-PROGRAMME-GOVERNANCE-RECONCILIATION.md); historical body retained where incompatible, not new engineering authority.
 
 
@@ -682,7 +684,7 @@ This event-driven model ensures that domains remain independent while working to
 | Search             | Discovery                       | Commerce Knowledge                   |
 | Notification       | Messaging                       | Reward, Purchase, Integration        |
 | Reporting          | Analytics                       | All domains                          |
-| Subscription       | Plans, entitlements, subscriptions, invoices, billing obligations | Identity, Integration |
+| Commercial (historical Subscription) | Business accounts, capacity, reservations, consumption, price snapshots, commercial settlement and audit | Identity, Integration |
 | Integration        | Provider adapters, webhooks, external requests | (consumed by Notification, Subscription) |
 | Administration     | Platform Governance             | All domains                          |
 | Intelligence       | Recommendations                 | Reporting, Trust, Commerce Knowledge |
