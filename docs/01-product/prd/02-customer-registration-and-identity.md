@@ -2,9 +2,9 @@
 > **Version:** 1.0 · **Status:** Draft for review (pre-freeze) · **Classification:** Authoritative Product  
 > **Governing document:** 11thONUS Platform Constitution  
 > **Source-of-truth path:** `docs/01-product/prd/02-customer-registration-and-identity.md`  
-> **Last controlled update:** 2026-12-30 (11THONUS-REALIGN-001 / R02 candidate; documentation only). Prior: 2026-08-07 (`DEC-PROD-012` Option D — §5 optional registration list: gender removed from MVP). Previously: 2026-08-01 (`IDENTITY-ALIGN-001` — §5 Steps 2–4 and §7 Customer Account Status corrected to remove the "phone verification gates account creation/Active status" wording contradicted by `DEC-IDENTITY-001` (2026-08-01): standard participation no longer requires phone verification; a customer's identity and `Active` status are established at registration, independent of whether any authentication provider's verification step is later completed. See the [Decision Register](../../00-governance/decisions/decision-register.md) `DEC-IDENTITY-001` entry. Previously: 2026-07-16 (Phase 2 — relocated and renamed; metadata block added)
+> **Last controlled update:** 2026-12-30 (R02-D01 / DEC-ID-007 — Founder-approved product identity direction; documentation only). Prior: 2026-12-30 (11THONUS-REALIGN-001 / R02 candidate; documentation only). Prior: 2026-08-07 (`DEC-PROD-012` Option D — §5 optional registration list: gender removed from MVP). Previously: 2026-08-01 (`IDENTITY-ALIGN-001` — §5 Steps 2–4 and §7 Customer Account Status corrected to remove the "phone verification gates account creation/Active status" wording contradicted by `DEC-IDENTITY-001` (2026-08-01): standard participation no longer requires phone verification; a customer's identity and `Active` status are established at registration, independent of whether any authentication provider's verification step is later completed. See the [Decision Register](../../00-governance/decisions/decision-register.md) `DEC-IDENTITY-001` entry. Previously: 2026-07-16 (Phase 2 — relocated and renamed; metadata block added)
 
-> **R02 realignment candidate — 2026-12-30.** **Approved:** integrated customers retain their relationship with the host and can receive a loyalty code in the background, with no mandatory standalone account; one reusable code per telephone is the Founder direction in the strategic discussion. Preserve DEC-IDENTITY-001: ordinary participation does not require mandatory phone verification, and phone-number changes do not erase permanent loyalty identity. **Candidate requirements:** normalised telephone matching, trusted assertions, safe recognition of existing identities, change/recovery, recycled/shared numbers and conflict handling. Proof for linking an existing identity is not universal onboarding verification; never silently merge or transfer rewards on phone equality alone. Exact matching and recovery rules require disposition. This is documentation only, under DEC-GOV-012 / DEC-LOY-019 and the [strategic record](../../00-governance/11THONUS-STRATEGY-001.md). No engineering authority. Where historical text conflicts with these approved directions, the decisions govern.
+> **R02 / R02-D01 — 2026-12-30.** **Approved (DEC-ID-007):** one permanent loyalty identity per participant, one reusable loyalty code (existing Loyalty Number), telephone as primary matching reference rather than immutable identity. Integrated customers retain their host relationship and require no separate 11thONUS account. Preserve DEC-IDENTITY-001 ordinary participation without mandatory phone verification, DEC-ID-001 portability and existing code/QR semantics. **R03 reconciliation:** normalisation, reliable linking/partner assertions, changed/recycled/shared numbers, duplicate/conflict handling and recovery; phone equality alone must not transfer protected access or rewards. DEC-ID-004 staff phone lookup and R02-D03 organisational representation remain open. Documentation only; no engineering authority.
 
 
 # 11thONUS
@@ -42,19 +42,11 @@ A new customer should be able to register in less than two minutes.
 
 # 3\. Customer Identity Philosophy
 
-The customer does not register with a business.
-
-The customer registers with **11thONUS**.
-
-Businesses participate within the customer's loyalty ecosystem.
-
-This distinction is fundamental.
-
-The customer owns one platform identity that can interact with thousands of businesses.
+A participant can join through 11thONUS directly or through an authorised distributor without a separate 11thONUS account. Each participant owns one permanent loyalty identity across participating businesses and channels (DEC-ID-001 / DEC-ID-007); telephone number is the primary matching reference used to recognise the existing identity, not the identity itself. The host may retain its own customer relationship. Recognition never implies an unrestricted right to access protected history.
 
 # 4\. Customer Identity Components
 
-Every customer account shall contain five core identities.
+The participant's permanent loyalty identity is distinct from authentication and profile attributes. The existing identity triad (internal ID, Loyalty Number, QR) remains; integrated participation does not require a separate customer account.
 
 ## Identity 1
 
@@ -84,7 +76,7 @@ Characteristics
 - may be shared
 - linked to one customer only
 
-This becomes the customer's loyalty identity.
+This is the participant's reusable public loyalty code (Loyalty Number), linked to the permanent internal identity; it is neither the internal identity nor a credential.
 
 ## Identity 3
 
@@ -106,9 +98,7 @@ Examples
 - email
 - future authentication providers
 
-Used only for account access.
-
-Never used publicly.
+Authentication credentials establish access under DEC-IDENTITY-001. Telephone may separately serve as the primary matching reference for authorised recognition; the number is not a public loyalty code, an immutable identity or proof of access. No mandatory phone authentication or phone verification for ordinary participation.
 
 ## Identity 5
 
@@ -125,7 +115,7 @@ Contains
 
 # 5\. Registration Journey
 
-The MVP registration flow should be intentionally simple.
+The standalone registration flow should be intentionally simple. In an integrated experience, authorised host participation may establish or recognise the loyalty identity without a separate 11thONUS registration or sign-in. Exact partner assertion, safe matching and minimum data/consent collection flows remain R03 reconciliation items; the steps below describe the standalone journey.
 
 ## Step 1
 
@@ -575,7 +565,7 @@ Merge
 
 Historical Records Preserved
 
-The loyalty number of the surviving account remains.
+The loyalty number of the surviving identity remains. This is a historical candidate merge workflow, not approval for automatic merge; matching telephone alone does not authorise transfer or merge, and R03 must reconcile conflict handling, history protection and authorised recovery.
 
 # 24\. Account Recovery
 
@@ -609,7 +599,7 @@ Data retention shall follow platform policy and legal requirements.
 
 ## FR-CI-001
 
-The system shall generate one permanent loyalty number for every registered customer.
+The system shall establish one permanent loyalty identity and one reusable loyalty number per participant, recognising an existing identity by authorised telephone-based matching rather than issuing duplicates; no separate account is required for integrated participation.
 
 ## FR-CI-002
 
@@ -617,11 +607,11 @@ The system shall generate one QR code linked to the loyalty number.
 
 ## FR-CI-003
 
-The loyalty number shall remain unchanged for the lifetime of the customer account.
+The loyalty number shall remain unchanged for the lifetime of the participant's permanent loyalty identity, regardless of account or channel changes.
 
 ## FR-CI-004
 
-Changing phone number shall not affect loyalty identity.
+Changing the primary telephone matching reference shall not replace the permanent loyalty identity, loyalty number or earned progress.
 
 ## FR-CI-005
 
@@ -677,11 +667,11 @@ Redeemed
 
 BR-017
 
-Each customer owns one permanent loyalty identity.
+Each participant owns one permanent loyalty identity and one reusable loyalty number across authorised participating channels.
 
 BR-018
 
-Loyalty identity survives authentication changes.
+Loyalty identity survives authentication and telephone-reference changes; matching reference alone confers no account access.
 
 BR-019
 
@@ -742,7 +732,9 @@ Or reject entire purchase?
 
 This section is approved when:
 
-- Every customer has one permanent loyalty identity.
+- Every participant has one permanent loyalty identity and one reusable loyalty code; the same established match through two authorised channels does not cause duplicate issuance.
+- A legitimate telephone change preserves identity, code and progress; a recycled or shared number cannot silently transfer another participant's account access or rewards.
+- Integrated participation requires no additional 11thONUS registration, and ordinary participation is not gated on mandatory phone verification. Detailed conflict, linking and recovery acceptance tests follow R03.
 - Loyalty numbers are independent of authentication.
 - Friends and family use of loyalty numbers is clearly defined.
 - Customer verification is mandatory before loyalty progress updates.

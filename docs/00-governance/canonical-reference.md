@@ -8,7 +8,7 @@ Founder explicitly approved D-01 and D-02, documentation only, engineering remai
 > **Version:** 1.0 (Phase 1 consolidation) · **Status:** Controlled navigation/reference document · **Classification:** Working (controlled reference — does not override Constitution, PRD or TRD)  
 > **Governing document:** 11thONUS Platform Constitution; PRD; TRD  
 > **Source-of-truth path:** `docs/00-governance/canonical-reference.md`  
-> **Last controlled update:** 2026-12-30 (11THONUS-REALIGN-001 / R02 candidate; documentation only). Prior: 2026-08-01 (`IDENTITY-ALIGN-001` — §10 MVP Boundaries corrected: "customer identity (phone auth, loyalty number, QR)" baked phone authentication into the scope statement, contradicted by `DEC-IDENTITY-001`'s Authentication Principle (equal providers) and Standard Participation Principle (no mandatory phone verification); corrected to describe identity as provider-independent. See the [Decision Register](decisions/decision-register.md) `DEC-IDENTITY-001` entry.) Previously: 2026-07-16 (Phase 4 — §11 updated: requirement-ID renumbering executed per DEC-GOV-006)
+> **Last controlled update:** 2026-12-30 (R02-D01 / DEC-ID-007 — Founder-approved product identity direction; documentation only). Prior: 2026-12-30 (11THONUS-REALIGN-001 / R02 candidate; documentation only). Prior: 2026-08-01 (`IDENTITY-ALIGN-001` — §10 MVP Boundaries corrected: "customer identity (phone auth, loyalty number, QR)" baked phone authentication into the scope statement, contradicted by `DEC-IDENTITY-001`'s Authentication Principle (equal providers) and Standard Participation Principle (no mandatory phone verification); corrected to describe identity as provider-independent. See the [Decision Register](decisions/decision-register.md) `DEC-IDENTITY-001` entry.) Previously: 2026-07-16 (Phase 4 — §11 updated: requirement-ID renumbering executed per DEC-GOV-006)
 
 # 11thONUS Canonical Reference
 
@@ -41,6 +41,8 @@ Founder explicitly approved D-01 and D-02, documentation only, engineering remai
 - **OPEN:** detailed overflow allocation, ordering/version binding and admission boundary behaviour must be reconciled in R03. DEC-LOY-008 is superseded; hold-until-redemption is not current direction. Redemption is performed by the authorized business user after online validation; it is atomic and once-only. (TRD23 §23.12)
 
 ## 3. Trust Principles (non-negotiable)
+
+**Participant recognition (DEC-ID-007):** one permanent loyalty identity, one reusable Loyalty Number/code, telephone as primary matching reference rather than immutable identity. An established match across authorised participating channels reuses that identity; integrated users need no separate account. Existing DEC-IDENTITY-001 progressive verification, DEC-ID-001 portability and code/QR semantics remain. A matching number alone grants no access or transfer, and DEC-ID-004 business-staff phone lookup remains open; safe linking and recovery design belong to R03.
 
 1. **Every Purchase Record remains pending (`waiting_for_customer`) until the entitled participant verifies it through an authorised experience — regardless of recorder:** owner, manager, staff, POS, API or offline sync. No actor is exempt. (PRD0 §14.1–14.2, PD-013/PD-014; PRD1 AP-005/BR-005/BR-009; PRD5 BR-052/BR-058; Consolidation Audit §3.5, §9.1)
 2. Only verified Purchase Records create **Verified Units**; pending, rejected and disputed records never contribute. (PRD4 CVLE-003..006)

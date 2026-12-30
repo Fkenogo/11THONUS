@@ -129,3 +129,13 @@ Authority: Founder instructed proceed with R02, DEC-GOV-012 and DEC-LOY-019. STA
 - R02 is a reviewable candidate, not closure of all requirements; chapter-specific candidate notes must be resolved or explicitly deferred before freezing new requirement IDs and full traceability. R03 technical mapping, TRD, programme and governance reconciliation remain outstanding. Preserve historical records and existing implementation as evidence rather than assuming parity.
 
 No code, migration, configuration, installation, deployment, production access, merge or additional expenditure authorised. No application tests run; documentation comparison and read-back required. Next owner: Technical Lead with Founder for substantive product decisions and R03 boundary; no coding agent assignment.
+
+## 2026-12-30 — R02-D01 Founder disposition (DEC-ID-007)
+
+**Approved:** one permanent identity per participant, one reusable Loyalty Number/code, telephone as primary matching reference rather than immutable identity. Existing participant can be recognised across authorised channels without a compulsory standalone account. [Founder evidence](decisions/evidence/FD-R02-D01-participant-identity-2026-12-30.md).
+
+DEC-ID-001, DEC-IDENTITY-001, DEC-DATA-007 and DEC-CUST-ID-ART-001 preserved; DEC-ID-004 staff lookup remains open. No mandatory phone verification for ordinary participation. Matching alone is not authentication, proof of ownership, or authorisation to merge or transfer. R03 retains safe matching, partner assertions, phone change/reassignment, duplicate conflicts, recovery, data boundaries, and technical/acceptance parity design. This closes the R02-D01 product principle only; organisational beneficiary/delegation is R02-D03.
+
+START-01: main/merge-base ebcc5d06771f69cf4f8001948e10646f451a83ab; existing PR #320 open/draft; branch docs/11thonus-strategy-001 starting head b2a4377eb7184abefa27b43d0b37972343abdf11 (20 ahead, 0 behind). Repository instructions, decision procedure, DEC-IDENTITY-001 evidence, decision register, PRD and canonical reference checked. Start from this head; do not use older standalone-only identity assumptions. Remote-only documentation; local worktree/runtime/preview not inspected. PASS WITH EXPLICIT LIMITATIONS. No code, deployment, merge, provider or expenditure authorised.
+
+Product document corrections: register/evidence, PRD00/01/02, canonical reference, RTM 6 existing rows (no implementation status change), strategic record and changes log. Next product decision R02-D02 distributor-led business onboarding, then D03 and D04. Engineering remains on hold.

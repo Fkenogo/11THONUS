@@ -2,7 +2,7 @@
 > **Version:** 1.0 · **Status:** Draft for review (pre-freeze) · **Classification:** Authoritative Product  
 > **Governing document:** 11thONUS Platform Constitution  
 > **Source-of-truth path:** `docs/01-product/prd/01-accounts-roles-and-permissions.md`  
-> **Last controlled update:** 2026-12-30 (11THONUS-REALIGN-001 / R02 candidate; documentation only). Prior: 2026-07-16 (Phase 4 — §18 FR-RP-001..010 renamed to FR-AUTHZ-001..010 per DEC-GOV-006; no wording changed)
+> **Last controlled update:** 2026-12-30 (R02-D01 / DEC-ID-007 — Founder-approved product identity direction; documentation only). Prior: 2026-12-30 (11THONUS-REALIGN-001 / R02 candidate; documentation only). Prior: 2026-07-16 (Phase 4 — §18 FR-RP-001..010 renamed to FR-AUTHZ-001..010 per DEC-GOV-006; no wording changed)
 
 > **R02 realignment candidate — 2026-12-30.** **Approved:** integrated participation does not require a standalone 11thONUS account; loyalty identity, authentication, permissions and purchase verification remain distinct under DEC-IDENTITY-001. Existing individual accountability and business permission boundaries remain. **Candidate requirements:** distinguish distributor organisation, its authorised representatives and scoped channel/service actors from business owners and customers; no implicit access to another business or consumer history. An organisational referral beneficiary would require an accountable authorised representative; no automatic delegation or shared account. Exact authority and consent model remain open. This is documentation only, under DEC-GOV-012 / DEC-LOY-019 and the [strategic record](../../00-governance/11THONUS-STRATEGY-001.md). No engineering authority. Where historical text conflicts with these approved directions, the decisions govern.
 
@@ -105,7 +105,7 @@ Deactivation or account deletion must not remove prior commercial or audit recor
 
 ## 3.1 One Person, One Platform Identity
 
-Each natural person should have one primary 11thONUS user identity.
+Each natural person should have one primary 11thONUS user identity. Loyalty participation also follows DEC-ID-007: one permanent participant identity and reusable Loyalty Number, with telephone as primary matching reference; integrated participation does not require a separate user account. Matching is not authentication or membership authority. Organisational beneficiary identity and delegation remain R02-D03.
 
 That identity may be associated with one or more role contexts.
 
@@ -157,7 +157,7 @@ This ID must not change when:
 
 ## 3.5 Public Customer Loyalty Number
 
-Customers shall also receive a public loyalty number.
+Participants shall receive or reuse one public loyalty number across authorised experiences, tied to the permanent identity (DEC-ID-007).
 
 This number:
 
@@ -687,7 +687,7 @@ The invited user must accept the invitation before becoming active.
 
 ## 13.3 Existing Users
 
-If the phone number or email already belongs to a user, the membership should attach to the existing platform identity.
+If the phone number or email matches a user, membership may attach to the existing platform identity only through the authorised invitation/acceptance and identity-resolution flow. Matching reference alone never grants membership or protected access. DEC-ID-007 is a loyalty recognition decision, not a change to staff authentication policy.
 
 ## 13.4 New Users
 
