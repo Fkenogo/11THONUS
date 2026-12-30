@@ -2,9 +2,9 @@
 > **Version:** 1.0 · **Status:** Draft for review (pre-freeze) · **Classification:** Authoritative Product  
 > **Governing document:** 11thONUS Platform Constitution  
 > **Source-of-truth path:** `docs/01-product/prd/00-product-foundation.md`  
-> **Last controlled update:** 2026-12-30 (R02-D02 / DEC-ID-008 — Founder-approved business identity and distributor participation; documentation only). Prior: 2026-12-30 (R02-D01 / DEC-ID-007 — Founder-approved product identity direction; documentation only). Prior: 2026-12-30 (11THONUS-REALIGN-001 / R02 candidate; documentation only). Prior: 2026-07-16 (Phase 3B — §14.3 corrected per DEC-LOY-010: individual rejection confirmed)
+> **Last controlled update:** 2026-12-30 (R02-D03 / DEC-LOY-020 — Founder-approved individual and organisational referral participation; documentation only). Prior: 2026-12-30 (R02-D02 / DEC-ID-008 — Founder-approved business identity and distributor participation; documentation only). Prior: 2026-12-30 (R02-D01 / DEC-ID-007 — Founder-approved product identity direction; documentation only). Prior: 2026-12-30 (11THONUS-REALIGN-001 / R02 candidate; documentation only). Prior: 2026-07-16 (Phase 3B — §14.3 corrected per DEC-LOY-010: individual rejection confirmed)
 
-> **R02 realignment candidate — 2026-12-30.** **Approved:** standalone and co-branded integrated experiences use the same loyalty rules, programme across authorised channels, no mandatory integrated customer account; PEWA launch is independent. Referral-led acquisition is in scope at mandate level, not a separate reward mechanism. **Approved (DEC-ID-008):** one permanent business identity with direct, distributor-led and multi-channel adoption, business-owned programmes and continuity on distributor change. **Candidate:** detailed distributor authorisation and organisational beneficiary journeys require resolution; technology reassessment is deferred to R03/R04. Existing MVP boundary describes the historical release, not permission to implement the expanded scope. This is documentation only, under DEC-GOV-012 / DEC-LOY-019 and the [strategic record](../../00-governance/11THONUS-STRATEGY-001.md). No engineering authority. Where historical text conflicts with these approved directions, the decisions govern.
+> **R02 realignment candidate — 2026-12-30.** **Approved:** standalone and co-branded integrated experiences use the same loyalty rules, programme across authorised channels, no mandatory integrated customer account; PEWA launch is independent. **Approved (DEC-LOY-020):** individual and organisational code holders may earn from personal, shared or referred qualifying purchases where their programme permits, using the same customer-verified 10+1 engine. Organisations own their code independently of employee accounts; authorised representative mechanics require R03 design. **Approved (DEC-ID-008):** one permanent business identity with direct, distributor-led and multi-channel adoption, business-owned programmes and continuity on distributor change. **Candidate:** detailed distributor authorisation and organisational beneficiary representation/attribution workflows require resolution; technology reassessment is deferred to R03/R04. Existing MVP boundary describes the historical release, not permission to implement the expanded scope. This is documentation only, under DEC-GOV-012 / DEC-LOY-019 and the [strategic record](../../00-governance/11THONUS-STRATEGY-001.md). No engineering authority. Where historical text conflicts with these approved directions, the decisions govern.
 
 
 # 11thONUS
@@ -546,7 +546,7 @@ Each approved unit may contribute separately toward progress.
 
 ## 14.1 Cardinal Rule
 
-No recorded purchase contributes to customer progress until the customer verifies it.
+No recorded purchase contributes to participant progress until it is verified by the entitled participant. For organisations this means an authorised accountable representative acting for that organisation (DEC-LOY-020); exact authority design remains R03. The selling business or distributor cannot substitute its approval for participant verification.
 
 ## 14.2 Applies to All Recorders
 
@@ -1166,7 +1166,7 @@ The following decisions are approved for the current product direction:
 | PD-007 | Businesses define their own eligible products and services.                           |
 | PD-008 | Loyalty progress remains separate by business and product.                            |
 | PD-009 | Multiple units may be recorded in one purchase.                                       |
-| PD-010 | Friends and family may contribute only where the business allows it.                  |
+| PD-010 | Personal, shared and referred qualifying purchases are permitted only under the business's applicable Reward Program policy; individual or organisational code holders may benefit.                  |
 | PD-011 | Every staff member must have an individual account.                                   |
 | PD-012 | Shared staff accounts are not permitted.                                              |
 | PD-013 | Every purchase remains pending until verified by the customer.                        |

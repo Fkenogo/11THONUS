@@ -2,7 +2,7 @@
 > **Version:** 1.0 · **Status:** Draft for review (pre-freeze) · **Classification:** Authoritative Product  
 > **Governing document:** 11thONUS Platform Constitution  
 > **Source-of-truth path:** `docs/01-product/prd/04-customer-verified-loyalty.md`  
-> **Last controlled update:** 2026-12-30 (11THONUS-REALIGN-001 / R02 candidate; documentation only). Prior: 2026-07-16 (Phase 4 — §19 gained IDs FR-CVLE-001..013 per DEC-GOV-006; no wording changed)
+> **Last controlled update:** 2026-12-30 (R02-D03 / DEC-LOY-020 — Founder-approved individual and organisational referral participation; documentation only). Prior: 2026-12-30 (11THONUS-REALIGN-001 / R02 candidate; documentation only). Prior: 2026-07-16 (Phase 4 — §19 gained IDs FR-CVLE-001..013 per DEC-GOV-006; no wording changed)
 
 > **R02 realignment candidate — 2026-12-30.** **Approved:** fixed 10+1, independent earning and reward lifecycles; capacity admission and earned-reward protection are unchanged. Preserve one active earning circle per customer/programme, multiple available rewards, authoritative verification and immutable history. Exact overflow mechanics remain unresolved. This is documentation only, under DEC-GOV-012 / DEC-LOY-019 and the [strategic record](../../00-governance/11THONUS-STRATEGY-001.md). No engineering authority. Where historical text conflicts with these approved directions, the decisions govern.
 
@@ -316,19 +316,9 @@ This applies equally to:
 - laundry items
 - any qualifying unit defined by the business.
 
-# 9\. Shared Loyalty Number Rules
+# 9\. Shared and Referral Loyalty Number Rules
 
-Where enabled:
-
-Another person may quote the registered customer's loyalty number.
-
-The business records the qualifying units.
-
-The registered customer verifies those units.
-
-Only after verification do they become Verified Units.
-
-The person making the purchase never owns the loyalty progress.
+Under DEC-LOY-020 and DEC-LOY-007, personal, shared or referred qualifying sales may be attributed to an individual or organisational code holder where the applicable Reward Program permits. The selling business or authorised channel records the qualifying purchase; its beneficiary verifies it (organisation through an authorised accountable representative, authority mechanism pending R03). Only verified and commercially admitted units contribute. The purchaser does not gain the beneficiary's account access or loyalty progress from quoting the code. Referral alone is not a qualifying sale and no automatic double attribution is allowed. Exact attribution, eligible event and correction rules remain R03 reconciliation.
 
 # 10\. Reward Calculation
 

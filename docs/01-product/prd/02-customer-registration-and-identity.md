@@ -2,9 +2,9 @@
 > **Version:** 1.0 · **Status:** Draft for review (pre-freeze) · **Classification:** Authoritative Product  
 > **Governing document:** 11thONUS Platform Constitution  
 > **Source-of-truth path:** `docs/01-product/prd/02-customer-registration-and-identity.md`  
-> **Last controlled update:** 2026-12-30 (R02-D01 / DEC-ID-007 — Founder-approved product identity direction; documentation only). Prior: 2026-12-30 (11THONUS-REALIGN-001 / R02 candidate; documentation only). Prior: 2026-08-07 (`DEC-PROD-012` Option D — §5 optional registration list: gender removed from MVP). Previously: 2026-08-01 (`IDENTITY-ALIGN-001` — §5 Steps 2–4 and §7 Customer Account Status corrected to remove the "phone verification gates account creation/Active status" wording contradicted by `DEC-IDENTITY-001` (2026-08-01): standard participation no longer requires phone verification; a customer's identity and `Active` status are established at registration, independent of whether any authentication provider's verification step is later completed. See the [Decision Register](../../00-governance/decisions/decision-register.md) `DEC-IDENTITY-001` entry. Previously: 2026-07-16 (Phase 2 — relocated and renamed; metadata block added)
+> **Last controlled update:** 2026-12-30 (R02-D03 / DEC-LOY-020 — Founder-approved individual and organisational referral participation; documentation only). Prior: 2026-12-30 (R02-D01 / DEC-ID-007 — Founder-approved product identity direction; documentation only). Prior: 2026-12-30 (11THONUS-REALIGN-001 / R02 candidate; documentation only). Prior: 2026-08-07 (`DEC-PROD-012` Option D — §5 optional registration list: gender removed from MVP). Previously: 2026-08-01 (`IDENTITY-ALIGN-001` — §5 Steps 2–4 and §7 Customer Account Status corrected to remove the "phone verification gates account creation/Active status" wording contradicted by `DEC-IDENTITY-001` (2026-08-01): standard participation no longer requires phone verification; a customer's identity and `Active` status are established at registration, independent of whether any authentication provider's verification step is later completed. See the [Decision Register](../../00-governance/decisions/decision-register.md) `DEC-IDENTITY-001` entry. Previously: 2026-07-16 (Phase 2 — relocated and renamed; metadata block added)
 
-> **R02 / R02-D01 — 2026-12-30.** **Approved (DEC-ID-007):** one permanent loyalty identity per participant, one reusable loyalty code (existing Loyalty Number), telephone as primary matching reference rather than immutable identity. Integrated customers retain their host relationship and require no separate 11thONUS account. Preserve DEC-IDENTITY-001 ordinary participation without mandatory phone verification, DEC-ID-001 portability and existing code/QR semantics. **R03 reconciliation:** normalisation, reliable linking/partner assertions, changed/recycled/shared numbers, duplicate/conflict handling and recovery; phone equality alone must not transfer protected access or rewards. DEC-ID-004 staff phone lookup and R02-D03 organisational representation remain open. Documentation only; no engineering authority.
+> **R02 / R02-D01 — 2026-12-30.** **Approved (DEC-ID-007):** one permanent loyalty identity per participant, one reusable loyalty code (existing Loyalty Number), telephone as primary matching reference rather than immutable identity. Integrated customers retain their host relationship and require no separate 11thONUS account. Preserve DEC-IDENTITY-001 ordinary participation without mandatory phone verification, DEC-ID-001 portability and existing code/QR semantics. **R03 reconciliation:** normalisation, reliable linking/partner assertions, changed/recycled/shared numbers, duplicate/conflict handling and recovery; phone equality alone must not transfer protected access or rewards. DEC-ID-004 staff phone lookup remains open. DEC-LOY-020 approves organisation-owned loyalty identity; representative authority and organisation recognition design remain R03 items, not a personal telephone match. Documentation only; no engineering authority.
 
 
 # 11thONUS
@@ -306,13 +306,9 @@ What have I already earned?
 
 Reward history.
 
-# 12\. Friends and Family Model
+# 12\. Shared and Referral Participation
 
-This section replaces traditional referral thinking.
-
-The loyalty number belongs to one registered customer.
-
-The customer may choose to share that loyalty number.
+The loyalty number belongs to one registered individual or organisational beneficiary. Where permitted by the applicable Reward Program version, the code holder may earn from personal purchases, purchases attributed to its code by others, or referred qualifying sales. An organisation owns its own permanent identity and code, independently of its employees' personal accounts/numbers, and acts through authorised individually accountable representatives. Exact organisational identity resolution, grants/revocation and referral evidence remain R03 items. The following example preserves the individual shared-code journey.
 
 Example
 
@@ -366,9 +362,7 @@ He simply quotes her loyalty number.
 
 # 13\. Customer Verification Philosophy
 
-Verification belongs exclusively to the registered customer.
-
-Verification is not delegated.
+Verification belongs exclusively to the entitled beneficiary. An individual does not delegate verification by sharing their loyalty number. An organisational beneficiary acts through an authorised representative of that organisation, not another individual's personal account. The exact representation and conflict-handling mechanism is pending R03.
 
 Not even to:
 
@@ -623,7 +617,7 @@ Only verified purchases shall contribute toward loyalty progress.
 
 ## FR-CI-007
 
-Friends or family may quote the customer's loyalty number where the business permits.
+An individual or organisational code holder may receive attribution for shared or referred qualifying purchases where the applicable Reward Program permits.
 
 ## FR-CI-008
 
@@ -635,7 +629,7 @@ Businesses shall record purchases against the loyalty number.
 
 ## FR-CI-010
 
-The registered customer shall remain the only person able to verify those purchases.
+Only the entitled beneficiary may verify attributed purchases; an organisational beneficiary acts through authorised accountable representatives.
 
 ## FR-CI-011
 
@@ -683,7 +677,7 @@ Customer verification is mandatory regardless of who recorded the purchase.
 
 BR-021
 
-Friends or family may quote the customer's loyalty number only where permitted by the business.
+Shared or referred qualifying purchases may be attributed to individual or organisational code holders only where permitted by the applicable Reward Program.
 
 BR-022
 
@@ -691,7 +685,7 @@ Sharing a loyalty number never grants account access.
 
 BR-023
 
-Only the registered customer may verify purchases.
+Only the entitled beneficiary may verify purchases; an organisational beneficiary acts through an authorised accountable representative.
 
 BR-024
 
@@ -736,7 +730,7 @@ This section is approved when:
 - A legitimate telephone change preserves identity, code and progress; a recycled or shared number cannot silently transfer another participant's account access or rewards.
 - Integrated participation requires no additional 11thONUS registration, and ordinary participation is not gated on mandatory phone verification. Detailed conflict, linking and recovery acceptance tests follow R03.
 - Loyalty numbers are independent of authentication.
-- Friends and family use of loyalty numbers is clearly defined.
+- Personal, shared and referred purchase attribution preserves one beneficiary and programme eligibility; an organisation retains its code and history after representative changes. Detailed representative and attribution tests follow R03.
 - Customer verification is mandatory before loyalty progress updates.
 - Purchase lifecycle is complete.
 - Duplicate account strategy is defined.

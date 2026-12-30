@@ -2,9 +2,9 @@
 > **Version:** 1.0 · **Status:** Draft for review (pre-freeze) · **Classification:** Authoritative Product  
 > **Governing document:** 11thONUS Platform Constitution  
 > **Source-of-truth path:** `docs/01-product/prd/01-accounts-roles-and-permissions.md`  
-> **Last controlled update:** 2026-12-30 (R02-D02 / DEC-ID-008 — Founder-approved business identity and distributor participation; documentation only). Prior: 2026-12-30 (R02-D01 / DEC-ID-007 — Founder-approved product identity direction; documentation only). Prior: 2026-12-30 (11THONUS-REALIGN-001 / R02 candidate; documentation only). Prior: 2026-07-16 (Phase 4 — §18 FR-RP-001..010 renamed to FR-AUTHZ-001..010 per DEC-GOV-006; no wording changed)
+> **Last controlled update:** 2026-12-30 (R02-D03 / DEC-LOY-020 — Founder-approved individual and organisational referral participation; documentation only). Prior: 2026-12-30 (R02-D02 / DEC-ID-008 — Founder-approved business identity and distributor participation; documentation only). Prior: 2026-12-30 (R02-D01 / DEC-ID-007 — Founder-approved product identity direction; documentation only). Prior: 2026-12-30 (11THONUS-REALIGN-001 / R02 candidate; documentation only). Prior: 2026-07-16 (Phase 4 — §18 FR-RP-001..010 renamed to FR-AUTHZ-001..010 per DEC-GOV-006; no wording changed)
 
-> **R02 realignment candidate — 2026-12-30.** **Approved:** integrated participation does not require a standalone 11thONUS account; loyalty identity, authentication, permissions and purchase verification remain distinct under DEC-IDENTITY-001. Existing individual accountability and business permission boundaries remain. **Approved (DEC-ID-008):** distributors act only within the authorised business/channel relationship; **R03 design:** distinguish distributor organisation, its authorised representatives and scoped channel/service actors from business owners and customers; no implicit access to another business or consumer history. An organisational referral beneficiary would require an accountable authorised representative; no automatic delegation or shared account. Exact authority and consent model remain open. This is documentation only, under DEC-GOV-012 / DEC-LOY-019 and the [strategic record](../../00-governance/11THONUS-STRATEGY-001.md). No engineering authority. Where historical text conflicts with these approved directions, the decisions govern.
+> **R02 realignment candidate — 2026-12-30.** **Approved:** integrated participation does not require a standalone 11thONUS account; loyalty identity, authentication, permissions and purchase verification remain distinct under DEC-IDENTITY-001. Existing individual accountability and business permission boundaries remain. **Approved (DEC-ID-008):** distributors act only within the authorised business/channel relationship; **R03 design:** distinguish distributor organisation, its authorised representatives and scoped channel/service actors from business owners and customers; no implicit access to another business or consumer history. **Approved (DEC-LOY-020):** an organisation may hold its own permanent loyalty identity and code, managed by authorised, individually accountable representatives. No personal verification delegation or shared account. Exact representative grant, revocation, conflict and consent model remain R03 work. This is documentation only, under DEC-GOV-012 / DEC-LOY-019 and the [strategic record](../../00-governance/11THONUS-STRATEGY-001.md). No engineering authority. Where historical text conflicts with these approved directions, the decisions govern.
 
 
 # 11thONUS
@@ -263,11 +263,11 @@ The registered customer owns control of their customer identity.
 
 The loyalty number may be shared, but account access may not.
 
-Only the registered customer may verify purchases recorded against the account.
+Only the beneficiary may verify purchases recorded against its loyalty identity: the individual holder personally, or an authorised accountable representative acting for the organisational holder (DEC-LOY-020; detailed authority pending R03).
 
-## 5.5 Friends and Family Contributions
+## 5.5 Shared and Referral Contributions
 
-Where a business allows shared loyalty-number use:
+Where the applicable Reward Program version permits shared or referred purchase attribution (DEC-LOY-007 / DEC-LOY-020):
 
 - Another person makes an eligible purchase.
 - That person quotes the registered customer's loyalty number.
@@ -781,7 +781,7 @@ Sharing a loyalty number does not transfer ownership.
 
 ## 15.3 Verification Authority
 
-Only the registered customer account may verify purchases.
+Only the entitled beneficiary may verify; an organisation acts through a separately authorised accountable representative. Code possession, a purchaser's identity or selling-business membership is not verification authority.
 
 ## 15.4 Phone Number Change
 
@@ -987,7 +987,7 @@ This section is accepted when the system design can demonstrate that:
 - Every user has an individual platform identity.
 - A user may hold multiple roles without data leakage.
 - Customer and business contexts remain separate.
-- Only the registered customer can verify purchases.
+- Only the entitled beneficiary can verify purchases (organisation through its authorised accountable representative; no personal delegation).
 - Sharing a loyalty number does not grant account access.
 - Owners can create and manage staff.
 - Owners can delegate selected permissions.
@@ -1009,7 +1009,7 @@ This section is accepted when the system design can demonstrate that:
 | BR-002  | Shared staff accounts are prohibited.                                                                       |
 | BR-003  | One user may hold multiple role contexts.                                                                   |
 | BR-004  | Customer and business role data shall remain isolated.                                                      |
-| BR-005  | Only the registered customer may verify purchases recorded against their loyalty account.                   |
+| BR-005  | Only the entitled beneficiary may verify purchases against its loyalty identity; organisational beneficiaries act through authorised accountable representatives.                   |
 | BR-006  | Sharing a loyalty number does not grant access to the loyalty account.                                      |
 | BR-007  | A business shall always have at least one active owner.                                                     |
 | BR-008  | Business owners control staff and manager access.                                                           |
@@ -1020,7 +1020,7 @@ This section is accepted when the system design can demonstrate that:
 | BR-013  | A business may access only business-related customer information.                                           |
 | BR-014  | A business may not access customer activity with other businesses.                                          |
 | BR-015  | Ownership transfer requires explicit acceptance and audit logging.                                          |
-| BR-016  | A quoted loyalty number identifies the registered customer but does not authenticate the person quoting it. |
+| BR-016  | A quoted loyalty number identifies the registered individual or organisational beneficiary but does not authenticate or authorise the person quoting it. |
 
 # 22\. Next Section
 

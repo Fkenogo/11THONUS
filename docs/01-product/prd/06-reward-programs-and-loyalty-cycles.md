@@ -2,7 +2,7 @@
 > **Version:** 1.0 · **Status:** Draft for review (pre-freeze) · **Classification:** Authoritative Product  
 > **Governing document:** 11thONUS Platform Constitution  
 > **Source-of-truth path:** `docs/01-product/prd/06-reward-programs-and-loyalty-cycles.md`  
-> **Last controlled update:** 2026-12-30 (R02-D02 / DEC-ID-008 — Founder-approved business identity and distributor participation; documentation only). Prior: 2026-12-30 (11THONUS-REALIGN-001 / R02 candidate; documentation only). Prior: 2026-07-16 (Phase 2 — relocated and renamed; metadata block added)
+> **Last controlled update:** 2026-12-30 (R02-D03 / DEC-LOY-020 — Founder-approved individual and organisational referral participation; documentation only). Prior: 2026-12-30 (R02-D02 / DEC-ID-008 — Founder-approved business identity and distributor participation; documentation only). Prior: 2026-12-30 (11THONUS-REALIGN-001 / R02 candidate; documentation only). Prior: 2026-07-16 (Phase 2 — relocated and renamed; metadata block added)
 
 > **R02 realignment candidate — 2026-12-30.** **Approved:** a programme can span authorised channels, but progress does not mix across programmes. The existing fixed qualifying-item and reward quantity policy, version binding and admission protection remain. One active earning circle and any number of legitimately earned outstanding rewards can coexist; no new overflow policy or storage model approved. This is documentation only, under DEC-GOV-012 / DEC-LOY-019 and the [strategic record](../../00-governance/11THONUS-STRATEGY-001.md). No engineering authority. Where historical text conflicts with these approved directions, the decisions govern.
 
@@ -48,7 +48,7 @@ The platform ensures the rules are applied consistently.
 
 # 3\. Reward Program Definition
 
-A **Reward Program** is a business-defined loyalty program that specifies:
+A **Reward Program** is a business-defined loyalty program that specifies whether qualifying sales may include personal, shared or referred purchases (DEC-LOY-020) and:
 
 - which products or services qualify;
 - how qualifying units are counted;
@@ -84,7 +84,7 @@ Fields include:
 - Product Category
 - Unit Type
 - Multiple Units Allowed
-- Shared Loyalty Number Allowed
+- Shared Loyalty Number Allowed (existing governed programme-version control; DEC-LOY-020 extends eligible attribution to individual or organisational code holders and referred qualifying sales where permitted; exact configuration model is R03)
 - Maximum Units per Purchase Record (optional)
 - Future promotional qualifiers
 
