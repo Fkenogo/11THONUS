@@ -2,8 +2,11 @@
 > **Version:** 1.0 · **Status:** Draft for review (pre-freeze) · **Classification:** Authoritative Product  
 > **Governing document:** 11thONUS Platform Constitution  
 > **Source-of-truth path:** `docs/01-product/prd/07-reward-redemption.md`  
-> **Last controlled update:** 2026-07-16 (Phase 2 — relocated and renamed; metadata block added)
+> **Last controlled update:** 2026-12-30 (11THONUS-REALIGN-001 / R02 candidate; documentation only). Prior: 2026-07-16 (Phase 2 — relocated and renamed; metadata block added)
 > **MVP redemption scope — frozen per `DEC-LOY-018` (`CAPABILITY-6-REDEMPTION-DECISION-001`, 2026-09-27):** the §6 journey is adopted unchanged for initial Capability 6 (present Loyalty Number/QR → server-side resolution → platform validation → Business honours → confirmation by an authenticated Business user holding the governed redemption-confirmation capability → atomic/idempotent redeem → On-Us confirmation). Confirmation authority is explicit permission-based, not title-based (Owner by default via the Owner floor; Manager by default, revocable and re-grantable; delegable to trusted memberships incl. Staff with no promotion; see PRD01 §12.5). No customer confirmation tap, PIN, one-time code/token, or offline redemption. Reversal mechanics excluded from initial redemption (`DEC-LOY-004` preserved). This note freezes scope; all sections below remain authoritative as written.
+
+> **R02 realignment candidate — 2026-12-30.** **Approved:** redemption is optional and independent of subsequent earning. DEC-LOY-018 permission-based business confirmation, online validation, atomic/once-only redemption and separation of duties remain; no extra customer PIN or tap is newly required. Candidate integrated redemption UX must preserve this authority; shared referral codes grant no redemption authority. This is documentation only, under DEC-GOV-012 / DEC-LOY-019 and the [strategic record](../../00-governance/11THONUS-STRATEGY-001.md). No engineering authority. Where historical text conflicts with these approved directions, the decisions govern.
+
 
 # 11thONUS
 
@@ -131,7 +134,7 @@ The customer immediately sees:
 
 ### Step 8
 
-The Loyalty Cycle closes and the next Loyalty Cycle begins automatically.
+The selected reward is marked redeemed and the On Us Moment is recorded. Current earning progress and the availability of other rewards are unaffected.
 
 # 7\. Redemption Validation
 
@@ -340,11 +343,11 @@ Businesses shall validate reward availability before redemption.
 
 ### FR-RL-004
 
-Successful redemption shall complete the current Loyalty Cycle.
+Successful redemption shall conclude the selected reward, not the active earning circle.
 
 ### FR-RL-005
 
-The next Loyalty Cycle shall begin automatically.
+The next earning circle shall progress independently of redemption, subject to commercial admission.
 
 ### FR-RL-006
 
@@ -368,8 +371,8 @@ Future wallet functionality shall integrate with existing reward architecture.
 | ------- | ----------------------------------------------------------------------------------- |
 | BR-069  | Rewards become available immediately after the required Verified Units are reached. |
 | BR-070  | A reward may be redeemed only once.                                                 |
-| BR-071  | Successful redemption closes the active Loyalty Cycle.                              |
-| BR-072  | A new Loyalty Cycle begins automatically after redemption.                          |
+| BR-071  | Successful redemption concludes the selected reward only.                              |
+| BR-072  | A subsequent earning circle progresses independently of redemption, subject to commercial admission.                          |
 | BR-073  | Every redemption creates one On Us Moment.                                          |
 | BR-074  | On Us Moments remain permanently visible in customer history.                       |
 | BR-075  | Businesses remain responsible for honouring earned rewards.                         |
@@ -385,6 +388,7 @@ This section is approved when:
 - customer and business responsibilities are documented;
 - On Us Moments are established as the customer experience;
 - reward history is preserved permanently;
+- multiple outstanding rewards may be selected and each redeemed at most once; no redemption changes active earning progress or creates a commercial consumption charge;
 - future gifting and wallet capabilities can be added without redesigning the Reward Lifecycle;
 - all business rules are accepted.
 

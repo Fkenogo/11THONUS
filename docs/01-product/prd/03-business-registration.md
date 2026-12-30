@@ -2,7 +2,10 @@
 > **Version:** 1.0 · **Status:** Draft for review (pre-freeze) · **Classification:** Authoritative Product  
 > **Governing document:** 11thONUS Platform Constitution  
 > **Source-of-truth path:** `docs/01-product/prd/03-business-registration.md`  
-> **Last controlled update:** 2026-07-16 (Phase 2 — relocated and renamed; metadata block added)
+> **Last controlled update:** 2026-12-30 (11THONUS-REALIGN-001 / R02 candidate; documentation only). Prior: 2026-07-16 (Phase 2 — relocated and renamed; metadata block added)
+
+> **R02 realignment candidate — 2026-12-30.** **Approved:** direct and distributor-led adoption are within the expanded mandate; one business may operate the same programme across authorised channels. Consumption-first commercial authority DEC-SUB-014 supersedes legacy subscription tier/trial wording. Preserve business ownership, qualification, active programme and capacity admission. **Candidate requirements:** business confirms distributor relationship and channel mapping, can review or revoke authority, and retains loyalty history on exit; reconcile existing business without duplication. Who initiates/accepts activation, funding party, settlement and transfer rules are open; no distributor can silently become business owner. This is documentation only, under DEC-GOV-012 / DEC-LOY-019 and the [strategic record](../../00-governance/11THONUS-STRATEGY-001.md). No engineering authority. Where historical text conflicts with these approved directions, the decisions govern.
+
 
 # 11thONUS
 

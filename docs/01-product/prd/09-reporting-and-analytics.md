@@ -2,7 +2,10 @@
 > **Version:** 1.0 · **Status:** Draft for review (pre-freeze) · **Classification:** Authoritative Product  
 > **Governing document:** 11thONUS Platform Constitution  
 > **Source-of-truth path:** `docs/01-product/prd/09-reporting-and-analytics.md`  
-> **Last controlled update:** 2026-07-16 (Phase 2 — relocated and renamed; metadata block added)
+> **Last controlled update:** 2026-12-30 (11THONUS-REALIGN-001 / R02 candidate; documentation only). Prior: 2026-07-16 (Phase 2 — relocated and renamed; metadata block added)
+
+> **R02 realignment candidate — 2026-12-30.** **Approved:** customer experience distinguishes pending purchases, current earning progress and all available rewards. Business reporting distinguishes completed earning circles/commercial consumption from redeemed rewards. Aggregate the same programme across authorised channels without duplicate counts; retain business/programme separation. **Candidate:** authorised distributor reports show only scoped channel/business activity, consumption and reconciliation; commercial settlement reports and cross-channel customer visibility depend on approved permissions and commercial terms. This is documentation only, under DEC-GOV-012 / DEC-LOY-019 and the [strategic record](../../00-governance/11THONUS-STRATEGY-001.md). No engineering authority. Where historical text conflicts with these approved directions, the decisions govern.
+
 
 # 11thONUS
 

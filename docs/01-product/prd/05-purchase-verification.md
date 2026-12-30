@@ -2,7 +2,10 @@
 > **Version:** 1.0 · **Status:** Draft for review (pre-freeze) · **Classification:** Authoritative Product  
 > **Governing document:** 11thONUS Platform Constitution  
 > **Source-of-truth path:** `docs/01-product/prd/05-purchase-verification.md`  
-> **Last controlled update:** 2026-07-16 (Phase 3B — §5 note added per DEC-DATA-003: monetary fields are reporting-only)
+> **Last controlled update:** 2026-12-30 (11THONUS-REALIGN-001 / R02 candidate; documentation only). Prior: 2026-07-16 (Phase 3B — §5 note added per DEC-DATA-003: monetary fields are reporting-only)
+
+> **R02 realignment candidate — 2026-12-30.** **Approved:** maintain existing customer-verified purchase lifecycle (including whole-record decisions, pending vs verified progress, business review, immutable attribution and disputes). Integrated orders/bookings can be submissions, not automatic Verified Units. A participant can verify through an authorised host experience, without separate account. Existing shared-code permission DEC-LOY-007 permits qualifying purchase attribution to the registered code holder when allowed, who verifies it; code possession is not authentication/redemption authority. **Candidate:** distinguish purchaser, referrer/beneficiary, verifier, recorder and channel; organisational representatives, qualifying booking event, competing attribution, duplicates/cancellations and correction policy require decision or reconciliation. No automatic dual credit. This is documentation only, under DEC-GOV-012 / DEC-LOY-019 and the [strategic record](../../00-governance/11THONUS-STRATEGY-001.md). No engineering authority. Where historical text conflicts with these approved directions, the decisions govern.
+
 
 # 11thONUS
 

@@ -2,7 +2,10 @@
 > **Version:** 1.0 · **Status:** Draft for review (pre-freeze) · **Classification:** Authoritative Product  
 > **Governing document:** 11thONUS Platform Constitution  
 > **Source-of-truth path:** `docs/01-product/prd/08-trust-management.md`  
-> **Last controlled update:** 2026-07-16 (Phase 2 — relocated and renamed; metadata block added)
+> **Last controlled update:** 2026-12-30 (11THONUS-REALIGN-001 / R02 candidate; documentation only). Prior: 2026-07-16 (Phase 2 — relocated and renamed; metadata block added)
+
+> **R02 realignment candidate — 2026-12-30.** **Approved:** trust, verification and audit apply across standalone and authorised channels; host identity assertions or order status cannot bypass purchase verification or permission boundaries. **Candidate:** interoperable evidence, scoped partner access, traceable channel/source attribution, revocation, incident/dispute routing and privacy controls. Review exact partner evidence and consent rules in R03; no new surveillance or trust scoring policy. This is documentation only, under DEC-GOV-012 / DEC-LOY-019 and the [strategic record](../../00-governance/11THONUS-STRATEGY-001.md). No engineering authority. Where historical text conflicts with these approved directions, the decisions govern.
+
 
 # 11thONUS
 

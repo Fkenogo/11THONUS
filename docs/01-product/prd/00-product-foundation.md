@@ -2,7 +2,10 @@
 > **Version:** 1.0 · **Status:** Draft for review (pre-freeze) · **Classification:** Authoritative Product  
 > **Governing document:** 11thONUS Platform Constitution  
 > **Source-of-truth path:** `docs/01-product/prd/00-product-foundation.md`  
-> **Last controlled update:** 2026-07-16 (Phase 3B — §14.3 corrected per DEC-LOY-010: individual rejection confirmed)
+> **Last controlled update:** 2026-12-30 (11THONUS-REALIGN-001 / R02 candidate; documentation only). Prior: 2026-07-16 (Phase 3B — §14.3 corrected per DEC-LOY-010: individual rejection confirmed)
+
+> **R02 realignment candidate — 2026-12-30.** **Approved:** standalone and co-branded integrated experiences use the same loyalty rules, programme across authorised channels, no mandatory integrated customer account; PEWA launch is independent. Referral-led acquisition is in scope at mandate level, not a separate reward mechanism. **Candidate:** distributor onboarding and organisational beneficiary journeys require detailed requirements and approval; technology reassessment is deferred to R03/R04. Existing MVP boundary describes the historical release, not permission to implement the expanded scope. This is documentation only, under DEC-GOV-012 / DEC-LOY-019 and the [strategic record](../../00-governance/11THONUS-STRATEGY-001.md). No engineering authority. Where historical text conflicts with these approved directions, the decisions govern.
+
 
 # 11thONUS
 
@@ -93,9 +96,9 @@ It is positioned as:
 
 # 3\. Executive Summary
 
-11thONUS is a Customer-Verified Loyalty Platform, delivered as a cloud-hosted service, designed for small and medium-sized businesses that want to increase repeat visits and recognize loyal customers without requiring a sophisticated Point-of-Sale system.
+11thONUS is independent, reusable customer-verified loyalty infrastructure for customer acquisition and retention, delivered through its own experiences and authorised third-party experiences (DEC-GOV-012).
 
-Businesses subscribe to the platform and create eligible Reward Programs for their recurring products or services. Customers register once and receive a unique loyalty identity that can be used across participating businesses.
+Businesses operate eligible Reward Programs directly or via authorised distributors. A participant has a loyalty identity and code; integrated participants use the host experience without mandatory separate 11thONUS registration or login.
 
 Each business operates its own independent loyalty program within the 11thONUS ecosystem.
 
@@ -110,7 +113,7 @@ Progress remains separate by business and by eligible product.
 
 The defining operating rule of 11thONUS is customer verification.
 
-A business owner, manager or authorized staff member records a qualifying purchase. The purchase remains pending until the customer logs into the platform and verifies it.
+An authorised business recorder or channel submits a qualifying purchase. It remains pending until the entitled participant verifies it through an authorised experience; host order acceptance alone is not verification.
 
 Only customer-verified purchases formally contribute toward the customer's progress.
 
@@ -124,11 +127,11 @@ The product architecture must, however, allow future reward configurations witho
 
 # 4\. Product Vision
 
-To become Africa's simplest and most trusted customer loyalty platform for everyday businesses.
+To become trusted reusable loyalty infrastructure for customer acquisition and retention in Africa and beyond, while preserving simplicity and commercial independence.
 
 # 5\. Product Mission
 
-To help businesses retain customers through simple, transparent and meaningful loyalty programs while giving customers one trusted loyalty identity they can use across participating businesses.
+To help businesses acquire and retain customers through simple, transparent and meaningful verified loyalty programmes, across independent and authorised distributor experiences.
 
 # 6\. Long-Term Product Ambition
 
@@ -492,7 +495,7 @@ The On Us item should be treated as the next eligible item after ten verified pa
 
 A paid purchase that becomes the tenth verified unit unlocks the reward.
 
-It is not itself the free reward.
+It is not itself the free reward. At that threshold one commercial consumption unit is recorded and the reward becomes available; subsequent qualifying purchases progress the next earning circle subject to commercial admission, regardless of redemption (DEC-LOY-019).
 
 ## 13.3 Product-Level Progress
 
@@ -854,42 +857,13 @@ The primary paying customer is the participating business.
 
 Consumers should not pay a subscription to join the basic loyalty ecosystem.
 
-## 18.2 Subscription Basis
+## 18.2 Consumption-first commercial model
 
-Subscription plans should initially be differentiated primarily by:
+DEC-SUB-014 / FD-COM-001 governs: USD 2 equivalent per completed earning circle, trial allowance 3–5, capacity admission for new circles, grace for already-active circles, earned-reward protection and auditable manual settlement. Redemption carries no consumption charge. Existing effective-dated local price rules remain in force.
 
-- number of active Reward Programs (capacity is counted in Reward Programs, not individual mapped products — see TRD Consolidation Audit §11.1);
-- number of staff accounts;
-- number of branches;
-- reporting depth;
-- promotion features;
-- exports;
-- API access;
-- support level.
+## 18.3 Distributor commercial relationship
 
-## 18.3 Initial Tier Direction
-
-The working tier structure is:
-
-### Entry Tier
-
-Up to 10 active Reward Programs.
-
-Designed for launch and small businesses.
-
-### Mid Tier
-
-Between 11 and 20 active Reward Programs.
-
-Designed for growing businesses.
-
-### Advanced Tier
-
-More than 20 active Reward Programs.
-
-Designed for broader operations and future multi-branch businesses.
-
-Final names, prices and feature limits will be defined in the commercial requirements section.
+A business may participate directly or through an authorised distributor; 11thONUS remains commercially independent. Distributor-mediated billing, direct billing and wholesale arrangements are candidates, not approved settlement or pricing policy. No new pooled credits, commission, discount, trial allowance or PEWA launch dependency is authorised. Historical subscription tiers are superseded by DEC-SUB-014; no new tiers are selected.
 
 ## 18.4 Possible Future Revenue Streams
 
@@ -1186,7 +1160,7 @@ The following decisions are approved for the current product direction:
 | PD-001 | The customer-facing brand is 11thONUS.                                                |
 | PD-002 | The initial launch market is Burundi.                                                 |
 | PD-003 | Rwanda, Uganda and Kenya are the first planned expansion markets.                     |
-| PD-004 | Businesses are the paying subscribers.                                                |
+| PD-004 | Businesses are the primary paying customers under the consumption-first model.                                                |
 | PD-005 | Consumers do not pay for basic participation.                                         |
 | PD-006 | The launch mechanic is ten verified paid units followed by one eligible On Us unit.   |
 | PD-007 | Businesses define their own eligible products and services.                           |
@@ -1201,8 +1175,8 @@ The following decisions are approved for the current product direction:
 | PD-016 | Approved purchases become locked and auditable.                                       |
 | PD-017 | Corrections occur through reversal and replacement, not deletion.                     |
 | PD-018 | The loyalty ledger is the source of truth.                                            |
-| PD-019 | Subscription tiers are initially differentiated largely by active Reward Program limits.     |
-| PD-020 | The initial technology direction is the Firebase ecosystem.                           |
+| PD-019 | Consumption-first commercial model applies; tier selection is deferred.     |
+| PD-020 | Historical Firebase direction; target technology remains under reassessment, not selected.                           |
 | PD-021 | The product will launch as a mobile-first PWA.                                        |
 | PD-022 | Fraud controls must flag unusual activity without blocking legitimate bulk purchases. |
 | PD-023 | The MVP will support one branch while preserving future multi-branch architecture.    |

@@ -1,6 +1,6 @@
 # Product Requirements Document (PRD) — Index
 
-**Classification:** Authoritative Product · **Status:** Version 1.0, pre-freeze
+**Classification:** Authoritative Product · **Status:** historical Version 1.0 baseline with R02 realignment candidate (PR #320; not merged). See the chapter-level R02 notes and the [strategic record](../../00-governance/11THONUS-STRATEGY-001.md). Existing chapter/requirement IDs preserved; technical mappings and implementation status remain subject to R03/R05. Engineering on hold.
 Eleven files: Stage 1 (foundation) + Stage 2 Sections 1–10. Do not merge chapters. Implementation phases refer to TRD Chapter 22 (Phases 0–16).
 
 **Companion document:** [Product Experience Principles](../product-experience-principles.md) — the product philosophy of *how 11thONUS should feel*, read before any wireframe, mockup, component, design system, or frontend implementation begins. Not a PRD chapter; sits alongside this folder at `01-product/`.

@@ -2,7 +2,10 @@
 > **Version:** 1.0 · **Status:** Draft for review (pre-freeze) · **Classification:** Authoritative Product  
 > **Governing document:** 11thONUS Platform Constitution  
 > **Source-of-truth path:** `docs/01-product/prd/06-reward-programs-and-loyalty-cycles.md`  
-> **Last controlled update:** 2026-07-16 (Phase 2 — relocated and renamed; metadata block added)
+> **Last controlled update:** 2026-12-30 (11THONUS-REALIGN-001 / R02 candidate; documentation only). Prior: 2026-07-16 (Phase 2 — relocated and renamed; metadata block added)
+
+> **R02 realignment candidate — 2026-12-30.** **Approved:** a programme can span authorised channels, but progress does not mix across programmes. The existing fixed qualifying-item and reward quantity policy, version binding and admission protection remain. One active earning circle and any number of legitimately earned outstanding rewards can coexist; no new overflow policy or storage model approved. This is documentation only, under DEC-GOV-012 / DEC-LOY-019 and the [strategic record](../../00-governance/11THONUS-STRATEGY-001.md). No engineering authority. Where historical text conflicts with these approved directions, the decisions govern.
+
 
 # 11thONUS
 
@@ -330,7 +333,7 @@ Reward Redeemed
 
 Closed
 
-> **State-model note (Phase 1 consolidation):** The canonical stored states are `active`, `reward_available`, `reward_redeemed`, `closed` (TRD Consolidation Audit §7.7). "Current" and "Historical" are display labels, not stored states: "Current" corresponds to `active`, and "Historical" describes the reporting view of `closed` cycles.
+> **State-model note (Phase 1 consolidation):** The canonical stored states are `active`, `reward_available`, `reward_redeemed`, `closed` (TRD Consolidation Audit §7.7). "Current" and "Historical" are display labels, not stored states. This stored-state note describes the prior model, not a target schema decision; R03 must reconcile it with DEC-LOY-019's separate earning/reward lifecycles.
 
 # 15\. Loyalty Progress
 
@@ -405,22 +408,11 @@ The redemption process shall:
 - validate eligibility;
 - record the redemption;
 - create Trust Events;
-- close the Loyalty Cycle;
-- automatically begin the next Loyalty Cycle.
+- conclude the selected earned reward's redemption lifecycle without changing current earning progress or initiating commercial consumption.
 
 # 19\. Multiple Open Cycles
 
-The MVP shall permit only one active Loyalty Cycle per customer per Reward Program.
-
-Future versions may support:
-
-Reserved rewards
-
-Stacked rewards
-
-Giftable rewards
-
-Wallet conversion
+One active earning circle per customer per Reward Program remains the constraint (DEC-LOY-002 as partially superseded by DEC-LOY-019). Multiple completed earning circles may have outstanding rewards concurrently; earning proceeds on subsequent admitted qualifying purchases without requiring redemption. Reserved, giftable and wallet-converted rewards remain future capabilities.
 
 These capabilities must not change the underlying architecture.
 
@@ -432,7 +424,7 @@ An earned reward remains available until:
 - expired by future policy;
 - cancelled through an approved business process.
 
-The MVP should not automatically expire earned rewards.
+The MVP should not automatically expire earned rewards. The participant may leave rewards unredeemed while earning in subsequent admitted circles; reward availability is not commercial capacity.
 
 # 21\. Future Reward States
 
@@ -554,11 +546,11 @@ Reward availability shall be recalculated automatically.
 
 ### FR-RP-007
 
-Only one active Loyalty Cycle shall exist per customer per Reward Program in the MVP.
+Only one active earning circle shall exist per customer per Reward Program; multiple previously earned rewards may remain available.
 
 ### FR-RP-008
 
-Reward redemption shall close the current Loyalty Cycle and immediately open the next.
+At ten Verified Units, earning completes and one reward becomes available; the next earning circle progresses on subsequent admitted qualifying purchases regardless of redemption.
 
 ### FR-RP-009
 
@@ -584,9 +576,9 @@ The architecture shall support future Verified Commerce capabilities.
 | BR-060  | Only Verified Units contribute to Loyalty Cycles.                                                      |
 | BR-061  | Businesses define qualifying products and product equivalence.                                         |
 | BR-062  | One Purchase Record may generate multiple Verified Units.                                              |
-| BR-063  | Only one active Loyalty Cycle exists per Reward Program in the MVP.                                    |
+| BR-063  | One active earning circle per customer per Reward Program; outstanding rewards do not block further earning.                                    |
 | BR-064  | Reaching the required Verified Units makes the reward available immediately.                           |
-| BR-065  | Redeeming a reward closes the active Loyalty Cycle and opens the next.                                 |
+| BR-065  | The tenth Verified Unit earns one reward and records one commercial consumption unit; redemption is independent of next-circle admission.                                 |
 | BR-066  | Historical Loyalty Cycles remain immutable.                                                            |
 | BR-067  | Reward Program version changes shall not alter historical cycles.                                      |
 | BR-068  | The architecture shall support future Reward Lifecycle states including gifting and wallet conversion. |
@@ -633,7 +625,8 @@ This section is approved when:
 
 - Reward Programs are defined as the commercial abstraction.
 - Verified Units are established as the universal calculation unit.
-- Loyalty Cycle management is complete.
+- A 36-unit history with sufficient admission capacity yields three completed earning circles, three issued rewards, three commercial consumption units and 6/10 current progress; redemption of one leaves two available without changing progress.
+- Lack of capacity prevents a new earning circle, not redemption of an earned reward. Multi-quantity threshold-crossing admission, allocation order and version binding are R03 reconciliation items; no new mechanics are approved here.
 - Reward availability rules are unambiguous.
 - On Us Moments are defined as the customer redemption experience.
 - Reward Lifecycle extensibility supports Verified Commerce.

@@ -8,7 +8,7 @@ Founder explicitly approved D-01 and D-02, documentation only, engineering remai
 > **Version:** 1.0 (Phase 1 consolidation) · **Status:** Controlled navigation/reference document · **Classification:** Working (controlled reference — does not override Constitution, PRD or TRD)  
 > **Governing document:** 11thONUS Platform Constitution; PRD; TRD  
 > **Source-of-truth path:** `docs/00-governance/canonical-reference.md`  
-> **Last controlled update:** 2026-08-01 (`IDENTITY-ALIGN-001` — §10 MVP Boundaries corrected: "customer identity (phone auth, loyalty number, QR)" baked phone authentication into the scope statement, contradicted by `DEC-IDENTITY-001`'s Authentication Principle (equal providers) and Standard Participation Principle (no mandatory phone verification); corrected to describe identity as provider-independent. See the [Decision Register](decisions/decision-register.md) `DEC-IDENTITY-001` entry.) Previously: 2026-07-16 (Phase 4 — §11 updated: requirement-ID renumbering executed per DEC-GOV-006)
+> **Last controlled update:** 2026-12-30 (11THONUS-REALIGN-001 / R02 candidate; documentation only). Prior: 2026-08-01 (`IDENTITY-ALIGN-001` — §10 MVP Boundaries corrected: "customer identity (phone auth, loyalty number, QR)" baked phone authentication into the scope statement, contradicted by `DEC-IDENTITY-001`'s Authentication Principle (equal providers) and Standard Participation Principle (no mandatory phone verification); corrected to describe identity as provider-independent. See the [Decision Register](decisions/decision-register.md) `DEC-IDENTITY-001` entry.) Previously: 2026-07-16 (Phase 4 — §11 updated: requirement-ID renumbering executed per DEC-GOV-006)
 
 # 11thONUS Canonical Reference
 
@@ -21,14 +21,14 @@ Founder explicitly approved D-01 and D-02, documentation only, engineering remai
 
 ## 1. Product Identity
 
-- **11thONUS is a Customer-Verified Loyalty Platform.** (Constitution Article 1; TRD Consolidation Audit §3.1)
+- **11thONUS is independent, reusable customer-verified loyalty infrastructure for customer acquisition and retention via its own and authorised third-party experiences.** (Constitution v1.2 Article 1; DEC-GOV-012; PRD0)
 - "Cloud-based" / "cloud-hosted" may describe technical delivery only — never the product category. "Verified Commerce™" is the long-term direction, never an MVP deliverable label. (Consolidation Audit §3.1–3.2)
 - **Brand promise:** "Every 11th. On Us." Customer-facing voice: appreciation, not discounting — "This one's on us." (PRD0 §2.3–2.5; Constitution Article 2)
 - **Mission:** strengthen customer–business relationships through trusted, simple, transparent loyalty. (Constitution Article 3)
 - **Three Pillars:** Loyalty, Trust, Simplicity — every feature must strengthen at least one. (Constitution Part III)
 - **Initial market:** Burundi; planned expansion: Rwanda, Uganda, Kenya. (PRD0 §8; PD-002/PD-003)
-- **Technology direction:** Firebase-first (Authentication, Firestore, Cloud Functions, Storage, Hosting, App Check, Cloud Messaging, Analytics). Firebase implements the architecture; it does not define it. (PD-020; TRD Ch. 8; Consolidation Audit §19.1)
-- **Delivery:** mobile-first PWA. (PD-021)
+- **Technology direction:** historical Firebase-first direction is under reassessment. No target stack or provider is selected; R03/R04 will reconcile current implementation and qualification requirements. (PRD0 PD-020; strategic record)
+- **Delivery:** mobile-first standalone experience and authorised co-branded integrated experiences. Integrated participants do not need a separate 11thONUS account; the same business programme can operate across authorised channels. (DEC-GOV-012; strategic record; PRD0–3)
 
 ## 2. Core Reward Model
 
@@ -36,13 +36,13 @@ Founder explicitly approved D-01 and D-02, documentation only, engineering remai
 - **Technical threshold:** `requiredVerifiedUnits = 10` — **fixed platform rule in the MVP, not business-configurable**, stored in versioned configuration. (Consolidation Audit §4.2; TRD10 §10.9.2 Threshold Rule)
 - Recommended progress wording: "7 of 10 toward your next one on us." (TRD23 §23.10)
 - One Purchase Record may contain multiple qualifying units (e.g., five coffees → five Verified Units after verification). Legitimate multi-item purchases are never auto-rejected; high quantities may trigger review visibility only. (PD-009/PD-022; PRD6 §11; Consolidation Audit §8)
-- **Only one active or reward-available Loyalty Cycle** exists per customer per Reward Program in the MVP. (PRD6 BR-063; TRD10 §10.11.2)
+- **One active earning circle** per participant per Reward Program; multiple earned rewards may remain available. At ten verified units the reward becomes available and one commercial consumption unit is recorded; subsequent earning progresses independently of redemption, subject to existing commercial admission. (DEC-LOY-019; DEC-LOY-002 partially superseded; DEC-SUB-014; PRD6 BR-063/065)
 - Earned rewards do not auto-expire in the MVP; expiry is architecturally supported. (PRD6 §20; Consolidation Audit §7.8)
-- **OPEN:** overflow-unit allocation policy default (hold pending until redemption) awaits formal confirmation — TRD23 OPD-006, now registered as **DEC-LOY-008** in the [Decision Register](decisions/decision-register.md). Redemption is performed by the authorized business user after online validation; it is atomic and once-only. (TRD23 §23.12)
+- **OPEN:** detailed overflow allocation, ordering/version binding and admission boundary behaviour must be reconciled in R03. DEC-LOY-008 is superseded; hold-until-redemption is not current direction. Redemption is performed by the authorized business user after online validation; it is atomic and once-only. (TRD23 §23.12)
 
 ## 3. Trust Principles (non-negotiable)
 
-1. **Every Purchase Record remains pending (`waiting_for_customer`) until the registered customer verifies it — regardless of recorder:** owner, manager, staff, POS, API or offline sync. No actor is exempt. (PRD0 §14.1–14.2, PD-013/PD-014; PRD1 AP-005/BR-005/BR-009; PRD5 BR-052/BR-058; Consolidation Audit §3.5, §9.1)
+1. **Every Purchase Record remains pending (`waiting_for_customer`) until the entitled participant verifies it through an authorised experience — regardless of recorder:** owner, manager, staff, POS, API or offline sync. No actor is exempt. (PRD0 §14.1–14.2, PD-013/PD-014; PRD1 AP-005/BR-005/BR-009; PRD5 BR-052/BR-058; Consolidation Audit §3.5, §9.1)
 2. Only verified Purchase Records create **Verified Units**; pending, rejected and disputed records never contribute. (PRD4 CVLE-003..006)
 3. Verified Units are immutable credits/reversals, always traceable to their originating Purchase Record — never a mutable balance. (TRD10 §10.11.1, DA-002/DA-003; Consolidation Audit §3.6)
 4. **Shared loyalty number:** friends or family may quote the registered customer's loyalty number where the Reward Program permits; the Purchase Record attaches to the registered customer, who alone verifies it. Knowing the number never grants account access or authentication. (BR-006/BR-016/BR-021/BR-022; Consolidation Audit §10)
@@ -109,7 +109,7 @@ Identity · Commerce Knowledge · Rules · Reward Programs · Purchase · Loyalt
 - **Reward Program:** draft · active · paused · retired · archived
 - **Purchase Record:** waiting_for_customer · verified · rejected · under_review · corrected · cancelled · expired · archived — UI may say "Pending verification"/"Waiting for You"; the stored state is `waiting_for_customer`
 - **Purchase dispute:** open · business_review · resolved_verified · resolved_rejected
-- **Loyalty Cycle:** active · reward_available · reward_redeemed · closed ("Current"/"Historical" are display labels only)
+- **Loyalty Cycle (historical stored-state model, R03 reconciliation pending):** active · reward_available · reward_redeemed · closed. DEC-LOY-019 governs independent earning and entitlement; this list is not a target state-model choice.
 - **Reward:** available · redeemed · cancelled · expired (expiry not auto-enabled in MVP)
 - **Redemption:** completed · reversed
 - **Subscription:** draft · trial · active · past_due · grace_period · suspended · cancelled · expired · archived
@@ -167,7 +167,7 @@ Lower-level documents may not contradict higher-level documents; where they conf
 
 ## 11. What This Reference Does Not Decide
 
-Open items remain open — authoritative status now in the **[Decision Register](decisions/decision-register.md)** (`docs/00-governance/decisions/`, created Phase 3; audit extraction remains historical input): plan names and staff limits, trial rule, overflow-unit policy confirmation, reward-during-suspension policy, phone lookup, public profiles, gender values, birthday visibility, permission-inheritance semantics, all provider selections, all legal dependencies.
+Open items remain open — authoritative status now in the **[Decision Register](decisions/decision-register.md)** (`docs/00-governance/decisions/`, created Phase 3; audit extraction remains historical input): plan names and staff limits, trial rule, detailed overflow allocation/order/version-binding and commercial-admission reconciliation, reward-during-suspension policy, phone lookup, public profiles, gender values, birthday visibility, permission-inheritance semantics, all provider selections, all legal dependencies.
 
 **Resolved 16 July 2026 (Phase 3B — Batch A, all four D0 freeze blockers):** document hierarchy / Vision & Product Strategy disposition (DEC-GOV-001), requirement-ID renumbering approval (DEC-GOV-006), batch-rejection conflict (DEC-LOY-010), Purchase Record monetary fields (DEC-DATA-003). See §3 items 9–10 above and the Decision Register for full text.
 

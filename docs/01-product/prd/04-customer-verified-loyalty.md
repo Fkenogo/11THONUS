@@ -2,7 +2,10 @@
 > **Version:** 1.0 · **Status:** Draft for review (pre-freeze) · **Classification:** Authoritative Product  
 > **Governing document:** 11thONUS Platform Constitution  
 > **Source-of-truth path:** `docs/01-product/prd/04-customer-verified-loyalty.md`  
-> **Last controlled update:** 2026-07-16 (Phase 4 — §19 gained IDs FR-CVLE-001..013 per DEC-GOV-006; no wording changed)
+> **Last controlled update:** 2026-12-30 (11THONUS-REALIGN-001 / R02 candidate; documentation only). Prior: 2026-07-16 (Phase 4 — §19 gained IDs FR-CVLE-001..013 per DEC-GOV-006; no wording changed)
+
+> **R02 realignment candidate — 2026-12-30.** **Approved:** fixed 10+1, independent earning and reward lifecycles; capacity admission and earned-reward protection are unchanged. Preserve one active earning circle per customer/programme, multiple available rewards, authoritative verification and immutable history. Exact overflow mechanics remain unresolved. This is documentation only, under DEC-GOV-012 / DEC-LOY-019 and the [strategic record](../../00-governance/11THONUS-STRATEGY-001.md). No engineering authority. Where historical text conflicts with these approved directions, the decisions govern.
+
 
 # 11thONUS
 
@@ -91,25 +94,7 @@ Not receipts.
 
 ## Loyalty Cycle
 
-A complete earn-and-redeem cycle within one Reward Program.
-
-Example
-
-Cycle 1
-
-10 Verified Units
-
-↓
-
-Reward Available
-
-↓
-
-Reward Redeemed
-
-↓
-
-Cycle 2 begins.
+An earning circle within one Reward Program, completed at ten verified units. Reward entitlement and redemption are separate lifecycles. Cycle 1 reaches ten and earns one reward and one commercial consumption; Cycle 2 can earn on the next admitted qualifying purchase while Cycle 1's reward remains available.
 
 ## Reward Available
 
@@ -151,7 +136,7 @@ Disputed Units never contribute until resolved.
 
 ### CVLE-007
 
-Redeeming a reward starts the next Loyalty Cycle.
+Reaching ten Verified Units completes earning; the next earning circle progresses independently of redemption, subject to commercial admission.
 
 ### CVLE-008
 
@@ -499,23 +484,7 @@ Customers should always understand which version governed a completed cycle.
 
 # 17\. Cycle Completion
 
-A Loyalty Cycle is complete only after:
-
-Required Verified Units achieved
-
-↓
-
-Reward Available
-
-↓
-
-Reward Redeemed
-
-↓
-
-Cycle Closed
-
-A reward that is available but never redeemed remains an open cycle.
+Earning is complete when ten admitted Verified Units are reached; one reward becomes available and one commercial consumption unit is recorded. The earned reward remains independently available until an authorised state transition under existing policy. Redemption neither opens nor gates the next earning circle. Preserve one active earning circle per customer/programme, existing version binding and purchase provenance. Exact multi-quantity overflow allocation, ordering and capacity edge cases require R03 reconciliation; do not apply the superseded hold-until-redemption rule.
 
 # 18\. Engine Integrity
 
@@ -615,7 +584,7 @@ Verified Units never move between Reward Programs.
 
 BR-042
 
-Redeeming a reward begins the next Loyalty Cycle.
+The next earning circle can progress independently of redemption, subject to commercial admission.
 
 BR-043
 
