@@ -7,8 +7,8 @@ Authority: [issue #321](https://github.com/Fkenogo/11THONUS/issues/321), [R05-D0
 ## 0. Headline findings for the Technical Lead
 
 1. **The baseline runtime is past end of life.** `functions/package.json` pins Node 20. Google's [runtime support table](https://docs.cloud.google.com/functions/docs/runtime-support) lists Node 20 as deprecated on 30 April 2026 and decommissioned on 30 October 2026: workloads can no longer be created or updated on it, and existing ones "may be disabled". The [Firebase page](https://firebase.google.com/docs/functions/manage-functions) still lists Node 20 without dates. The "retain Firebase/Node" comparator therefore needs a runtime upgrade of its own. Deployed runtime state was not inspected.
-2. **WorkOS leaves two needs open.** Its documentation states AuthKit access tokens carry no `amr`, `acr` or MFA-completion claim. No phone or SMS primary sign-in was found for hosted AuthKit (hosted MFA is TOTP; SMS appears as a standalone MFA API for US numbers and a risk challenge). The current code accepts `phone_otp`, and DEC-SEC-005 R3/R9 require server-verified MFA evidence.
-3. **R5 is documentary-unproven for every identity candidate.** Nothing read gives a confirmed revoke-all-sessions operation by user ID that also ends already-issued access tokens as seen by a service verifying them offline. Supabase states access tokens of revoked sessions stay valid until expiry, and Keycloak's admin guide says signing out all sessions does not revoke outstanding access tokens. An 11thONUS-side cutoff is a candidate mitigation to test, not an assumed pass.
+2. **WorkOS leaves two needs open.** Its documentation states AuthKit access tokens carry no `amr`, `acr` or MFA-completion claim. Exact factor removal for AuthKit users needs confirmation (delete is in the standalone MFA API reference). No phone or SMS primary sign-in was found for hosted AuthKit (hosted MFA is TOTP; SMS appears as a standalone MFA API for US numbers and a risk challenge). The current code accepts `phone_otp`, and DEC-SEC-005 R3/R9 require server-verified MFA evidence.
+3. **R5 is documentary-unproven for every identity candidate.** Nothing read gives a confirmed revoke-all-sessions operation by user ID that also ends already-issued access tokens as seen by a service verifying them offline. Supabase states access tokens of revoked sessions stay valid until expiry, and Keycloak's admin guide says the realm-wide sign-out of all sessions does not revoke outstanding access tokens; its per-user wording differs, and the effect on offline verification is unproven. An 11thONUS-side cutoff is a candidate mitigation to test, not an assumed pass.
 4. **`main` does not yet implement three accepted rules** (section 1.6). Testing current `main` shows how the existing engine behaves; it cannot show target parity (section 6).
 5. **A Workers target is not a lift-and-shift.** 60 callables, one scheduled job, one Firestore trigger and Firestore-held identity, permission and business authority all need a destination. PostgreSQL access through Hyperdrive looks plausible on paper and is untested.
 
@@ -102,7 +102,6 @@ Two questions are separate:
 | **Managed-service operation** | Who patches, scales, backs up and answers incidents | Managed-provider-first is the portfolio preference (WorkOS). Self-hosted Supabase Auth and Keycloak put operation on us |
 
 WorkOS, Supabase Auth self-hosted and Keycloak all remain qualification candidates. Whether a self-operated provider satisfies the word "managed" must be disposed of before any self-hosted **selection**; it does not block local testing. R1–R10 apply unchanged whoever operates the service.
-- DEC-SEC-005 R1–R10 are fixed.
 
 ### 2.2 PostgreSQL hosting
 
@@ -133,8 +132,8 @@ WorkOS, Supabase Auth self-hosted and Keycloak all remain qualification candidat
 
 | Criterion | WorkOS AuthKit | Supabase Auth self-hosted | Keycloak (26.8.4) |
 |---|---|---|---|
-| R7: list factor IDs, delete exactly one | `GET …/users/{id}/auth_factors` ([ref](https://workos.com/docs/reference/authkit/mfa)); `DELETE /auth/factors/{id}` ([ref](https://workos.com/docs/reference/mfa/factor/delete)); ID immutability and race behaviour not stated | [`listFactors`](https://supabase.com/docs/reference/javascript/auth-admin-listfactors) and [`deleteFactor`](https://supabase.com/docs/reference/javascript/auth-admin-mfa-deletefactor) documented; deletion lowers sessions verified with that factor to `aal1`; immutability not stated | Admin `GET …/credentials`, `DELETE …/credentials/{credentialId}` in [`UserResource.java`](https://raw.githubusercontent.com/keycloak/keycloak/main/services/src/main/java/org/keycloak/services/resources/admin/UserResource.java) (main branch, not a release tag); race behaviour unproven |
-| R5: revoke all sessions, confirmed | List, then revoke per `session_id`; synchronicity and effect on issued tokens not stated ([sessions](https://workos.com/docs/reference/authkit/session)) | The [`signOut` reference](https://supabase.com/docs/reference/javascript/auth-admin-signout) read takes a user JWT, not a user ID; no revoke-by-user-ID operation found in the pages read; revoked sessions' access tokens stay valid until `exp` ([signout](https://supabase.com/docs/guides/auth/signout)) | Admin `POST …/logout` removes all user sessions and sets the user's not-before (same source); [admin guide](https://www.keycloak.org/docs/latest/server_admin/index.html) (26.8.4): sign-out does not revoke outstanding access tokens; confirmed effect on offline verification unproven |
+| R7: list factor IDs, delete exactly one | `GET …/users/{id}/auth_factors` ([ref](https://workos.com/docs/reference/authkit/mfa)); delete by ID documented only in the standalone MFA API, `DELETE /auth/factors/{id}` ([ref](https://workos.com/docs/reference/mfa/factor/delete)); the [MFA guide](https://workos.com/docs/authkit/mfa) points to it for removing a TOTP factor, but the AuthKit MFA reference lists no delete; applicability to AuthKit user factors needs confirmation, and ID immutability and race behaviour are not stated | [`listFactors`](https://supabase.com/docs/reference/javascript/auth-admin-listfactors) and [`deleteFactor`](https://supabase.com/docs/reference/javascript/auth-admin-mfa-deletefactor) documented; deletion lowers sessions verified with that factor to `aal1`; immutability not stated | Admin `GET …/credentials`, `DELETE …/credentials/{credentialId}` in [`UserResource.java`](https://raw.githubusercontent.com/keycloak/keycloak/main/services/src/main/java/org/keycloak/services/resources/admin/UserResource.java) (main branch, not a release tag); race behaviour unproven |
+| R5: revoke all sessions, confirmed | List, then revoke per `session_id`; synchronicity and effect on issued tokens not stated ([sessions](https://workos.com/docs/reference/authkit/session)) | The [`signOut` reference](https://supabase.com/docs/reference/javascript/auth-admin-signout) read takes a user JWT, not a user ID; no revoke-by-user-ID operation found in the pages read; revoked sessions' access tokens stay valid until `exp` ([signout](https://supabase.com/docs/guides/auth/signout)) | Admin `POST …/logout` removes all user sessions and sets the user's not-before (same source); [admin guide](https://www.keycloak.org/docs/latest/server_admin/index.html) (26.8.4): realm-wide sign-out does not revoke outstanding access tokens, while its per-user compromised-account wording says that user's active tokens are invalidated; confirmed effect on offline verification unproven |
 | R3/R9: server-verifiable MFA | **No MFA claim in token**; vendor suggests app-held session-bound record ([MFA](https://workos.com/docs/authkit/mfa)) | `aal`, `amr` claims ([MFA](https://supabase.com/docs/guides/auth/auth-mfa)) | `acr` stated in earlier read; `amr` unknown |
 | Phone / Google / email | Phone primary sign-in not found; social login and email/password listed; Google not named on pages read | Phone, Google, password | Google and TOTP listed; SMS not stated |
 | Cost | AuthKit free to 1M MAU; custom domain $99/month; audit streaming and retention extra ([pricing](https://workos.com/pricing)) | Software free; infrastructure and operation are ours ([self-hosting](https://supabase.com/docs/guides/self-hosting)); managed Pro differs from self-hosting | Software free; hosting and operation ours |
@@ -163,7 +162,7 @@ Tenant isolation is enforced in application code (no database row-level security
 | Workers Paid | 5.00 | 8.40 | 36.40 |
 | Cloud SQL, **region unconfirmed**, no HA (db-f1-micro 1 GB; 1 vCPU/3.75 GiB 10 GB; 4 vCPU/15 GiB 50 GB) | 7.84 | 51.01 | 205.75 |
 | Same with HA (assumed 2×) | 15.67 | 102.02 | 411.49 |
-| Cloud Run request-based (100 ms billed, 1 vCPU, 0.25 GiB, no concurrency; upper bound) | about 0 | about 23 | about 137 |
+| Cloud Run request-based (100 ms billed, 1 vCPU, 0.25 GiB, no concurrency; illustrative at 100 ms, longer database waits cost more) | about 0 | about 23 | about 137 |
 | WorkOS base (authenticated actors under 1M) | 0 (+99 custom domain) | 0 (+99) | 0 (+99) |
 | Supabase / Keycloak self-hosted | unpriced: at least a runtime, database, backups, monitoring and an operator |||
 
@@ -184,6 +183,7 @@ A text search of that repository's `docs/` found **no portfolio RPO, RTO, backup
 | MPI-004 §4 | Recovery of local development credentials (separately stored encrypted backup; local-only is insufficient) | Not application data |
 | MOA-001 §4.1 | Lost-MFA recovery for Operators: owned, audited, no self-service bypass | Operator access only; conditionally approved |
 | MTAIP-001 | Provider qualification must test recovery and revocation where security-critical | No targets |
+| `MV-RECOVERY-001` | Named by MPI-004 §4 | **Referenced, not located** in that clone; ask the Miledge recovery owner |
 | MV-IDENTITY-QUAL-002 D-08 | Resolve production ownership, security and recovery before adoption | VIUWA-scoped qualification; no targets |
 
 **Unresolved:** RPO and RTO per data class; retention; restore-drill frequency; backup location independent of the primary provider; key custody; named recovery owner; identity-provider data and factor recovery; a consistent Firestore/PostgreSQL recovery point during transition. DEC-TECH-010 and DEC-PROV-006 remain open. Owners: Technical Lead and Founder. None is proposed here.
@@ -238,8 +238,10 @@ Existing tests that expect legacy behaviour (under `functions/src/domains`), to 
 | Test | Legacy expectation | Accepted requirement |
 |---|---|---|
 | `purchase/services/confirmRedemptionCommand.postgres.test.ts` lines 472, 517, 2025 | Redemption opens the next cycle | Earning independent of redemption (DEC-LOY-021) |
-| `purchase/services/purchaseCommands.postgres.test.ts` line 1616; schema `0010` | One current cycle per customer and programme | One stream per qualifying item (DEC-LOY-019) |
+| Schema migration `0010_loyalty_cycles.sql` | One current cycle per customer and programme | One stream per qualifying item (DEC-LOY-019) |
 | `commercial/commercialAdministration.postgres.test.ts` lines 457–602 | Trial grant of 3 to 5 units accepted | Exactly 3 standard trial units (DEC-SUB-015) |
+
+The same-item race in `purchaseCommands.postgres.test.ts` line 1616 (exactly one current cycle) stays a target requirement, although its count query is not scoped by item. **To classify** before use as parity evidence: the pending-allocation expectations in `confirmRedemptionCommand.postgres.test.ts` (from lines 1180 and 1226) and `purchaseCommands.postgres.test.ts` line 1559.
 
 This list comes from test names and targeted reading; it is not a full audit. Target requirements stay as accepted: item-specific earning streams; earning and redemption independent; three standard trial units; one commercial consumption unit per completed earning circle; no further consumption charge at redemption; existing verification, admission, hold, grace and reward protection.
 
@@ -253,15 +255,17 @@ Evidence lanes, reported separately:
 | L4 Local `workerd` through local PgBouncer | Combined local path | Hyperdrive, Neon or Cloudflare |
 | H Hosted (later gate) | The provider actually used | Other providers |
 
+The existing purchase suites also need the Firestore emulator (`FIRESTORE_EMULATOR_HOST`) and run under vitest on Node. They serve L1 and L2 only. L3 and L4 need a separate harness, and cases that depend on Firestore may be BLOCKED there, because `firebase-admin` in Workers is unverified.
+
 **No local lane is hosted Neon, Hyperdrive or Cloudflare qualification.**
 
 ### 6.2 Stages
 
 | Stage | Streams and content | Entry | Measurable exit | Stop when |
 |---|---|---|---|---|
-| **Q-A1** (first) | Q-02 characterisation of the existing engine, L1 to L4; Q-04 local compatibility only | Separate assignment (section 6.4) | Every selected case has PASS/FAIL/BLOCKED per lane; zero duplicate or lost unit, reward or charge; connections never exceed the configured maximum | Any duplicate or loss; engine change needed; credentials or spend needed |
+| **Q-A1** (first; Firestore emulator needed, see 6.4) | Q-02 characterisation of the existing engine, L1 to L4; Q-04 local compatibility only | Separate assignment (section 6.4) | Every selected case has PASS/FAIL/BLOCKED per lane; zero duplicate or lost unit, reward or charge; connections never exceed the configured maximum | Any duplicate or loss; engine change needed; credentials or spend needed |
 | Q-A2 | Q-03 local R5/R7/R9 suite on self-hosted Supabase Auth; Keycloak if a hard invariant fails (AUTH-ARCH-003) | Install and container approval | Each invariant observed PASS/FAIL/BLOCKED | Hard-invariant failure |
-| Q-A3 | Documentary only: WorkOS open items (revocation effect, factor immutability, phone, residency) and written vendor questions | TL request | Each item sourced or recorded as a gap | Account or terms acceptance needed |
+| Q-A3 | Documentary only: WorkOS open items (revocation effect, factor deletion for AuthKit users, factor immutability, phone, residency) and written vendor questions | TL request | Each item sourced or recorded as a gap | Account or terms acceptance needed |
 | Q-A3-LIVE | Q-03 tests against a hosted identity provider | Separate account, terms and data gate | As Q-A2, on the provider | Spend or real data needed |
 | Q-A4 | Q-01 contract map; Q-07 dated cost, region and ownership sheet | TL volumes and region | Every export mapped or blocked; every resource has a price source and owner | — |
 | Q-E | Engineering prerequisites (section 6.3) | Separate engineering release | Accepted and merged under programme rules | Outside qualification authority |
@@ -289,8 +293,8 @@ Admission, hold and grace verification also needs the admission gate deliberatel
 
 - **Title:** 11THONUS-REALIGN-001-Q-A1, existing-engine transaction characterisation.
 - **Baseline:** an exact `main` SHA fixed at release.
-- **Scope:** lanes L1 to L4; existing PostgreSQL suites plus concurrent record, verify and redeem, held-purchase admission with the gate enabled, and process kill mid-transaction. Harness kept outside application source.
-- **Permissions needed:** install PostgreSQL 16, PgBouncer and `wrangler` locally; run tests on synthetic data.
+- **Scope:** lanes L1 to L4 (existing suites on L1 and L2, separate harness on L3 and L4); existing PostgreSQL suites plus concurrent record, verify and redeem, held-purchase admission with the gate enabled, and process kill mid-transaction. Harness kept outside application source.
+- **Permissions needed:** install PostgreSQL 16, PgBouncer, `wrangler`, the Firebase CLI with the Firestore emulator and its Java runtime, and the repository's existing dependencies, all locally; run tests on synthetic data.
 - **Parameters:** profiles in 4.1; record mix, duration and pool sizes used.
 - **Evidence:** exact versions and config, logs per lane, PASS/FAIL/BLOCKED per case, LEGACY labels, connection counts, latency as observation only.
 - **Excluded:** provider accounts, hosted resources, application or schema changes, target parity claims, spend (USD 0).
