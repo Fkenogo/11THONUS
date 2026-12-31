@@ -6704,3 +6704,7 @@ Documentation only ([issue #321](https://github.com/Fkenogo/11THONUS/issues/321)
 ## 2026-12-31 — 11THONUS-REALIGN-001-Q-A0-CORR-001 preflight corrections
 
 Documentation only, on [PR #322](https://github.com/Fkenogo/11THONUS/pull/322). Separated identity authority from managed operation; separated existing-engine characterisation from target qualification; restaged the qualification roadmap; rechecked vendor evidence and cost arithmetic; recorded proposed workload profiles and recovery gaps. No code, install, test, provider access, merge or spend.
+
+## 2026-12-31 — 11THONUS-REALIGN-001-Q-A0-CLOSE-001 documentary closure
+
+Documentation only, on [PR #322](https://github.com/Fkenogo/11THONUS/pull/322). Added the [closure record](../05-implementation/11THONUS-REALIGN-001-Q-A0-CLOSE-001.md) and the proposed [Q-A1 release brief](../05-implementation/11THONUS-REALIGN-001-Q-A1-RELEASE-BRIEF-PROPOSED.md); updated R05 pointers. The reviewed preflight is unchanged. No code, install, qualification execution, provider access, merge or spend. Final closure pending.
