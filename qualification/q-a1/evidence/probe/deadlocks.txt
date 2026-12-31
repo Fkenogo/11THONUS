@@ -1,0 +1,47 @@
+PostgreSQL log extract: deadlocks in the harness case databases (engine statements, unmodified engine; load profiles).
+count by database (cumulative over the full and diagnosis runs): {'qa1_cases_l1': 509, 'qa1_cases_l2': 388}
+
+statement sets:
+492  INSERT INTO loyalty_cycles (business_id, customer_identity_id, reward_program_id, opened_u <-> SELECT id, business_id, status, current_version_id FROM reward_programs WHERE id = $1 FOR  <-> SELECT id, reward_program_id, status, shared_loyalty_number_allowed, multiple_units_allowe
+313  INSERT INTO loyalty_cycles (business_id, customer_identity_id, reward_program_id, opened_u <-> SELECT id, reward_program_id, status, shared_loyalty_number_allowed, multiple_units_allowe
+67  SELECT id, business_id, status, current_version_id FROM reward_programs WHERE id = $1 FOR  <-> SELECT id, reward_program_id, status, shared_loyalty_number_allowed, multiple_units_allowe <-> UPDATE loyalty_cycles SET state = 'reward_available', updated_at = now() WHERE id = $1 RET
+10  INSERT INTO loyalty_cycle_streams (business_id, customer_identity_id, reward_program_id) V <-> INSERT INTO loyalty_cycles (business_id, customer_identity_id, reward_program_id, opened_u <-> SELECT id, business_id, status, current_version_id FROM reward_programs WHERE id = $1 FOR  <-> SELECT id, reward_program_id, status, shared_loyalty_number_allowed, multiple_units_allowe
+9  SELECT id, reward_program_id, status, shared_loyalty_number_allowed, multiple_units_allowe <-> UPDATE loyalty_cycles SET state = 'reward_available', updated_at = now() WHERE id = $1 RET
+6  INSERT INTO loyalty_cycle_streams (business_id, customer_identity_id, reward_program_id) V <-> SELECT id, business_id, status, current_version_id FROM reward_programs WHERE id = $1 FOR  <-> SELECT id, reward_program_id, status, shared_loyalty_number_allowed, multiple_units_allowe <-> UPDATE loyalty_cycles SET state = 'reward_available', updated_at = now() WHERE id = $1 RET
+
+--- example qa1_cases_l1
+2026-12-31 10:49:19.958 GMT [2298] qa1_cases_l1 ERROR:  deadlock detected
+2026-12-31 10:49:19.958 GMT [2298] qa1_cases_l1 DETAIL:  Process 2298 waits for AccessExclusiveLock on tuple (5,28) of relation 433340 of database 433331; blocked by process 2318.
+	Process 2318 waits for ShareLock on transaction 77809; blocked by process 1846.
+	Process 1846 waits for ShareLock on transaction 77805; blocked by process 1840.
+	Process 1840 waits for AccessShareLock on tuple (5,28) of relation 433340 of database 433331; blocked by process 2298.
+	Process 2298: SELECT id, business_id, status, current_version_id FROM reward_programs WHERE id = $1 FOR UPDATE
+	Process 2318: SELECT id, business_id, status, current_version_id FROM reward_programs WHERE id = $1 FOR UPDATE
+	Process 1846: SELECT id, reward_program_id, status, shared_loyalty_number_allowed,
+	            multiple_units_allowed, reward_description, required_verified_units, reward_quantity,
+	            business_review_quantity_threshold
+	       FROM reward_program_versions WHERE id = $1 FOR UPDATE
+	Process 1840: INSERT INTO loyalty_cycles
+	       (business_id, customer_identity_id, reward_program_id, opened_under_version_id,
+	        sequence_number, state, allocated_units, correlation_id)
+	     VALUES ($1,$2,$3,$4,$5,'active',0,$6)
+	     RETURNING *
+2026-12-31 10:49:19.958 GMT [2298] qa1_cases_l1 HINT:  See server log for query details.
+2026-12-31 10:49:19.958 GMT [2298] qa1_cases_l1 STATEMENT:  SELECT id, business_id, status, current_version_id FROM reward_programs WHERE id = $1 FOR UPDATE
+
+--- example qa1_cases_l2
+2026-12-31 11:11:30.228 GMT [40584] qa1_cases_l2 ERROR:  deadlock detected
+2026-12-31 11:11:30.228 GMT [40584] qa1_cases_l2 DETAIL:  Process 40584 waits for ShareLock on transaction 99576; blocked by process 40583.
+	Process 40583 waits for ShareLock on transaction 99575; blocked by process 40584.
+	Process 40584: INSERT INTO loyalty_cycles
+	       (business_id, customer_identity_id, reward_program_id, opened_under_version_id,
+	        sequence_number, state, allocated_units, correlation_id)
+	     VALUES ($1,$2,$3,$4,$5,'active',0,$6)
+	     RETURNING *
+	Process 40583: SELECT id, reward_program_id, status, shared_loyalty_number_allowed,
+	            multiple_units_allowed, reward_description, required_verified_units, reward_quantity,
+	            business_review_quantity_threshold
+	       FROM reward_program_versions WHERE id = $1 FOR UPDATE
+2026-12-31 11:11:30.228 GMT [40584] qa1_cases_l2 HINT:  See server log for query details.
+2026-12-31 11:11:30.228 GMT [40584] qa1_cases_l2 CONTEXT:  while locking tuple (5,20) in relation "reward_programs"
+	SQL statement "SELECT 1 FROM ONLY "public"."reward_programs" x WHERE "id" OPERATOR(pg_catalog.=) $1 AND "business_id" OPERATOR(pg_catalog.=) $2 FOR KEY SHARE OF x"

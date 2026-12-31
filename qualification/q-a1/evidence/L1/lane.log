@@ -1,0 +1,38 @@
+i  emulators: Starting emulators: firestore
+i  emulators: Detected demo project ID "demo-11thonus", emulated services will use a demo configuration and attempts to access non-emulated services for this project will fail.
+⚠  firestore: Cloud Firestore Emulator does not support multiple databases yet.
+⚠  firestore: Did not find a Cloud Firestore rules file specified in a firebase.json config file.
+⚠  firestore: The emulator will default to allowing all reads and writes. Learn more about this option: https://firebase.google.com/docs/emulator-suite/install_and_configure#security_rules_configuration.
+i  firestore: Firestore Emulator logging to firestore-debug.log
+✔  firestore: Firestore Emulator was started in standard edition.
+✔  firestore: Firestore Emulator UI websocket is running on 55436.
+i  Running script: cd '<repo>/qualification/q-a1' && node .local/build/orchestrator.mjs L1
+C1 PASS  9s
+C2 PASS  8s
+C3 PASS  296s
+C4 PASS  31s
+C7:concurrent-repeated PASS  22s
+C5:kill-before PASS  36s
+C6:kill-before PASS  0s
+C5:kill-around PASS  34s
+C6:kill-around PASS  0s
+C5:terminate-before FAIL connection not recovered in process: the engine process terminated on an unhandled pg client error in 100/100 runs (outcomes atomic and lock-free; non-atomic/lock failures: 0) 44s
+C6:terminate-before PASS  0s
+C5:terminate-around FAIL connection not recovered in process: the engine process terminated on an unhandled pg client error in 100/100 runs (outcomes atomic and lock-free; non-atomic/lock failures: 0) 44s
+C6:terminate-around PASS  0s
+C5:lostAck-around FAIL connection not recovered in process: the engine process terminated on an unhandled pg client error in 100/100 runs (outcomes atomic and lock-free; non-atomic/lock failures: 0) 30s
+C6:lostAck-around PASS  0s
+C7:interrupted:kill-before PASS  26s
+C7:interrupted:kill-around PASS  29s
+C7:interrupted:terminate-before PASS  39s
+C7:interrupted:terminate-around PASS  39s
+C7:interrupted:lostAck-around PASS  26s
+LOAD:pilot FAIL unexpected errors {"record:40P01":3,"redeem:40P01":2} 83s
+LOAD:growing BLOCKED offered 50 rps, achieved 11.9; unexpected errors {"record:40P01":88,"redeem:40P01":33,"record:Error":222,"verify:Error":33,"redeem:Error":144,"verify:40P01":5} 135s
+LOAD:stress BLOCKED offered 200 rps, achieved 57.3; unexpected errors {"record:Error":1541,"redeem:Error":1181,"verify:Error":103,"record:40P01":68,"redeem:40P01":20,"verify:40P01":2} 248s
+CHECKS:detect-corruption PASS  3s
+✔  Script exited successfully (code 0)
+i  emulators: Shutting down emulators.
+i  firestore: Stopping Firestore Emulator
+i  hub: Stopping emulator hub
+i  logging: Stopping Logging Emulator

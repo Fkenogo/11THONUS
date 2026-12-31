@@ -1,0 +1,44 @@
+i  emulators: Starting emulators: firestore
+i  emulators: Detected demo project ID "demo-11thonus", emulated services will use a demo configuration and attempts to access non-emulated services for this project will fail.
+⚠  firestore: Cloud Firestore Emulator does not support multiple databases yet.
+⚠  firestore: Did not find a Cloud Firestore rules file specified in a firebase.json config file.
+⚠  firestore: The emulator will default to allowing all reads and writes. Learn more about this option: https://firebase.google.com/docs/emulator-suite/install_and_configure#security_rules_configuration.
+i  firestore: Firestore Emulator logging to firestore-debug.log
+✔  firestore: Firestore Emulator was started in standard edition.
+✔  firestore: Firestore Emulator UI websocket is running on 55436.
+i  Running script: cd '<repo>/qualification/q-a1' && node .local/build/orchestrator.mjs L2
+C1 PASS  12s
+C2 PASS  10s
+C3 PASS  303s
+C4 PASS  39s
+C7:concurrent-repeated PASS  27s
+C5:kill-before PASS  35s
+C6:kill-before PASS  0s
+C5:kill-around PASS  31s
+C6:kill-around PASS  0s
+C5:terminate-before FAIL connection not recovered in process: the engine process terminated on an unhandled pg client error in 100/100 runs (outcomes atomic and lock-free; non-atomic/lock failures: 0) 45s
+C6:terminate-before PASS  0s
+C5:terminate-around FAIL connection not recovered in process: the engine process terminated on an unhandled pg client error in 100/100 runs (outcomes atomic and lock-free; non-atomic/lock failures: 0) 46s
+C6:terminate-around PASS  0s
+C5:lostAck-around FAIL connection not recovered in process: the engine process terminated on an unhandled pg client error in 100/100 runs (outcomes atomic and lock-free; non-atomic/lock failures: 0) 28s
+C6:lostAck-around PASS  0s
+C5:drop-before FAIL connection not recovered in process: the engine process terminated on an unhandled pg client error in 100/100 runs (outcomes atomic and lock-free; non-atomic/lock failures: 0) 32s
+C6:drop-before PASS  0s
+C5:drop-around FAIL connection not recovered in process: the engine process terminated on an unhandled pg client error in 100/100 runs (outcomes atomic and lock-free; non-atomic/lock failures: 0) 43s
+C6:drop-around PASS  0s
+C7:interrupted:kill-before PASS  24s
+C7:interrupted:kill-around PASS  23s
+C7:interrupted:terminate-before PASS  35s
+C7:interrupted:terminate-around PASS  36s
+C7:interrupted:lostAck-around PASS  34s
+C7:interrupted:drop-before PASS  28s
+C7:interrupted:drop-around PASS  28s
+LOAD:pilot FAIL unexpected errors {"redeem:40P01":3,"record:40P01":3} 86s
+LOAD:growing BLOCKED offered 50 rps, achieved 9.6; unexpected errors {"record:40P01":45,"redeem:40P01":34,"record:Error":268,"redeem:Error":261,"verify:Error":10} 122s
+LOAD:stress BLOCKED offered 200 rps, achieved 54.5; unexpected errors {"verify:Error":38,"record:Error":1426,"redeem:Error":1287,"redeem:40P01":19,"record:40P01":27,"verify:40P01":8} 192s
+CHECKS:detect-corruption PASS  2s
+✔  Script exited successfully (code 0)
+i  emulators: Shutting down emulators.
+i  firestore: Stopping Firestore Emulator
+i  hub: Stopping emulator hub
+i  logging: Stopping Logging Emulator

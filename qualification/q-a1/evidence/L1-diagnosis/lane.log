@@ -1,0 +1,18 @@
+i  emulators: Starting emulators: firestore
+i  emulators: Detected demo project ID "demo-11thonus", emulated services will use a demo configuration and attempts to access non-emulated services for this project will fail.
+⚠  firestore: Cloud Firestore Emulator does not support multiple databases yet.
+⚠  firestore: Did not find a Cloud Firestore rules file specified in a firebase.json config file.
+⚠  firestore: The emulator will default to allowing all reads and writes. Learn more about this option: https://firebase.google.com/docs/emulator-suite/install_and_configure#security_rules_configuration.
+i  firestore: Firestore Emulator logging to firestore-debug.log
+✔  firestore: Firestore Emulator was started in standard edition.
+✔  firestore: Firestore Emulator UI websocket is running on 55436.
+i  Running script: cd '<repo>/qualification/q-a1' && node .local/build/orchestrator.mjs L1 --diagnose
+S1:record-with-verify PASS  32s
+LOAD:pilot PASS  79s
+LOAD:growing BLOCKED offered 50 rps, achieved 11.5; unexpected errors {"record:Error":271,"verify:Error":30,"redeem:Error":152,"record:40P01":67,"redeem:40P01":34} 108s
+LOAD:stress BLOCKED offered 200 rps, achieved 48; unexpected errors {"redeem:Error":1400,"record:Error":1590,"verify:Error":8,"redeem:40P01":28,"record:QA1_TRANSPORT":3} 180s
+✔  Script exited successfully (code 0)
+i  emulators: Shutting down emulators.
+i  firestore: Stopping Firestore Emulator
+i  hub: Stopping emulator hub
+i  logging: Stopping Logging Emulator

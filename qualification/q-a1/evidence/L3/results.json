@@ -1,0 +1,1586 @@
+{
+  "lane": "L3",
+  "reps": 100,
+  "faultReps": 100,
+  "results": {
+    "C1": {
+      "status": "BLOCKED",
+      "reason": "firebase-admin Firestore cannot run in workerd (dynamic code generation), so this command cannot execute there",
+      "integrity": {
+        "U1_verified_purchase_without_exactly_one_matching_credit": {
+          "violations": 0
+        },
+        "U2_unit_quantity_not_fully_positioned_once": {
+          "violations": 0
+        },
+        "U3_unit_without_verified_source": {
+          "violations": 0
+        },
+        "U4_cycle_total_differs_from_positions_or_overfilled": {
+          "violations": 0
+        },
+        "R1_reward_count_wrong_for_cycle_state": {
+          "violations": 0
+        },
+        "R2_redemption_count_wrong_for_reward": {
+          "violations": 0
+        },
+        "L1_more_than_one_current_cycle": {
+          "violations": 0,
+          "label": "LEGACY (DEC-LOY-019): existing behaviour is one current cycle per customer and programme"
+        },
+        "C1_completed_circle_without_exactly_one_claim_and_unit": {
+          "violations": 0
+        },
+        "C2_claim_without_reward_or_event": {
+          "violations": 0
+        },
+        "C3_account_counters_differ_from_ledger": {
+          "violations": 0
+        },
+        "C4_balance_differs_from_grants_less_consumption": {
+          "violations": 0
+        },
+        "I1_idempotency_left_processing": {
+          "violations": 0
+        },
+        "I2_duplicate_outbox_event": {
+          "violations": 0
+        },
+        "I3_verified_purchase_missing_outbox_or_record_event": {
+          "violations": 0
+        }
+      },
+      "idleInTransaction": 0,
+      "seconds": 0
+    },
+    "C2": {
+      "status": "PASS",
+      "verifiedUnitRows": 200,
+      "errorCodes": {
+        "PurchaseDomainError:INVALID_STATE_TRANSITION": 103
+      },
+      "reconciliation": {
+        "ok": true,
+        "attempts": 1,
+        "last": {
+          "scanned": 100,
+          "projected": 100,
+          "projectedViaFallback": 0,
+          "alreadyProjected": 0,
+          "notEligible": 0,
+          "failed": 0,
+          "metrics": {
+            "unprojectedRewardCount": 0,
+            "oldestUnprojectedAgeSeconds": null,
+            "fallbackConsumptionCount": 0,
+            "projectionFailureCount": 0
+          }
+        }
+      },
+      "integrity": {
+        "U1_verified_purchase_without_exactly_one_matching_credit": {
+          "violations": 0
+        },
+        "U2_unit_quantity_not_fully_positioned_once": {
+          "violations": 0
+        },
+        "U3_unit_without_verified_source": {
+          "violations": 0
+        },
+        "U4_cycle_total_differs_from_positions_or_overfilled": {
+          "violations": 0
+        },
+        "R1_reward_count_wrong_for_cycle_state": {
+          "violations": 0
+        },
+        "R2_redemption_count_wrong_for_reward": {
+          "violations": 0
+        },
+        "L1_more_than_one_current_cycle": {
+          "violations": 0,
+          "label": "LEGACY (DEC-LOY-019): existing behaviour is one current cycle per customer and programme"
+        },
+        "C1_completed_circle_without_exactly_one_claim_and_unit": {
+          "violations": 0
+        },
+        "C2_claim_without_reward_or_event": {
+          "violations": 0
+        },
+        "C3_account_counters_differ_from_ledger": {
+          "violations": 0
+        },
+        "C4_balance_differs_from_grants_less_consumption": {
+          "violations": 0
+        },
+        "I1_idempotency_left_processing": {
+          "violations": 0
+        },
+        "I2_duplicate_outbox_event": {
+          "violations": 0
+        },
+        "I3_verified_purchase_missing_outbox_or_record_event": {
+          "violations": 0
+        }
+      },
+      "idleInTransaction": 0,
+      "seconds": 16
+    },
+    "C3": {
+      "status": "BLOCKED",
+      "reason": "redemption requires Firestore authorisation; firebase-admin Firestore cannot run in workerd (dynamic code generation), so this command cannot execute there",
+      "integrity": {
+        "U1_verified_purchase_without_exactly_one_matching_credit": {
+          "violations": 0
+        },
+        "U2_unit_quantity_not_fully_positioned_once": {
+          "violations": 0
+        },
+        "U3_unit_without_verified_source": {
+          "violations": 0
+        },
+        "U4_cycle_total_differs_from_positions_or_overfilled": {
+          "violations": 0
+        },
+        "R1_reward_count_wrong_for_cycle_state": {
+          "violations": 0
+        },
+        "R2_redemption_count_wrong_for_reward": {
+          "violations": 0
+        },
+        "L1_more_than_one_current_cycle": {
+          "violations": 0,
+          "label": "LEGACY (DEC-LOY-019): existing behaviour is one current cycle per customer and programme"
+        },
+        "C1_completed_circle_without_exactly_one_claim_and_unit": {
+          "violations": 0
+        },
+        "C2_claim_without_reward_or_event": {
+          "violations": 0
+        },
+        "C3_account_counters_differ_from_ledger": {
+          "violations": 0
+        },
+        "C4_balance_differs_from_grants_less_consumption": {
+          "violations": 0
+        },
+        "I1_idempotency_left_processing": {
+          "violations": 0
+        },
+        "I2_duplicate_outbox_event": {
+          "violations": 0
+        },
+        "I3_verified_purchase_missing_outbox_or_record_event": {
+          "violations": 0
+        }
+      },
+      "idleInTransaction": 0,
+      "seconds": 0
+    },
+    "C4": {
+      "status": "PASS",
+      "holds": 300,
+      "releases": 300,
+      "admissions": 500,
+      "errorCodes": {},
+      "releasePath": "reevaluatePendingAdmissions (processor core only; Firestore-backed wiring cannot run in workerd)",
+      "integrity": {
+        "U1_verified_purchase_without_exactly_one_matching_credit": {
+          "violations": 0
+        },
+        "U2_unit_quantity_not_fully_positioned_once": {
+          "violations": 0
+        },
+        "U3_unit_without_verified_source": {
+          "violations": 0
+        },
+        "U4_cycle_total_differs_from_positions_or_overfilled": {
+          "violations": 0
+        },
+        "R1_reward_count_wrong_for_cycle_state": {
+          "violations": 0
+        },
+        "R2_redemption_count_wrong_for_reward": {
+          "violations": 0
+        },
+        "L1_more_than_one_current_cycle": {
+          "violations": 0,
+          "label": "LEGACY (DEC-LOY-019): existing behaviour is one current cycle per customer and programme"
+        },
+        "C1_completed_circle_without_exactly_one_claim_and_unit": {
+          "violations": 0
+        },
+        "C2_claim_without_reward_or_event": {
+          "violations": 0
+        },
+        "C3_account_counters_differ_from_ledger": {
+          "violations": 0
+        },
+        "C4_balance_differs_from_grants_less_consumption": {
+          "violations": 0
+        },
+        "I1_idempotency_left_processing": {
+          "violations": 0
+        },
+        "I2_duplicate_outbox_event": {
+          "violations": 0
+        },
+        "I3_verified_purchase_missing_outbox_or_record_event": {
+          "violations": 0
+        }
+      },
+      "idleInTransaction": 0,
+      "seconds": 40
+    },
+    "C7:concurrent-repeated": {
+      "status": "PASS",
+      "chargedUnits": 400,
+      "errorCodes": {},
+      "integrity": {
+        "U1_verified_purchase_without_exactly_one_matching_credit": {
+          "violations": 0
+        },
+        "U2_unit_quantity_not_fully_positioned_once": {
+          "violations": 0
+        },
+        "U3_unit_without_verified_source": {
+          "violations": 0
+        },
+        "U4_cycle_total_differs_from_positions_or_overfilled": {
+          "violations": 0
+        },
+        "R1_reward_count_wrong_for_cycle_state": {
+          "violations": 0
+        },
+        "R2_redemption_count_wrong_for_reward": {
+          "violations": 0
+        },
+        "L1_more_than_one_current_cycle": {
+          "violations": 0,
+          "label": "LEGACY (DEC-LOY-019): existing behaviour is one current cycle per customer and programme"
+        },
+        "C1_completed_circle_without_exactly_one_claim_and_unit": {
+          "violations": 0
+        },
+        "C2_claim_without_reward_or_event": {
+          "violations": 0
+        },
+        "C3_account_counters_differ_from_ledger": {
+          "violations": 0
+        },
+        "C4_balance_differs_from_grants_less_consumption": {
+          "violations": 0
+        },
+        "I1_idempotency_left_processing": {
+          "violations": 0
+        },
+        "I2_duplicate_outbox_event": {
+          "violations": 0
+        },
+        "I3_verified_purchase_missing_outbox_or_record_event": {
+          "violations": 0
+        }
+      },
+      "idleInTransaction": 0,
+      "seconds": 36
+    },
+    "C5:kill-before": {
+      "status": "PASS",
+      "scope": "verify operation only; record and redeem BLOCKED in workerd",
+      "runs": 100,
+      "fired": 100,
+      "appliedAfterFault": 0,
+      "absentAfterFault": 100,
+      "lockFree": 100,
+      "firstRetrySucceeded": 100,
+      "operations": {
+        "verify": 100
+      },
+      "errorCodes": {
+        "QA1_TRANSPORT": 100
+      },
+      "executorProcessCrashes": 0,
+      "integrity": {
+        "U1_verified_purchase_without_exactly_one_matching_credit": {
+          "violations": 0
+        },
+        "U2_unit_quantity_not_fully_positioned_once": {
+          "violations": 0
+        },
+        "U3_unit_without_verified_source": {
+          "violations": 0
+        },
+        "U4_cycle_total_differs_from_positions_or_overfilled": {
+          "violations": 0
+        },
+        "R1_reward_count_wrong_for_cycle_state": {
+          "violations": 0
+        },
+        "R2_redemption_count_wrong_for_reward": {
+          "violations": 0
+        },
+        "L1_more_than_one_current_cycle": {
+          "violations": 0,
+          "label": "LEGACY (DEC-LOY-019): existing behaviour is one current cycle per customer and programme"
+        },
+        "C1_completed_circle_without_exactly_one_claim_and_unit": {
+          "violations": 0
+        },
+        "C2_claim_without_reward_or_event": {
+          "violations": 0
+        },
+        "C3_account_counters_differ_from_ledger": {
+          "violations": 0
+        },
+        "C4_balance_differs_from_grants_less_consumption": {
+          "violations": 0
+        },
+        "I1_idempotency_left_processing": {
+          "violations": 0
+        },
+        "I2_duplicate_outbox_event": {
+          "violations": 0
+        },
+        "I3_verified_purchase_missing_outbox_or_record_event": {
+          "violations": 0
+        }
+      },
+      "idleInTransaction": 0,
+      "seconds": 56
+    },
+    "C6:kill-before": {
+      "status": "PASS",
+      "scope": "verify operation only; record and redeem BLOCKED in workerd",
+      "runs": 100,
+      "fired": 100,
+      "appliedAfterFault": 0,
+      "absentAfterFault": 100,
+      "lockFree": 100,
+      "firstRetrySucceeded": 100,
+      "operations": {
+        "verify": 100
+      },
+      "errorCodes": {
+        "QA1_TRANSPORT": 100
+      },
+      "executorProcessCrashes": 0,
+      "integrity": {
+        "U1_verified_purchase_without_exactly_one_matching_credit": {
+          "violations": 0
+        },
+        "U2_unit_quantity_not_fully_positioned_once": {
+          "violations": 0
+        },
+        "U3_unit_without_verified_source": {
+          "violations": 0
+        },
+        "U4_cycle_total_differs_from_positions_or_overfilled": {
+          "violations": 0
+        },
+        "R1_reward_count_wrong_for_cycle_state": {
+          "violations": 0
+        },
+        "R2_redemption_count_wrong_for_reward": {
+          "violations": 0
+        },
+        "L1_more_than_one_current_cycle": {
+          "violations": 0,
+          "label": "LEGACY (DEC-LOY-019): existing behaviour is one current cycle per customer and programme"
+        },
+        "C1_completed_circle_without_exactly_one_claim_and_unit": {
+          "violations": 0
+        },
+        "C2_claim_without_reward_or_event": {
+          "violations": 0
+        },
+        "C3_account_counters_differ_from_ledger": {
+          "violations": 0
+        },
+        "C4_balance_differs_from_grants_less_consumption": {
+          "violations": 0
+        },
+        "I1_idempotency_left_processing": {
+          "violations": 0
+        },
+        "I2_duplicate_outbox_event": {
+          "violations": 0
+        },
+        "I3_verified_purchase_missing_outbox_or_record_event": {
+          "violations": 0
+        }
+      },
+      "idleInTransaction": 0,
+      "seconds": 0
+    },
+    "C5:kill-around": {
+      "status": "PASS",
+      "scope": "verify operation only; record and redeem BLOCKED in workerd",
+      "runs": 100,
+      "fired": 100,
+      "appliedAfterFault": 100,
+      "absentAfterFault": 0,
+      "lockFree": 100,
+      "firstRetrySucceeded": 100,
+      "operations": {
+        "verify": 100
+      },
+      "errorCodes": {
+        "QA1_TRANSPORT": 100
+      },
+      "executorProcessCrashes": 0,
+      "integrity": {
+        "U1_verified_purchase_without_exactly_one_matching_credit": {
+          "violations": 0
+        },
+        "U2_unit_quantity_not_fully_positioned_once": {
+          "violations": 0
+        },
+        "U3_unit_without_verified_source": {
+          "violations": 0
+        },
+        "U4_cycle_total_differs_from_positions_or_overfilled": {
+          "violations": 0
+        },
+        "R1_reward_count_wrong_for_cycle_state": {
+          "violations": 0
+        },
+        "R2_redemption_count_wrong_for_reward": {
+          "violations": 0
+        },
+        "L1_more_than_one_current_cycle": {
+          "violations": 0,
+          "label": "LEGACY (DEC-LOY-019): existing behaviour is one current cycle per customer and programme"
+        },
+        "C1_completed_circle_without_exactly_one_claim_and_unit": {
+          "violations": 0
+        },
+        "C2_claim_without_reward_or_event": {
+          "violations": 0
+        },
+        "C3_account_counters_differ_from_ledger": {
+          "violations": 0
+        },
+        "C4_balance_differs_from_grants_less_consumption": {
+          "violations": 0
+        },
+        "I1_idempotency_left_processing": {
+          "violations": 0
+        },
+        "I2_duplicate_outbox_event": {
+          "violations": 0
+        },
+        "I3_verified_purchase_missing_outbox_or_record_event": {
+          "violations": 0
+        }
+      },
+      "idleInTransaction": 0,
+      "seconds": 81
+    },
+    "C6:kill-around": {
+      "status": "PASS",
+      "scope": "verify operation only; record and redeem BLOCKED in workerd",
+      "runs": 100,
+      "fired": 100,
+      "appliedAfterFault": 100,
+      "absentAfterFault": 0,
+      "lockFree": 100,
+      "firstRetrySucceeded": 100,
+      "operations": {
+        "verify": 100
+      },
+      "errorCodes": {
+        "QA1_TRANSPORT": 100
+      },
+      "executorProcessCrashes": 0,
+      "integrity": {
+        "U1_verified_purchase_without_exactly_one_matching_credit": {
+          "violations": 0
+        },
+        "U2_unit_quantity_not_fully_positioned_once": {
+          "violations": 0
+        },
+        "U3_unit_without_verified_source": {
+          "violations": 0
+        },
+        "U4_cycle_total_differs_from_positions_or_overfilled": {
+          "violations": 0
+        },
+        "R1_reward_count_wrong_for_cycle_state": {
+          "violations": 0
+        },
+        "R2_redemption_count_wrong_for_reward": {
+          "violations": 0
+        },
+        "L1_more_than_one_current_cycle": {
+          "violations": 0,
+          "label": "LEGACY (DEC-LOY-019): existing behaviour is one current cycle per customer and programme"
+        },
+        "C1_completed_circle_without_exactly_one_claim_and_unit": {
+          "violations": 0
+        },
+        "C2_claim_without_reward_or_event": {
+          "violations": 0
+        },
+        "C3_account_counters_differ_from_ledger": {
+          "violations": 0
+        },
+        "C4_balance_differs_from_grants_less_consumption": {
+          "violations": 0
+        },
+        "I1_idempotency_left_processing": {
+          "violations": 0
+        },
+        "I2_duplicate_outbox_event": {
+          "violations": 0
+        },
+        "I3_verified_purchase_missing_outbox_or_record_event": {
+          "violations": 0
+        }
+      },
+      "idleInTransaction": 0,
+      "seconds": 0
+    },
+    "C5:terminate-before": {
+      "status": "PASS",
+      "scope": "verify operation only; record and redeem BLOCKED in workerd",
+      "runs": 100,
+      "fired": 100,
+      "appliedAfterFault": 0,
+      "absentAfterFault": 100,
+      "lockFree": 100,
+      "firstRetrySucceeded": 100,
+      "operations": {
+        "verify": 100
+      },
+      "errorCodes": {
+        "57P01": 100
+      },
+      "executorProcessCrashes": 0,
+      "integrity": {
+        "U1_verified_purchase_without_exactly_one_matching_credit": {
+          "violations": 0
+        },
+        "U2_unit_quantity_not_fully_positioned_once": {
+          "violations": 0
+        },
+        "U3_unit_without_verified_source": {
+          "violations": 0
+        },
+        "U4_cycle_total_differs_from_positions_or_overfilled": {
+          "violations": 0
+        },
+        "R1_reward_count_wrong_for_cycle_state": {
+          "violations": 0
+        },
+        "R2_redemption_count_wrong_for_reward": {
+          "violations": 0
+        },
+        "L1_more_than_one_current_cycle": {
+          "violations": 0,
+          "label": "LEGACY (DEC-LOY-019): existing behaviour is one current cycle per customer and programme"
+        },
+        "C1_completed_circle_without_exactly_one_claim_and_unit": {
+          "violations": 0
+        },
+        "C2_claim_without_reward_or_event": {
+          "violations": 0
+        },
+        "C3_account_counters_differ_from_ledger": {
+          "violations": 0
+        },
+        "C4_balance_differs_from_grants_less_consumption": {
+          "violations": 0
+        },
+        "I1_idempotency_left_processing": {
+          "violations": 0
+        },
+        "I2_duplicate_outbox_event": {
+          "violations": 0
+        },
+        "I3_verified_purchase_missing_outbox_or_record_event": {
+          "violations": 0
+        }
+      },
+      "idleInTransaction": 0,
+      "seconds": 31
+    },
+    "C6:terminate-before": {
+      "status": "PASS",
+      "scope": "verify operation only; record and redeem BLOCKED in workerd",
+      "runs": 100,
+      "fired": 100,
+      "appliedAfterFault": 0,
+      "absentAfterFault": 100,
+      "lockFree": 100,
+      "firstRetrySucceeded": 100,
+      "operations": {
+        "verify": 100
+      },
+      "errorCodes": {
+        "57P01": 100
+      },
+      "executorProcessCrashes": 0,
+      "integrity": {
+        "U1_verified_purchase_without_exactly_one_matching_credit": {
+          "violations": 0
+        },
+        "U2_unit_quantity_not_fully_positioned_once": {
+          "violations": 0
+        },
+        "U3_unit_without_verified_source": {
+          "violations": 0
+        },
+        "U4_cycle_total_differs_from_positions_or_overfilled": {
+          "violations": 0
+        },
+        "R1_reward_count_wrong_for_cycle_state": {
+          "violations": 0
+        },
+        "R2_redemption_count_wrong_for_reward": {
+          "violations": 0
+        },
+        "L1_more_than_one_current_cycle": {
+          "violations": 0,
+          "label": "LEGACY (DEC-LOY-019): existing behaviour is one current cycle per customer and programme"
+        },
+        "C1_completed_circle_without_exactly_one_claim_and_unit": {
+          "violations": 0
+        },
+        "C2_claim_without_reward_or_event": {
+          "violations": 0
+        },
+        "C3_account_counters_differ_from_ledger": {
+          "violations": 0
+        },
+        "C4_balance_differs_from_grants_less_consumption": {
+          "violations": 0
+        },
+        "I1_idempotency_left_processing": {
+          "violations": 0
+        },
+        "I2_duplicate_outbox_event": {
+          "violations": 0
+        },
+        "I3_verified_purchase_missing_outbox_or_record_event": {
+          "violations": 0
+        }
+      },
+      "idleInTransaction": 0,
+      "seconds": 0
+    },
+    "C5:terminate-around": {
+      "status": "PASS",
+      "scope": "verify operation only; record and redeem BLOCKED in workerd",
+      "runs": 100,
+      "fired": 100,
+      "appliedAfterFault": 0,
+      "absentAfterFault": 100,
+      "lockFree": 100,
+      "firstRetrySucceeded": 100,
+      "operations": {
+        "verify": 100
+      },
+      "errorCodes": {
+        "57P01": 100
+      },
+      "executorProcessCrashes": 0,
+      "integrity": {
+        "U1_verified_purchase_without_exactly_one_matching_credit": {
+          "violations": 0
+        },
+        "U2_unit_quantity_not_fully_positioned_once": {
+          "violations": 0
+        },
+        "U3_unit_without_verified_source": {
+          "violations": 0
+        },
+        "U4_cycle_total_differs_from_positions_or_overfilled": {
+          "violations": 0
+        },
+        "R1_reward_count_wrong_for_cycle_state": {
+          "violations": 0
+        },
+        "R2_redemption_count_wrong_for_reward": {
+          "violations": 0
+        },
+        "L1_more_than_one_current_cycle": {
+          "violations": 0,
+          "label": "LEGACY (DEC-LOY-019): existing behaviour is one current cycle per customer and programme"
+        },
+        "C1_completed_circle_without_exactly_one_claim_and_unit": {
+          "violations": 0
+        },
+        "C2_claim_without_reward_or_event": {
+          "violations": 0
+        },
+        "C3_account_counters_differ_from_ledger": {
+          "violations": 0
+        },
+        "C4_balance_differs_from_grants_less_consumption": {
+          "violations": 0
+        },
+        "I1_idempotency_left_processing": {
+          "violations": 0
+        },
+        "I2_duplicate_outbox_event": {
+          "violations": 0
+        },
+        "I3_verified_purchase_missing_outbox_or_record_event": {
+          "violations": 0
+        }
+      },
+      "idleInTransaction": 0,
+      "seconds": 28
+    },
+    "C6:terminate-around": {
+      "status": "PASS",
+      "scope": "verify operation only; record and redeem BLOCKED in workerd",
+      "runs": 100,
+      "fired": 100,
+      "appliedAfterFault": 0,
+      "absentAfterFault": 100,
+      "lockFree": 100,
+      "firstRetrySucceeded": 100,
+      "operations": {
+        "verify": 100
+      },
+      "errorCodes": {
+        "57P01": 100
+      },
+      "executorProcessCrashes": 0,
+      "integrity": {
+        "U1_verified_purchase_without_exactly_one_matching_credit": {
+          "violations": 0
+        },
+        "U2_unit_quantity_not_fully_positioned_once": {
+          "violations": 0
+        },
+        "U3_unit_without_verified_source": {
+          "violations": 0
+        },
+        "U4_cycle_total_differs_from_positions_or_overfilled": {
+          "violations": 0
+        },
+        "R1_reward_count_wrong_for_cycle_state": {
+          "violations": 0
+        },
+        "R2_redemption_count_wrong_for_reward": {
+          "violations": 0
+        },
+        "L1_more_than_one_current_cycle": {
+          "violations": 0,
+          "label": "LEGACY (DEC-LOY-019): existing behaviour is one current cycle per customer and programme"
+        },
+        "C1_completed_circle_without_exactly_one_claim_and_unit": {
+          "violations": 0
+        },
+        "C2_claim_without_reward_or_event": {
+          "violations": 0
+        },
+        "C3_account_counters_differ_from_ledger": {
+          "violations": 0
+        },
+        "C4_balance_differs_from_grants_less_consumption": {
+          "violations": 0
+        },
+        "I1_idempotency_left_processing": {
+          "violations": 0
+        },
+        "I2_duplicate_outbox_event": {
+          "violations": 0
+        },
+        "I3_verified_purchase_missing_outbox_or_record_event": {
+          "violations": 0
+        }
+      },
+      "idleInTransaction": 0,
+      "seconds": 0
+    },
+    "C5:lostAck-around": {
+      "status": "PASS",
+      "scope": "verify operation only; record and redeem BLOCKED in workerd",
+      "runs": 100,
+      "fired": 100,
+      "appliedAfterFault": 100,
+      "absentAfterFault": 0,
+      "lockFree": 100,
+      "firstRetrySucceeded": 100,
+      "operations": {
+        "verify": 100
+      },
+      "errorCodes": {
+        "Error": 100
+      },
+      "executorProcessCrashes": 0,
+      "integrity": {
+        "U1_verified_purchase_without_exactly_one_matching_credit": {
+          "violations": 0
+        },
+        "U2_unit_quantity_not_fully_positioned_once": {
+          "violations": 0
+        },
+        "U3_unit_without_verified_source": {
+          "violations": 0
+        },
+        "U4_cycle_total_differs_from_positions_or_overfilled": {
+          "violations": 0
+        },
+        "R1_reward_count_wrong_for_cycle_state": {
+          "violations": 0
+        },
+        "R2_redemption_count_wrong_for_reward": {
+          "violations": 0
+        },
+        "L1_more_than_one_current_cycle": {
+          "violations": 0,
+          "label": "LEGACY (DEC-LOY-019): existing behaviour is one current cycle per customer and programme"
+        },
+        "C1_completed_circle_without_exactly_one_claim_and_unit": {
+          "violations": 0
+        },
+        "C2_claim_without_reward_or_event": {
+          "violations": 0
+        },
+        "C3_account_counters_differ_from_ledger": {
+          "violations": 0
+        },
+        "C4_balance_differs_from_grants_less_consumption": {
+          "violations": 0
+        },
+        "I1_idempotency_left_processing": {
+          "violations": 0
+        },
+        "I2_duplicate_outbox_event": {
+          "violations": 0
+        },
+        "I3_verified_purchase_missing_outbox_or_record_event": {
+          "violations": 0
+        }
+      },
+      "idleInTransaction": 0,
+      "seconds": 11
+    },
+    "C6:lostAck-around": {
+      "status": "PASS",
+      "scope": "verify operation only; record and redeem BLOCKED in workerd",
+      "runs": 100,
+      "fired": 100,
+      "appliedAfterFault": 100,
+      "absentAfterFault": 0,
+      "lockFree": 100,
+      "firstRetrySucceeded": 100,
+      "operations": {
+        "verify": 100
+      },
+      "errorCodes": {
+        "Error": 100
+      },
+      "executorProcessCrashes": 0,
+      "integrity": {
+        "U1_verified_purchase_without_exactly_one_matching_credit": {
+          "violations": 0
+        },
+        "U2_unit_quantity_not_fully_positioned_once": {
+          "violations": 0
+        },
+        "U3_unit_without_verified_source": {
+          "violations": 0
+        },
+        "U4_cycle_total_differs_from_positions_or_overfilled": {
+          "violations": 0
+        },
+        "R1_reward_count_wrong_for_cycle_state": {
+          "violations": 0
+        },
+        "R2_redemption_count_wrong_for_reward": {
+          "violations": 0
+        },
+        "L1_more_than_one_current_cycle": {
+          "violations": 0,
+          "label": "LEGACY (DEC-LOY-019): existing behaviour is one current cycle per customer and programme"
+        },
+        "C1_completed_circle_without_exactly_one_claim_and_unit": {
+          "violations": 0
+        },
+        "C2_claim_without_reward_or_event": {
+          "violations": 0
+        },
+        "C3_account_counters_differ_from_ledger": {
+          "violations": 0
+        },
+        "C4_balance_differs_from_grants_less_consumption": {
+          "violations": 0
+        },
+        "I1_idempotency_left_processing": {
+          "violations": 0
+        },
+        "I2_duplicate_outbox_event": {
+          "violations": 0
+        },
+        "I3_verified_purchase_missing_outbox_or_record_event": {
+          "violations": 0
+        }
+      },
+      "idleInTransaction": 0,
+      "seconds": 0
+    },
+    "C7:interrupted:kill-before": {
+      "status": "PASS",
+      "runs": 100,
+      "fired": 100,
+      "appliedAfterFault": 0,
+      "absentAfterFault": 100,
+      "lockFree": 100,
+      "firstRetrySucceeded": 100,
+      "operations": {
+        "reconcile": 100
+      },
+      "errorCodes": {
+        "QA1_TRANSPORT": 100
+      },
+      "executorProcessCrashes": 0,
+      "projectionFailureRows": 0,
+      "integrity": {
+        "U1_verified_purchase_without_exactly_one_matching_credit": {
+          "violations": 0
+        },
+        "U2_unit_quantity_not_fully_positioned_once": {
+          "violations": 0
+        },
+        "U3_unit_without_verified_source": {
+          "violations": 0
+        },
+        "U4_cycle_total_differs_from_positions_or_overfilled": {
+          "violations": 0
+        },
+        "R1_reward_count_wrong_for_cycle_state": {
+          "violations": 0
+        },
+        "R2_redemption_count_wrong_for_reward": {
+          "violations": 0
+        },
+        "L1_more_than_one_current_cycle": {
+          "violations": 0,
+          "label": "LEGACY (DEC-LOY-019): existing behaviour is one current cycle per customer and programme"
+        },
+        "C1_completed_circle_without_exactly_one_claim_and_unit": {
+          "violations": 0
+        },
+        "C2_claim_without_reward_or_event": {
+          "violations": 0
+        },
+        "C3_account_counters_differ_from_ledger": {
+          "violations": 0
+        },
+        "C4_balance_differs_from_grants_less_consumption": {
+          "violations": 0
+        },
+        "I1_idempotency_left_processing": {
+          "violations": 0
+        },
+        "I2_duplicate_outbox_event": {
+          "violations": 0
+        },
+        "I3_verified_purchase_missing_outbox_or_record_event": {
+          "violations": 0
+        }
+      },
+      "idleInTransaction": 0,
+      "seconds": 59
+    },
+    "C7:interrupted:kill-around": {
+      "status": "PASS",
+      "runs": 100,
+      "fired": 100,
+      "appliedAfterFault": 100,
+      "absentAfterFault": 0,
+      "lockFree": 100,
+      "firstRetrySucceeded": 100,
+      "operations": {
+        "reconcile": 100
+      },
+      "errorCodes": {
+        "QA1_TRANSPORT": 100
+      },
+      "executorProcessCrashes": 0,
+      "projectionFailureRows": 0,
+      "integrity": {
+        "U1_verified_purchase_without_exactly_one_matching_credit": {
+          "violations": 0
+        },
+        "U2_unit_quantity_not_fully_positioned_once": {
+          "violations": 0
+        },
+        "U3_unit_without_verified_source": {
+          "violations": 0
+        },
+        "U4_cycle_total_differs_from_positions_or_overfilled": {
+          "violations": 0
+        },
+        "R1_reward_count_wrong_for_cycle_state": {
+          "violations": 0
+        },
+        "R2_redemption_count_wrong_for_reward": {
+          "violations": 0
+        },
+        "L1_more_than_one_current_cycle": {
+          "violations": 0,
+          "label": "LEGACY (DEC-LOY-019): existing behaviour is one current cycle per customer and programme"
+        },
+        "C1_completed_circle_without_exactly_one_claim_and_unit": {
+          "violations": 0
+        },
+        "C2_claim_without_reward_or_event": {
+          "violations": 0
+        },
+        "C3_account_counters_differ_from_ledger": {
+          "violations": 0
+        },
+        "C4_balance_differs_from_grants_less_consumption": {
+          "violations": 0
+        },
+        "I1_idempotency_left_processing": {
+          "violations": 0
+        },
+        "I2_duplicate_outbox_event": {
+          "violations": 0
+        },
+        "I3_verified_purchase_missing_outbox_or_record_event": {
+          "violations": 0
+        }
+      },
+      "idleInTransaction": 0,
+      "seconds": 48
+    },
+    "C7:interrupted:terminate-before": {
+      "status": "PASS",
+      "runs": 100,
+      "fired": 100,
+      "appliedAfterFault": 0,
+      "absentAfterFault": 100,
+      "lockFree": 100,
+      "firstRetrySucceeded": 100,
+      "operations": {
+        "reconcile": 100
+      },
+      "errorCodes": {
+        "REPORTED_FAILED_IN_RECONCILE_REPORT": 100
+      },
+      "executorProcessCrashes": 0,
+      "projectionFailureRows": 100,
+      "integrity": {
+        "U1_verified_purchase_without_exactly_one_matching_credit": {
+          "violations": 0
+        },
+        "U2_unit_quantity_not_fully_positioned_once": {
+          "violations": 0
+        },
+        "U3_unit_without_verified_source": {
+          "violations": 0
+        },
+        "U4_cycle_total_differs_from_positions_or_overfilled": {
+          "violations": 0
+        },
+        "R1_reward_count_wrong_for_cycle_state": {
+          "violations": 0
+        },
+        "R2_redemption_count_wrong_for_reward": {
+          "violations": 0
+        },
+        "L1_more_than_one_current_cycle": {
+          "violations": 0,
+          "label": "LEGACY (DEC-LOY-019): existing behaviour is one current cycle per customer and programme"
+        },
+        "C1_completed_circle_without_exactly_one_claim_and_unit": {
+          "violations": 0
+        },
+        "C2_claim_without_reward_or_event": {
+          "violations": 0
+        },
+        "C3_account_counters_differ_from_ledger": {
+          "violations": 0
+        },
+        "C4_balance_differs_from_grants_less_consumption": {
+          "violations": 0
+        },
+        "I1_idempotency_left_processing": {
+          "violations": 0
+        },
+        "I2_duplicate_outbox_event": {
+          "violations": 0
+        },
+        "I3_verified_purchase_missing_outbox_or_record_event": {
+          "violations": 0
+        }
+      },
+      "idleInTransaction": 0,
+      "seconds": 22
+    },
+    "C7:interrupted:terminate-around": {
+      "status": "PASS",
+      "runs": 100,
+      "fired": 100,
+      "appliedAfterFault": 0,
+      "absentAfterFault": 100,
+      "lockFree": 100,
+      "firstRetrySucceeded": 100,
+      "operations": {
+        "reconcile": 100
+      },
+      "errorCodes": {
+        "REPORTED_FAILED_IN_RECONCILE_REPORT": 100
+      },
+      "executorProcessCrashes": 0,
+      "projectionFailureRows": 200,
+      "integrity": {
+        "U1_verified_purchase_without_exactly_one_matching_credit": {
+          "violations": 0
+        },
+        "U2_unit_quantity_not_fully_positioned_once": {
+          "violations": 0
+        },
+        "U3_unit_without_verified_source": {
+          "violations": 0
+        },
+        "U4_cycle_total_differs_from_positions_or_overfilled": {
+          "violations": 0
+        },
+        "R1_reward_count_wrong_for_cycle_state": {
+          "violations": 0
+        },
+        "R2_redemption_count_wrong_for_reward": {
+          "violations": 0
+        },
+        "L1_more_than_one_current_cycle": {
+          "violations": 0,
+          "label": "LEGACY (DEC-LOY-019): existing behaviour is one current cycle per customer and programme"
+        },
+        "C1_completed_circle_without_exactly_one_claim_and_unit": {
+          "violations": 0
+        },
+        "C2_claim_without_reward_or_event": {
+          "violations": 0
+        },
+        "C3_account_counters_differ_from_ledger": {
+          "violations": 0
+        },
+        "C4_balance_differs_from_grants_less_consumption": {
+          "violations": 0
+        },
+        "I1_idempotency_left_processing": {
+          "violations": 0
+        },
+        "I2_duplicate_outbox_event": {
+          "violations": 0
+        },
+        "I3_verified_purchase_missing_outbox_or_record_event": {
+          "violations": 0
+        }
+      },
+      "idleInTransaction": 0,
+      "seconds": 24
+    },
+    "C7:interrupted:lostAck-around": {
+      "status": "PASS",
+      "runs": 100,
+      "fired": 100,
+      "appliedAfterFault": 100,
+      "absentAfterFault": 0,
+      "lockFree": 100,
+      "firstRetrySucceeded": 100,
+      "operations": {
+        "reconcile": 100
+      },
+      "errorCodes": {
+        "REPORTED_FAILED_IN_RECONCILE_REPORT": 100
+      },
+      "executorProcessCrashes": 0,
+      "projectionFailureRows": 300,
+      "integrity": {
+        "U1_verified_purchase_without_exactly_one_matching_credit": {
+          "violations": 0
+        },
+        "U2_unit_quantity_not_fully_positioned_once": {
+          "violations": 0
+        },
+        "U3_unit_without_verified_source": {
+          "violations": 0
+        },
+        "U4_cycle_total_differs_from_positions_or_overfilled": {
+          "violations": 0
+        },
+        "R1_reward_count_wrong_for_cycle_state": {
+          "violations": 0
+        },
+        "R2_redemption_count_wrong_for_reward": {
+          "violations": 0
+        },
+        "L1_more_than_one_current_cycle": {
+          "violations": 0,
+          "label": "LEGACY (DEC-LOY-019): existing behaviour is one current cycle per customer and programme"
+        },
+        "C1_completed_circle_without_exactly_one_claim_and_unit": {
+          "violations": 0
+        },
+        "C2_claim_without_reward_or_event": {
+          "violations": 0
+        },
+        "C3_account_counters_differ_from_ledger": {
+          "violations": 0
+        },
+        "C4_balance_differs_from_grants_less_consumption": {
+          "violations": 0
+        },
+        "I1_idempotency_left_processing": {
+          "violations": 0
+        },
+        "I2_duplicate_outbox_event": {
+          "violations": 0
+        },
+        "I3_verified_purchase_missing_outbox_or_record_event": {
+          "violations": 0
+        }
+      },
+      "idleInTransaction": 0,
+      "seconds": 11
+    },
+    "LOAD:pilot": {
+      "status": "PASS",
+      "offered": 600,
+      "completed": 600,
+      "ok": 600,
+      "shedAtClientLimit": 0,
+      "achievedRps": 10,
+      "latencyMs": {
+        "p50": 30,
+        "p95": 75,
+        "p99": 110
+      },
+      "operations": {
+        "verify": 543,
+        "reconcile": 57
+      },
+      "errorCodes": {},
+      "reconciliation": {
+        "ok": true,
+        "attempts": 1,
+        "backlog": 0
+      },
+      "integrity": {
+        "U1_verified_purchase_without_exactly_one_matching_credit": {
+          "violations": 0
+        },
+        "U2_unit_quantity_not_fully_positioned_once": {
+          "violations": 0
+        },
+        "U3_unit_without_verified_source": {
+          "violations": 0
+        },
+        "U4_cycle_total_differs_from_positions_or_overfilled": {
+          "violations": 0
+        },
+        "R1_reward_count_wrong_for_cycle_state": {
+          "violations": 0
+        },
+        "R2_redemption_count_wrong_for_reward": {
+          "violations": 0
+        },
+        "L1_more_than_one_current_cycle": {
+          "violations": 0,
+          "label": "LEGACY (DEC-LOY-019): existing behaviour is one current cycle per customer and programme"
+        },
+        "C1_completed_circle_without_exactly_one_claim_and_unit": {
+          "violations": 0
+        },
+        "C2_claim_without_reward_or_event": {
+          "violations": 0
+        },
+        "C3_account_counters_differ_from_ledger": {
+          "violations": 0
+        },
+        "C4_balance_differs_from_grants_less_consumption": {
+          "violations": 0
+        },
+        "I1_idempotency_left_processing": {
+          "violations": 0
+        },
+        "I2_duplicate_outbox_event": {
+          "violations": 0
+        },
+        "I3_verified_purchase_missing_outbox_or_record_event": {
+          "violations": 0
+        }
+      },
+      "idleInTransaction": 0,
+      "seconds": 87
+    },
+    "LOAD:growing": {
+      "status": "PASS",
+      "offered": 3000,
+      "completed": 3000,
+      "ok": 3000,
+      "shedAtClientLimit": 0,
+      "achievedRps": 50,
+      "latencyMs": {
+        "p50": 16,
+        "p95": 235,
+        "p99": 560
+      },
+      "operations": {
+        "verify": 2690,
+        "reconcile": 310
+      },
+      "errorCodes": {},
+      "reconciliation": {
+        "ok": true,
+        "attempts": 1,
+        "backlog": 0
+      },
+      "integrity": {
+        "U1_verified_purchase_without_exactly_one_matching_credit": {
+          "violations": 0
+        },
+        "U2_unit_quantity_not_fully_positioned_once": {
+          "violations": 0
+        },
+        "U3_unit_without_verified_source": {
+          "violations": 0
+        },
+        "U4_cycle_total_differs_from_positions_or_overfilled": {
+          "violations": 0
+        },
+        "R1_reward_count_wrong_for_cycle_state": {
+          "violations": 0
+        },
+        "R2_redemption_count_wrong_for_reward": {
+          "violations": 0
+        },
+        "L1_more_than_one_current_cycle": {
+          "violations": 0,
+          "label": "LEGACY (DEC-LOY-019): existing behaviour is one current cycle per customer and programme"
+        },
+        "C1_completed_circle_without_exactly_one_claim_and_unit": {
+          "violations": 0
+        },
+        "C2_claim_without_reward_or_event": {
+          "violations": 0
+        },
+        "C3_account_counters_differ_from_ledger": {
+          "violations": 0
+        },
+        "C4_balance_differs_from_grants_less_consumption": {
+          "violations": 0
+        },
+        "I1_idempotency_left_processing": {
+          "violations": 0
+        },
+        "I2_duplicate_outbox_event": {
+          "violations": 0
+        },
+        "I3_verified_purchase_missing_outbox_or_record_event": {
+          "violations": 0
+        }
+      },
+      "idleInTransaction": 0,
+      "seconds": 143
+    },
+    "LOAD:stress": {
+      "status": "FAIL",
+      "reason": "unexpected errors {\"verify:53300\":6233,\"reconcile:53300\":684}",
+      "offered": 12000,
+      "completed": 12000,
+      "ok": 5083,
+      "shedAtClientLimit": 0,
+      "achievedRps": 196.4,
+      "latencyMs": {
+        "p50": 82,
+        "p95": 2814,
+        "p99": 26815
+      },
+      "operations": {
+        "verify": 10819,
+        "reconcile": 1181
+      },
+      "errorCodes": {
+        "verify:53300": 6233,
+        "reconcile:53300": 684
+      },
+      "reconciliation": {
+        "ok": true,
+        "attempts": 1,
+        "backlog": 0
+      },
+      "integrity": {
+        "U1_verified_purchase_without_exactly_one_matching_credit": {
+          "violations": 0
+        },
+        "U2_unit_quantity_not_fully_positioned_once": {
+          "violations": 0
+        },
+        "U3_unit_without_verified_source": {
+          "violations": 0
+        },
+        "U4_cycle_total_differs_from_positions_or_overfilled": {
+          "violations": 0
+        },
+        "R1_reward_count_wrong_for_cycle_state": {
+          "violations": 0
+        },
+        "R2_redemption_count_wrong_for_reward": {
+          "violations": 0
+        },
+        "L1_more_than_one_current_cycle": {
+          "violations": 0,
+          "label": "LEGACY (DEC-LOY-019): existing behaviour is one current cycle per customer and programme"
+        },
+        "C1_completed_circle_without_exactly_one_claim_and_unit": {
+          "violations": 0
+        },
+        "C2_claim_without_reward_or_event": {
+          "violations": 0
+        },
+        "C3_account_counters_differ_from_ledger": {
+          "violations": 0
+        },
+        "C4_balance_differs_from_grants_less_consumption": {
+          "violations": 0
+        },
+        "I1_idempotency_left_processing": {
+          "violations": 0
+        },
+        "I2_duplicate_outbox_event": {
+          "violations": 0
+        },
+        "I3_verified_purchase_missing_outbox_or_record_event": {
+          "violations": 0
+        }
+      },
+      "idleInTransaction": 0,
+      "seconds": 339
+    },
+    "CHECKS:detect-corruption": {
+      "status": "PASS",
+      "detected": {
+        "U1_verified_purchase_without_exactly_one_matching_credit": {
+          "before": 0,
+          "after": 1
+        },
+        "U2_unit_quantity_not_fully_positioned_once": {
+          "before": 0,
+          "after": 1
+        },
+        "U3_unit_without_verified_source": {
+          "before": 0,
+          "after": 1
+        },
+        "U4_cycle_total_differs_from_positions_or_overfilled": {
+          "before": 0,
+          "after": 1
+        },
+        "R1_reward_count_wrong_for_cycle_state": {
+          "before": 0,
+          "after": 1
+        },
+        "R2_redemption_count_wrong_for_reward": {
+          "before": 0,
+          "after": 1
+        },
+        "L1_more_than_one_current_cycle": {
+          "before": 0,
+          "after": 1
+        },
+        "C1_completed_circle_without_exactly_one_claim_and_unit": {
+          "before": 0,
+          "after": 1
+        },
+        "C2_claim_without_reward_or_event": {
+          "before": 0,
+          "after": 1
+        },
+        "C3_account_counters_differ_from_ledger": {
+          "before": 0,
+          "after": 1
+        },
+        "C4_balance_differs_from_grants_less_consumption": {
+          "before": 0,
+          "after": 1
+        },
+        "I1_idempotency_left_processing": {
+          "before": 0,
+          "after": 1
+        },
+        "I2_duplicate_outbox_event": {
+          "before": 0,
+          "after": 1
+        },
+        "I3_verified_purchase_missing_outbox_or_record_event": {
+          "before": 0,
+          "after": 1
+        }
+      },
+      "integrity": {
+        "U1_verified_purchase_without_exactly_one_matching_credit": {
+          "violations": 0
+        },
+        "U2_unit_quantity_not_fully_positioned_once": {
+          "violations": 0
+        },
+        "U3_unit_without_verified_source": {
+          "violations": 0
+        },
+        "U4_cycle_total_differs_from_positions_or_overfilled": {
+          "violations": 0
+        },
+        "R1_reward_count_wrong_for_cycle_state": {
+          "violations": 0
+        },
+        "R2_redemption_count_wrong_for_reward": {
+          "violations": 0
+        },
+        "L1_more_than_one_current_cycle": {
+          "violations": 0,
+          "label": "LEGACY (DEC-LOY-019): existing behaviour is one current cycle per customer and programme"
+        },
+        "C1_completed_circle_without_exactly_one_claim_and_unit": {
+          "violations": 0
+        },
+        "C2_claim_without_reward_or_event": {
+          "violations": 0
+        },
+        "C3_account_counters_differ_from_ledger": {
+          "violations": 0
+        },
+        "C4_balance_differs_from_grants_less_consumption": {
+          "violations": 0
+        },
+        "I1_idempotency_left_processing": {
+          "violations": 0
+        },
+        "I2_duplicate_outbox_event": {
+          "violations": 0
+        },
+        "I3_verified_purchase_missing_outbox_or_record_event": {
+          "violations": 0
+        }
+      },
+      "idleInTransaction": 0,
+      "seconds": 3
+    }
+  },
+  "connectionPeak": {
+    "serverBackends": 199,
+    "idleInTxAfterCases": 0
+  },
+  "executorStarts": 411,
+  "executorCrashes": [],
+  "executorCrashCount": 0,
+  "isolation": {
+    "lsofSamples": 249,
+    "nonLoopback": []
+  },
+  "connectionLimits": {
+    "executorPoolBound": null,
+    "pgbouncerDefaultPoolSize": null,
+    "postgresMaxConnections": 200
+  }
+}

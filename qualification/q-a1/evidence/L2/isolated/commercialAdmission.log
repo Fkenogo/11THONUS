@@ -1,0 +1,9 @@
+
+ RUN  v4.1.10 <repo>/functions
+
+
+ Test Files  1 passed (1)
+      Tests  73 passed (73)
+   Start at  12:20:54
+   Duration  22.71s (transform 320ms, setup 0ms, import 539ms, tests 22.09s, environment 0ms)
+

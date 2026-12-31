@@ -1,0 +1,44 @@
+i  emulators: Starting emulators: firestore
+i  emulators: Detected demo project ID "demo-11thonus", emulated services will use a demo configuration and attempts to access non-emulated services for this project will fail.
+⚠  firestore: Cloud Firestore Emulator does not support multiple databases yet.
+⚠  firestore: Did not find a Cloud Firestore rules file specified in a firebase.json config file.
+⚠  firestore: The emulator will default to allowing all reads and writes. Learn more about this option: https://firebase.google.com/docs/emulator-suite/install_and_configure#security_rules_configuration.
+i  firestore: Firestore Emulator logging to firestore-debug.log
+✔  firestore: Firestore Emulator was started in standard edition.
+✔  firestore: Firestore Emulator UI websocket is running on 55436.
+i  Running script: cd '<repo>/qualification/q-a1' && node .local/build/orchestrator.mjs L4
+C1 BLOCKED firebase-admin Firestore cannot run in workerd (dynamic code generation), so this command cannot execute there 0s
+C2 PASS  12s
+C3 BLOCKED redemption requires Firestore authorisation; firebase-admin Firestore cannot run in workerd (dynamic code generation), so this command cannot execute there 0s
+C4 PASS  29s
+C7:concurrent-repeated PASS  25s
+C5:kill-before PASS  51s
+C6:kill-before PASS  0s
+C5:kill-around PASS  53s
+C6:kill-around PASS  0s
+C5:terminate-before PASS  26s
+C6:terminate-before PASS  0s
+C5:terminate-around PASS  23s
+C6:terminate-around PASS  0s
+C5:lostAck-around PASS  7s
+C6:lostAck-around PASS  0s
+C5:drop-before PASS  12s
+C6:drop-before PASS  0s
+C5:drop-around PASS  13s
+C6:drop-around PASS  0s
+C7:interrupted:kill-before PASS  46s
+C7:interrupted:kill-around PASS  46s
+C7:interrupted:terminate-before PASS  22s
+C7:interrupted:terminate-around PASS  21s
+C7:interrupted:lostAck-around PASS  8s
+C7:interrupted:drop-before PASS  11s
+C7:interrupted:drop-around PASS  10s
+LOAD:pilot PASS  87s
+LOAD:growing PASS  156s
+LOAD:stress BLOCKED offered 200 rps, achieved 70.2; unexpected errors {"reconcile:QA1_TRANSPORT":112} 419s
+CHECKS:detect-corruption PASS  4s
+✔  Script exited successfully (code 0)
+i  emulators: Shutting down emulators.
+i  firestore: Stopping Firestore Emulator
+i  hub: Stopping emulator hub
+i  logging: Stopping Logging Emulator
