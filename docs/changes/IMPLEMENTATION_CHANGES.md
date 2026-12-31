@@ -6696,3 +6696,15 @@ READY FOR CONTROLLED DRAFTING — PR AWAITS FOUNDER REVIEW`**.
 ## 2026-12-30 — 11THONUS-REALIGN-001 / R05-A documentation reconciliation
 
 Documentation and programme hold only. Corrected DEC-LOY-019 collision (October item-specific decision restored from PR #311 stacked on open #307; December independent earning DEC-LOY-021), preserved historical source/test/approval records, updated Master Workflow, EIP and Prompt Register hold notices, initial R05 programme map and RTM qualification links. No implementation, migration, provider selection, operational qualification, deployment, PR merge, package status advancement or expenditure. No independent review yet. See [R05 reconciliation](../05-implementation/11THONUS-REALIGN-001-R05-PROGRAMME-GOVERNANCE-RECONCILIATION.md); next owner Technical Lead for remaining R05 documentation.
+
+## 2026-12-31 — 11THONUS-REALIGN-001-Q-A0 documentary technology preflight
+
+Documentation only ([issue #321](https://github.com/Fkenogo/11THONUS/issues/321)). Added the [preflight report](../02-technical/11THONUS-REALIGN-001-Q-A0-TECHNOLOGY-PREFLIGHT.md) and R05-D closure pointers. No source, configuration, dependency, test, provider access, deployment or spend. Independent review pending.
+
+## 2026-12-31 — 11THONUS-REALIGN-001-Q-A0-CORR-001 preflight corrections
+
+Documentation only, on [PR #322](https://github.com/Fkenogo/11THONUS/pull/322). Separated identity authority from managed operation; separated existing-engine characterisation from target qualification; restaged the qualification roadmap; rechecked vendor evidence and cost arithmetic; recorded proposed workload profiles and recovery gaps. No code, install, test, provider access, merge or spend.
+
+## 2026-12-31 — 11THONUS-REALIGN-001-Q-A0-CLOSE-001 documentary closure
+
+Documentation only, on [PR #322](https://github.com/Fkenogo/11THONUS/pull/322). Added the [closure record](../05-implementation/11THONUS-REALIGN-001-Q-A0-CLOSE-001.md) and the proposed [Q-A1 release brief](../05-implementation/11THONUS-REALIGN-001-Q-A1-RELEASE-BRIEF-PROPOSED.md); updated R05 pointers. The reviewed preflight is unchanged. No code, install, qualification execution, provider access, merge or spend. Final closure pending.
