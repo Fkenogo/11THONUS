@@ -1,15 +1,15 @@
 # 11THONUS-REALIGN-001-Q-A0: documentary technology qualification preflight
 
-31 December 2026 · Qualification research agent · **Documentary candidate. Independent focused review pending. No provider selected. No test run. Q-A, Q-B and engineering remain on HOLD.**
+31 December 2026 · Qualification research agent · **Documentary candidate, corrected under Q-A0-CORR-001. Independent focused review is recorded on [PR #322](https://github.com/Fkenogo/11THONUS/pull/322), not here. No provider selected. No test run. Q-A, Q-B and engineering remain on HOLD.**
 
-Authority: [issue #321](https://github.com/Fkenogo/11THONUS/issues/321), [R05-D03](https://github.com/Fkenogo/11THONUS/pull/320#issuecomment-8247761012). Budget and spend: USD 0.
+Authority: [issue #321](https://github.com/Fkenogo/11THONUS/issues/321), [R05-D03](https://github.com/Fkenogo/11THONUS/pull/320#issuecomment-8247761012). Corrections follow the [Technical Lead disposition](https://github.com/Fkenogo/11THONUS/pull/322#issuecomment-8248285912). Budget and spend: USD 0.
 
 ## 0. Headline findings for the Technical Lead
 
-1. **The baseline runtime is past end of life.** `functions/package.json` pins Node 20. Google's [runtime support table](https://docs.cloud.google.com/functions/docs/runtime-support) lists Node 20 decommissioned on 30 October 2026, after which workloads on it cannot be created or updated. The [Firebase page](https://firebase.google.com/docs/functions/manage-functions) still lists Node 20 without dates. The "retain Firebase/Node" comparator therefore needs a runtime upgrade of its own. Deployed runtime state was not inspected.
-2. **Hosted AuthKit does not show how to meet two needs.** WorkOS documentation states AuthKit access tokens carry no `amr`, `acr` or MFA-completion claim, and phone SMS sign-in was not found in hosted AuthKit (standalone MFA SMS is stated as US numbers only). The current code accepts `phone_otp`, and DEC-SEC-005 R3/R9 require server-verified MFA evidence.
-3. **R5 is documentary-unproven for every identity candidate.** Nothing read gives a confirmed revoke-all-sessions operation by user ID that also ends already-issued access tokens. Prior repository evidence (AUTH-ARCH-003 §G) records Keycloak's logout as synchronous for sessions only, with issued tokens valid until expiry, and Supabase as unproven. An 11thONUS-side cutoff is a candidate mitigation to test, not an assumed pass.
-4. **`main` does not yet implement three accepted rules** (section 1.6). Parity testing against current `main` would certify superseded behaviour.
+1. **The baseline runtime is past end of life.** `functions/package.json` pins Node 20. Google's [runtime support table](https://docs.cloud.google.com/functions/docs/runtime-support) lists Node 20 as deprecated on 30 April 2026 and decommissioned on 30 October 2026: workloads can no longer be created or updated on it, and existing ones "may be disabled". The [Firebase page](https://firebase.google.com/docs/functions/manage-functions) still lists Node 20 without dates. The "retain Firebase/Node" comparator therefore needs a runtime upgrade of its own. Deployed runtime state was not inspected.
+2. **WorkOS leaves two needs open.** Its documentation states AuthKit access tokens carry no `amr`, `acr` or MFA-completion claim. No phone or SMS primary sign-in was found for hosted AuthKit (hosted MFA is TOTP; SMS appears as a standalone MFA API for US numbers and a risk challenge). The current code accepts `phone_otp`, and DEC-SEC-005 R3/R9 require server-verified MFA evidence.
+3. **R5 is documentary-unproven for every identity candidate.** Nothing read gives a confirmed revoke-all-sessions operation by user ID that also ends already-issued access tokens as seen by a service verifying them offline. Supabase states access tokens of revoked sessions stay valid until expiry, and Keycloak's admin guide says signing out all sessions does not revoke outstanding access tokens. An 11thONUS-side cutoff is a candidate mitigation to test, not an assumed pass.
+4. **`main` does not yet implement three accepted rules** (section 1.6). Testing current `main` shows how the existing engine behaves; it cannot show target parity (section 6).
 5. **A Workers target is not a lift-and-shift.** 60 callables, one scheduled job, one Firestore trigger and Firestore-held identity, permission and business authority all need a destination. PostgreSQL access through Hyperdrive looks plausible on paper and is untested.
 
 ## 1. Source inventory
@@ -90,7 +90,18 @@ All public pages accessed 31 December 2026. Vendor page dates are quoted where s
 
 - DEC-DATA-008: PostgreSQL authoritative; Cloud SQL preferred host, accessed through the Functions/API boundary.
 - CF-001 ([PR #262](https://github.com/Fkenogo/11THONUS/pull/262)): Workers rejected for application logic and Pages not needed, for the then-current runtime. Still in force.
-- DEC-AUTH-002: separately controlled external **managed** IdP boundary. AUTH-ARCH-003: Supabase Auth self-hosted qualification preference, Keycloak fallback/control. Whether self-hosted candidates satisfy "managed" needs an explicit TL reading; this report does not decide it.
+- **DEC-AUTH-002** (CONFIRMED, 8 September 2026): "a separately controlled external managed identity-provider boundary". It approves no provider; its text still records Auth0 as the then-leading, unselected candidate. This report changes none of it.
+- **AUTH-ARCH-003** ([§A.11](../05-implementation/reports/AUTH-ARCH-003-authentication-architecture-and-candidate-reassessment-2026-09-10.md)): Supabase Auth self-hosted is the Founder **qualification preference**, Keycloak the principal fallback/control, neither selected; the Founder clarification records that the external managed IdP boundary is unchanged.
+- **Miledge direction:** [MV-IDENTITY-QUAL-002](https://github.com/Fkenogo/miledge-ventures/blob/747052dd665000afd25fb24c03933c61fe6edbda/docs/miledge-ventures-knowledge/08-reports/MV-IDENTITY-QUAL-002/01-QUAL-001-Closure-and-Decision-Reconciliation.md) D-02: WorkOS the preferred **managed** qualification candidate, Keycloak the principal self-hosted alternative, no final selection. MTAIP-001 lets products differ.
+
+Two questions are separate:
+
+| Question | What it fixes | Status |
+|---|---|---|
+| **External identity authority** | Credentials, factors and sessions are issued and held by an identity system separate from 11thONUS application code and data; 11thONUS keeps permanent identity, membership and permissions behind an adapter | Required by DEC-AUTH-002; applies to all three candidates, and each deployment must show it (separate runtime, database and administrative credentials) |
+| **Managed-service operation** | Who patches, scales, backs up and answers incidents | Managed-provider-first is the portfolio preference (WorkOS). Self-hosted Supabase Auth and Keycloak put operation on us |
+
+WorkOS, Supabase Auth self-hosted and Keycloak all remain qualification candidates. Whether a self-operated provider satisfies the word "managed" must be disposed of before any self-hosted **selection**; it does not block local testing. R1–R10 apply unchanged whoever operates the service.
 - DEC-SEC-005 R1–R10 are fixed.
 
 ### 2.2 PostgreSQL hosting
@@ -98,10 +109,10 @@ All public pages accessed 31 December 2026. Vendor page dates are quoted where s
 | Criterion | Neon (candidate) | Cloud SQL (prior preferred) |
 |---|---|---|
 | Regions | EU: Frankfurt, London; no African region listed; fixed at project creation ([regions](https://neon.com/docs/introduction/regions), 2026-11-21) | `europe-west1` is the current platform region; per-feature availability not re-verified |
-| Price | Launch $0.106 per CU-hour, Scale $0.222; storage $0.35/GB-month; history $0.20/GB-month; 500 GB egress included then $0.09/GB ([pricing](https://neon.com/pricing), 2026-12-23) | Read prices are **Iowa only**: vCPU $0.0413/h, memory $0.007/GiB-h, SSD $0.000232877/GiB-h; HA about 2× ([pricing](https://cloud.google.com/sql/pricing)). `europe-west1` price unknown |
+| Price | Launch $0.106 per CU-hour, Scale $0.222; storage $0.35/GB-month; history $0.20/GB-month; 500 GB egress included then $0.09/GB ([pricing](https://neon.com/pricing), 2026-12-23) | Region of the read figures **unconfirmed** (the page lists Iowa first): vCPU $0.0413/h, memory $0.007/GiB-h, SSD $0.000232877/GiB-h; HA vCPU $0.0826/h, HA memory and storage rates not rechecked ([pricing](https://cloud.google.com/sql/pricing)). `europe-west1` price unknown |
 | Pooling | PgBouncer transaction mode; no session `SET`, `LISTEN`, session advisory locks; protocol prepared statements supported ([pooling](https://neon.com/docs/connect/connection-pooling), 2026-12-22). Transaction advisory locks not stated | Built-in managed pooling requires Enterprise Plus ([page](https://docs.cloud.google.com/sql/docs/postgres/managed-connection-pooling)); Cloud Run built-in socket limit 100 connections per instance ([page](https://docs.cloud.google.com/sql/docs/postgres/connect-run)) |
 | Idle behaviour | Suspends after 5 minutes (can be disabled on paid plans); wake "a few hundred milliseconds" ([lifecycle](https://neon.com/docs/introduction/compute-lifecycle), 2026-09-16) | Always-on instance |
-| Recovery | History window 6 h Free, up to 7 days Launch, 30 days Scale ([restore](https://neon.com/docs/introduction/branch-restore), 2026-12-30) | PITR creates a new instance; automated backups configurable 1–365 retained ([backups](https://docs.cloud.google.com/sql/docs/postgres/backup-recovery/backups)); log retention days unknown |
+| Recovery | History window: 6 h Free; default 1 day, maximum 7 days Launch and 30 days Scale ([history window](https://neon.com/docs/postgres/backup-restore/history-window), 2026-11-29) | PITR creates a new instance; automated backups configurable 1–365 retained ([backups](https://docs.cloud.google.com/sql/docs/postgres/backup-recovery/backups)); log retention days unknown |
 | SLA | Service credits below 99.95%, Business/Scale plans only ([SLA](https://neon.com/docs/legal/sla), 2026-10-23); Launch not covered | Shared-core types excluded from SLA; dedicated percentage not read |
 | Unresolved | Pages conflict on whether spend limits suspend or only alert | Smallest supported production shape in region |
 
@@ -109,7 +120,7 @@ All public pages accessed 31 December 2026. Vendor page dates are quoted where s
 
 | Criterion | Cloudflare Workers + static assets (candidate) | Firebase Functions 2nd gen / Cloud Run + Hosting (baseline; conventional Node) |
 |---|---|---|
-| Price | Paid from $5/month: 10M requests and 30M CPU-ms included, then $0.30/M and $0.02/M CPU-ms; static asset requests free ([pricing](https://developers.cloudflare.com/workers/platform/pricing/), 2026-12-21) | Cloud Run request-based us-central1: $0.000024/vCPU-s, $0.0000025/GiB-s, $0.40/M requests, with free tier ([pricing](https://cloud.google.com/run/pricing)); Scheduler 3 jobs free |
+| Price | Paid from $5/month: 10M requests and 30M CPU-ms included, then $0.30/M and $0.02/M CPU-ms; static asset requests free ([pricing](https://developers.cloudflare.com/workers/platform/pricing/), 2026-12-21) | Cloud Run request-based us-central1: $0.000024/vCPU-s, $0.0000025/GiB-s, $0.40/M requests, with free tier ([pricing](https://cloud.google.com/run/pricing)); Scheduler 3 jobs free per billing account, then $0.10 per job per 31 days ([pricing](https://cloud.google.com/scheduler/pricing)) |
 | Limits | 128 MB memory; CPU 30 s default, 5 min max; 6 simultaneous outgoing connections; cron wall time 15 min ([limits](https://developers.cloudflare.com/workers/platform/limits/), 2026-12-22) | Up to 32 GiB; HTTP 60 min, scheduled 30 min, event 9 min ([quotas](https://firebase.google.com/docs/functions/quotas)) |
 | Node / `pg` | `nodejs_compat`; `pg` minimum 8.16.3, met by lockfile ([Hyperdrive node-postgres](https://developers.cloudflare.com/hyperdrive/examples/connect-to-postgres/postgres-drivers-and-libraries/node-postgres/), 2026-04-21); manifest range would need raising | Current code |
 | DB connectivity | Hyperdrive transaction-mode pooling; transaction advisory locks supported, session ones not; 60 s statement maximum; query caching available and not invalidated by writes ([concepts](https://developers.cloudflare.com/hyperdrive/concepts/how-hyperdrive-works/), 2026-07-05; [limits](https://developers.cloudflare.com/hyperdrive/platform/limits/), 2026-12-15). Authoritative reads must be tested with caching disabled | Direct `pg` or Cloud SQL socket |
@@ -122,10 +133,10 @@ All public pages accessed 31 December 2026. Vendor page dates are quoted where s
 
 | Criterion | WorkOS AuthKit | Supabase Auth self-hosted | Keycloak (26.8.4) |
 |---|---|---|---|
-| R7: list factor IDs, delete exactly one | List endpoint documented; delete-factor reference **not read**; ID immutability not stated | `admin.mfa.listFactors` / `deleteFactor({id, userId})` documented ([ref](https://supabase.com/docs/reference/javascript/auth-admin-mfa-deletefactor)); immutability not stated | Not re-read today. Prior repository evidence, [AUTH-ARCH-003](../05-implementation/reports/AUTH-ARCH-003-authentication-architecture-and-candidate-reassessment-2026-09-10.md) §G (10 September 2026): `GET …/users/{id}/credentials` and `DELETE …/credentials/{credentialId}`, verified against source; race behaviour unproven |
-| R5: revoke all sessions, confirmed | Revoke is per `session_id`; list then loop; synchronicity not stated ([sessions](https://workos.com/docs/reference/authkit/session)) | Admin `signOut` takes a user JWT, not a user ID; no admin revoke-by-user endpoint found; issued JWTs appear usable until expiry (1 h default) ([sessions](https://supabase.com/docs/guides/auth/sessions)) | Not re-read today. Prior §G evidence: logout call is synchronous for session invalidation; issued access tokens stay valid until expiry; ordering before credential delete unproven |
-| R3/R9: server-verifiable MFA | **No MFA claim in token**; vendor suggests app-held session-bound record ([MFA](https://workos.com/docs/authkit/mfa)) | `aal`, `amr` claims ([MFA](https://supabase.com/docs/guides/auth/auth-mfa)) | `acr` stated; `amr` unknown |
-| Phone / Google / email | Phone sign-in not found; social login and email/password listed; Google not named on pages read | Phone, Google, password | Google and TOTP listed; SMS not stated |
+| R7: list factor IDs, delete exactly one | `GET …/users/{id}/auth_factors` ([ref](https://workos.com/docs/reference/authkit/mfa)); `DELETE /auth/factors/{id}` ([ref](https://workos.com/docs/reference/mfa/factor/delete)); ID immutability and race behaviour not stated | [`listFactors`](https://supabase.com/docs/reference/javascript/auth-admin-listfactors) and [`deleteFactor`](https://supabase.com/docs/reference/javascript/auth-admin-mfa-deletefactor) documented; deletion lowers sessions verified with that factor to `aal1`; immutability not stated | Admin `GET …/credentials`, `DELETE …/credentials/{credentialId}` in [`UserResource.java`](https://raw.githubusercontent.com/keycloak/keycloak/main/services/src/main/java/org/keycloak/services/resources/admin/UserResource.java) (main branch, not a release tag); race behaviour unproven |
+| R5: revoke all sessions, confirmed | List, then revoke per `session_id`; synchronicity and effect on issued tokens not stated ([sessions](https://workos.com/docs/reference/authkit/session)) | The [`signOut` reference](https://supabase.com/docs/reference/javascript/auth-admin-signout) read takes a user JWT, not a user ID; no revoke-by-user-ID operation found in the pages read; revoked sessions' access tokens stay valid until `exp` ([signout](https://supabase.com/docs/guides/auth/signout)) | Admin `POST …/logout` removes all user sessions and sets the user's not-before (same source); [admin guide](https://www.keycloak.org/docs/latest/server_admin/index.html) (26.8.4): sign-out does not revoke outstanding access tokens; confirmed effect on offline verification unproven |
+| R3/R9: server-verifiable MFA | **No MFA claim in token**; vendor suggests app-held session-bound record ([MFA](https://workos.com/docs/authkit/mfa)) | `aal`, `amr` claims ([MFA](https://supabase.com/docs/guides/auth/auth-mfa)) | `acr` stated in earlier read; `amr` unknown |
+| Phone / Google / email | Phone primary sign-in not found; social login and email/password listed; Google not named on pages read | Phone, Google, password | Google and TOTP listed; SMS not stated |
 | Cost | AuthKit free to 1M MAU; custom domain $99/month; audit streaming and retention extra ([pricing](https://workos.com/pricing)) | Software free; infrastructure and operation are ours ([self-hosting](https://supabase.com/docs/guides/self-hosting)); managed Pro differs from self-hosting | Software free; hosting and operation ours |
 | Residency | Not stated ([security](https://workos.com/security)) | Chosen host | Chosen host |
 | Export/import | Migration guides exist, not read; TOTP secret accepted on factor create | Not read | Not read |
@@ -133,7 +144,7 @@ All public pages accessed 31 December 2026. Vendor page dates are quoted where s
 
 **R-invariant fit.** R1, R2, R4, R6, R8 and R10 and the persistent request record in R7 are application-owned under any candidate and must be built and tested by 11thONUS. Provider fit turns on R5, R7 (exact deletion and replacement safety) and R9 (fresh challenge and server evidence). R3, R9 and R10 wording refers to Firebase claims; a provider change needs a controlled mapping of that evidence requirement with no weakening.
 
-No candidate passes or fails on this evidence.
+No candidate passes or fails on this evidence. Prior [AUTH-ARCH-003](../05-implementation/reports/AUTH-ARCH-003-authentication-architecture-and-candidate-reassessment-2026-09-10.md) §G findings are consistent with the Keycloak rows.
 
 ### 2.5 Tenancy and privacy
 
@@ -141,7 +152,7 @@ Tenant isolation is enforced in application code (no database row-level security
 
 ### 2.6 Cost scenarios
 
-**All volumes and sizes below are invented planning inputs, not forecasts.** USD per month, excluding tax, egress, history/backup storage, logs, support and staff time.
+**All volumes and sizes below are invented planning inputs, not forecasts.** Monthly request counts here are not the test rates in section 4.1: 1M, 10M and 50M average about 0.4, 3.8 and 19 requests/second, whereas 10, 50 and 200 requests/second sustained for 730 h would be about 26M, 131M and 526M requests. USD per month, excluding tax, egress, history/backup storage, logs, support and staff time.
 
 | Input | Pilot | Operating | Peak |
 |---|---|---|---|
@@ -150,32 +161,57 @@ Tenant isolation is enforced in application code (no database row-level security
 | Neon Launch | 19.70 | 80.88 | 327.02 |
 | Neon Scale (SLA-eligible) | 40.87 | 165.56 | 665.74 |
 | Workers Paid | 5.00 | 8.40 | 36.40 |
-| Cloud SQL, **Iowa reference**, no HA (db-f1-micro 1 GB; 1 vCPU/3.75 GiB 10 GB; 4 vCPU/15 GiB 50 GB) | 7.84 | 51.01 | 205.75 |
-| Same with HA (about 2×) | 15.67 | 102.02 | 411.49 |
+| Cloud SQL, **region unconfirmed**, no HA (db-f1-micro 1 GB; 1 vCPU/3.75 GiB 10 GB; 4 vCPU/15 GiB 50 GB) | 7.84 | 51.01 | 205.75 |
+| Same with HA (assumed 2×) | 15.67 | 102.02 | 411.49 |
 | Cloud Run request-based (100 ms billed, 1 vCPU, 0.25 GiB, no concurrency; upper bound) | about 0 | about 23 | about 137 |
 | WorkOS base (authenticated actors under 1M) | 0 (+99 custom domain) | 0 (+99) | 0 (+99) |
 | Supabase / Keycloak self-hosted | unpriced: at least a runtime, database, backups, monitoring and an operator |||
 
-Rows are not like-for-like: db-f1-micro has no SLA, Neon CU and Cloud SQL vCPU shapes differ, and HA differs by product. Decision boundary: at these volumes, list price alone does not separate the hosting options enough to justify a migration; engineering effort, R5/R7 fit, recovery and operating ownership should dominate.
+Arithmetic: Neon = CU × 730 × CU-hour rate + GB × $0.35. Workers = $5 + $0.30 per million requests above 10M + $0.02 per million CPU-ms above 30M. Cloud SQL dedicated = 730 × (vCPU × $0.0413 + GiB × $0.007) + GB × $0.17 (read hourly storage rate × 730; GB and GiB treated as equal). The db-f1-micro figure uses a shared-core rate from the first read that the recheck did not re-confirm. Cloud Run = vCPU-seconds above 180,000 × $0.000024 + GiB-seconds above 360,000 × $0.0000025 + requests above 2M × $0.40 per million.
+
+**Regional comparison is unsupported.** Cloud SQL figures have no confirmed region, Cloud Run figures are us-central1, neither is `europe-west1`, and Neon and Workers publish no regional split on the pages read. Do not rank hosts on this table. Rows are not like-for-like: db-f1-micro has no SLA, Neon CU and Cloud SQL vCPU shapes differ, and HA differs by product. Judgement, not a price comparison: at these volumes, differences of this size would not by themselves justify a migration; engineering effort, R5/R7 fit, recovery and operating ownership should dominate.
 
 ## 3. Reusable Miledge evidence
 
-Only the references already pinned by R04 at `Fkenogo/miledge-ventures` `747052dd665000afd25fb24c03933c61fe6edbda` are relied on ([R04 §1](11THONUS-REALIGN-001-R04-TECHNOLOGY-QUALIFICATION-REQUIREMENTS.md)); that repository was not re-read in this assignment, and no other project's resources were accessed. No Q4ME, PEWA or VIUWA test result is cited. Reusable as method: MTAIP-001, MPI-001/004 isolation and custody, MV-IDENTITY-QUAL-002 candidate order, MOA-001 separation. Gaps specific to 11thONUS: R1–R10, item-stream concurrency, commercial ledger, reusable participant code, channel attribution.
+Read read-only at `Fkenogo/miledge-ventures` `747052dd665000afd25fb24c03933c61fe6edbda` (the commit R04 pins). No other project's resources were accessed and no other project's test result is cited. Reusable as method: MTAIP-001, MPI-001/004 isolation and custody, MV-IDENTITY-QUAL-002 candidate order, MOA-001 separation. Gaps specific to 11thONUS: R1–R10, item-stream concurrency, commercial ledger, reusable participant code, channel attribution.
+
+### 3.1 Recovery standards
+
+A text search of that repository's `docs/` found **no portfolio RPO, RTO, backup-retention or restore-drill standard**. This does not cover other repositories or systems.
+
+| Applicable material | What it covers | Limit |
+|---|---|---|
+| MPI-004 §4 | Recovery of local development credentials (separately stored encrypted backup; local-only is insufficient) | Not application data |
+| MOA-001 §4.1 | Lost-MFA recovery for Operators: owned, audited, no self-service bypass | Operator access only; conditionally approved |
+| MTAIP-001 | Provider qualification must test recovery and revocation where security-critical | No targets |
+| MV-IDENTITY-QUAL-002 D-08 | Resolve production ownership, security and recovery before adoption | VIUWA-scoped qualification; no targets |
+
+**Unresolved:** RPO and RTO per data class; retention; restore-drill frequency; backup location independent of the primary provider; key custody; named recovery owner; identity-provider data and factor recovery; a consistent Firestore/PostgreSQL recovery point during transition. DEC-TECH-010 and DEC-PROV-006 remain open. Owners: Technical Lead and Founder. None is proposed here.
 
 ## 4. Qualification streams
 
-Status for every stream: **NOT TESTED**. Size is relative assignment size (S, M, L), not a time estimate.
+Status for every stream: **NOT TESTED**. Stage for each stream is in section 6. Size is relative assignment size (S, M, L), not a time estimate.
 
 | Q | Direct documentary evidence | Unknown / unproven | Proposed test | Pass / fail | Owner · prerequisite · size |
 |---|---|---|---|---|---|
 | 01 Portability | §1.1, 1.3, 1.4 | Per-callable contract, caller, error and retry map | Export-by-export map; replay contract fixtures through a port adapter | Pass: every export mapped or explicitly retired with consumer evidence, same results and errors. Fail: unmapped path or core rewrite to fit a host | Qualification agent · exact baseline · M |
-| 02 Data semantics | §1.2; vendor pooling pages | Behaviour under transaction pooling, caching, crash/retry | Fresh migrate and upgrade; concurrent record/verify/redeem through PgBouncer transaction mode and local Workers runtime; process kill mid-transaction | Pass: zero lost/duplicate unit, reward, charge; schema checksums match; least-privilege runtime role. Fail: any duplicate or loss | Qualification agent + TL · item-stream design decided for target assertions · L |
+| 02 Data semantics | §1.2; vendor pooling pages | Behaviour under transaction pooling, caching, crash/retry | Fresh migrate and upgrade; concurrent record/verify/redeem, run separately on the lanes in section 6.1; process kill mid-transaction | Pass: zero lost/duplicate unit, reward, charge; schema checksums match; least-privilege runtime role. Fail: any duplicate or loss | Qualification agent + TL · item-stream design decided for target assertions · L |
 | 03 Identity | §1.5, §2.4 | R5, R7, R9, phone sign-in, subject migration | R1–R10 negative suite including F1→F2 stale recovery, revoke failure, token reuse; wrong issuer/audience/expiry | Pass: all invariants observed. Fail: any R5/R7 bypass or unconfirmed revoke treated as success | TL + qualification agent · managed/self-hosted reading; permission to install local candidates · L |
-| 04 Runtime/hosting | §2.3 | Cold/warm latency, connection budget, CPU use, Firestore access from Workers | Same workload on Node and `workerd` locally; hosted p50/p95/p99 only under a later gate | Pass: no unsupported dependency; limits hold at agreed load. Fail: dropped job, double effect | Qualification agent · TL sets load and SLO · M |
+| 04 Runtime/hosting | §2.3 | Cold/warm latency, connection budget, CPU use, Firestore access from Workers | Same workload on Node and `workerd` locally; hosted p50/p95/p99 only under a hosted gate | Pass: no unsupported dependency; limits hold at agreed load. Fail: dropped job, double effect | Qualification agent · TL sets load and SLO · M |
 | 05 Integration/events | §1.1 outbox finding | No channel, partner or event delivery implementation | Contract tests for two-channel journey, replay and dedup on a designed outbox | Pass: same identity and stream, no cross-tenant access. Fail: partner self-verification or duplicate reward | TL · integration contract design (absent) · M, blocked |
 | 06 Migration/recovery | §1.3, 1.7 | No inventory counts, tooling, RPO/RTO | Synthetic export/import, idempotent rerun, shadow compare, independent restore | Pass: counts and checksums reconcile; restore meets agreed RPO/RTO. Fail: any unexplained difference | TL + Miledge recovery owner · RPO/RTO and source-of-truth map · L, blocked |
 | 07 Cost/ops/privacy | §2 | Regional prices, support, residency, operator load | Dated quote sheet per scenario; owner and access register | Pass: every resource owned and priced, constraints reviewed. Fail: unbounded billing or unowned recovery | TL + Founder/legal as needed · realistic volumes · S |
 | 08 Regression/review | §1.6, 1.7 | Target behaviour not implemented | R04 rule tests (36 units; 8+5; 5 A + 5 B; hold/grace; trial 3; no redemption charge) then independent review | Pass: all observed on exact candidate. Fail: any rule deviation | Independent reviewer · engineering E-A or a test-only harness · L, blocked |
+
+### 4.1 Proposed synthetic workload profiles
+
+| Profile | Concurrent clients | Offered requests/second |
+|---|---|---|
+| Pilot | 20 | 10 |
+| Growing | 100 | 50 |
+| Stress | 500 | 200 |
+
+**Planning assumptions only.** They are not approved service levels, forecasts or capacity claims, and no latency, availability, RPO or RTO target is attached. Operation mix, payload size, duration and data volume are unresolved; a test must record the values it uses.
 
 ## 5. Blockers (no new policy proposed)
 
@@ -189,23 +225,81 @@ Status for every stream: **NOT TESTED**. Size is relative assignment size (S, M,
 | Migration/recovery | RPO/RTO, record inventory, DEC-TECH-010 / DEC-PROV-006 open | TL, Miledge recovery owner, Founder |
 | Related open items | DEC-ID-004, DEC-LEGAL-002 | Existing owners; fail closed |
 
-## 6. Proposed next work (each needs its own authorisation)
+## 6. Qualification sequence (proposed; each stage needs its own authorisation)
 
 **Fixtures (synthetic only):** two businesses; two programmes; items A and B; participants with unique, duplicate and recycled telephone numbers; one organisation; owner, manager, staff and two platform administrators; pending, held, verified and rejected purchases; outstanding and redeemed rewards; trial and paid capacity, including exhausted.
 
-| Phase | Content | Entry | Exit evidence | Stop when |
-|---|---|---|---|---|
-| **Q-A1 (smallest recommended first)** | Q-02 transaction harness for the **existing** engine: local PostgreSQL 16 direct versus PgBouncer transaction mode, Node versus local `workerd`. No provider account, no application source change (harness kept separate) | Review PASS on this report; permission to install local tools (`wrangler`, PgBouncer) and run tests; pinned SHA | Logs of existing PostgreSQL suites and concurrency cases, connection counts, `pg` behaviour in `workerd`; each case PASS/FAIL/BLOCKED | Any duplicate/loss; a needed change to engine code; any need for credentials or spend |
-| Q-A2 | Q-03 local R5/R7/R9 suite on self-hosted Supabase Auth; Keycloak only if a hard invariant fails (AUTH-ARCH-003) | Managed/self-hosted reading; container download approval | Per-invariant observed result | Hard-invariant failure (report, do not work around) |
-| Q-A3 | WorkOS documentary close-out of unread items and vendor questions (R5, R7, phone, residency); live test only under a separate account gate | TL request | Written vendor answers or documented gaps | Account or terms acceptance needed |
-| Q-A4 | Q-01 contract map and Q-07 cost/ownership sheet | TL volumes | Complete map and sheet | — |
-| Q-B | Q-05, Q-06, Q-08 | Designs in §5; RPO/RTO; engineering direction | Per §4 | §4 fail conditions |
+### 6.1 Two claims that must not be mixed
 
-A local run is **not** evidence about Neon, Hyperdrive or Cloudflare hosted behaviour; those need a later hosted gate. **Budget: USD 0 for Q-A1 to Q-A4 as scoped.** Any account, hosted resource or spend needs separate approval.
+**Existing-engine characterisation** asks whether today's code keeps its own transaction integrity when the connection path or runtime changes. **Target-rule qualification** asks whether a candidate satisfies accepted requirements. A pass on the first says nothing about the second, and no parity claim follows from it.
+
+Existing tests that expect legacy behaviour (under `functions/src/domains`), to be labelled **LEGACY** in any results:
+
+| Test | Legacy expectation | Accepted requirement |
+|---|---|---|
+| `purchase/services/confirmRedemptionCommand.postgres.test.ts` lines 472, 517, 2025 | Redemption opens the next cycle | Earning independent of redemption (DEC-LOY-021) |
+| `purchase/services/purchaseCommands.postgres.test.ts` line 1616; schema `0010` | One current cycle per customer and programme | One stream per qualifying item (DEC-LOY-019) |
+| `commercial/commercialAdministration.postgres.test.ts` lines 457–602 | Trial grant of 3 to 5 units accepted | Exactly 3 standard trial units (DEC-SUB-015) |
+
+This list comes from test names and targeted reading; it is not a full audit. Target requirements stay as accepted: item-specific earning streams; earning and redemption independent; three standard trial units; one commercial consumption unit per completed earning circle; no further consumption charge at redemption; existing verification, admission, hold, grace and reward protection.
+
+Evidence lanes, reported separately:
+
+| Lane | Shows | Does not show |
+|---|---|---|
+| L1 Node, direct PostgreSQL 16 | Baseline engine behaviour | Pooling or edge behaviour |
+| L2 Node, PostgreSQL through local PgBouncer in transaction mode | Behaviour under transaction pooling | Neon's or Hyperdrive's pooler |
+| L3 Local `workerd`, direct PostgreSQL | Driver and runtime compatibility locally | Pooled behaviour, hosted limits, latency |
+| L4 Local `workerd` through local PgBouncer | Combined local path | Hyperdrive, Neon or Cloudflare |
+| H Hosted (later gate) | The provider actually used | Other providers |
+
+**No local lane is hosted Neon, Hyperdrive or Cloudflare qualification.**
+
+### 6.2 Stages
+
+| Stage | Streams and content | Entry | Measurable exit | Stop when |
+|---|---|---|---|---|
+| **Q-A1** (first) | Q-02 characterisation of the existing engine, L1 to L4; Q-04 local compatibility only | Separate assignment (section 6.4) | Every selected case has PASS/FAIL/BLOCKED per lane; zero duplicate or lost unit, reward or charge; connections never exceed the configured maximum | Any duplicate or loss; engine change needed; credentials or spend needed |
+| Q-A2 | Q-03 local R5/R7/R9 suite on self-hosted Supabase Auth; Keycloak if a hard invariant fails (AUTH-ARCH-003) | Install and container approval | Each invariant observed PASS/FAIL/BLOCKED | Hard-invariant failure |
+| Q-A3 | Documentary only: WorkOS open items (revocation effect, factor immutability, phone, residency) and written vendor questions | TL request | Each item sourced or recorded as a gap | Account or terms acceptance needed |
+| Q-A3-LIVE | Q-03 tests against a hosted identity provider | Separate account, terms and data gate | As Q-A2, on the provider | Spend or real data needed |
+| Q-A4 | Q-01 contract map; Q-07 dated cost, region and ownership sheet | TL volumes and region | Every export mapped or blocked; every resource has a price source and owner | — |
+| Q-E | Engineering prerequisites (section 6.3) | Separate engineering release | Accepted and merged under programme rules | Outside qualification authority |
+| Q-B1 | Q-02 and Q-08 target-rule tests | Q-E items 1 to 3 | R04 rule tests all observed on an exact candidate | Any rule deviation |
+| Q-B2 | Q-05 integration and events; Q-06 migration and recovery | Q-E items 4, 6 and 7; agreed RPO/RTO | Replay without duplicate; counts and checksums reconcile; restore meets targets | Unexplained difference |
+| Q-H | Q-02, Q-04, Q-07 hosted, using the profiles in 4.1 | Q-A1 result; account, budget and region approval | Integrity holds; latency, errors and connections recorded, judged only against approved targets | Spend limit or integrity failure |
+| Q-B3 | Q-08 independent review of the exact candidate and evidence | All relevant stages | Review verdict with no open blocker | Blocker open |
+
+### 6.3 Engineering prerequisites for target-system verification
+
+None is released or implemented by this report.
+
+1. Item-specific streams in schema and allocation (evaluate PR #312).
+2. Earning independent of redemption, with multiple outstanding rewards.
+3. Fixed three-unit standard trial.
+4. A delivered, replay-safe event path (no outbox drain has a production caller).
+5. Identity adapter, subject mapping and DEC-SEC-005 recovery for the candidate under test.
+6. One PostgreSQL authority for identity, membership and permissions, with migration tooling.
+7. Participant code, representative and channel model.
+8. Compute adapter for the 60 callables, scheduled job and trigger on the candidate runtime.
+
+Admission, hold and grace verification also needs the admission gate deliberately enabled in the test configuration.
+
+### 6.4 Updated proposed Q-A1 assignment (not authorised, not executed)
+
+- **Title:** 11THONUS-REALIGN-001-Q-A1, existing-engine transaction characterisation.
+- **Baseline:** an exact `main` SHA fixed at release.
+- **Scope:** lanes L1 to L4; existing PostgreSQL suites plus concurrent record, verify and redeem, held-purchase admission with the gate enabled, and process kill mid-transaction. Harness kept outside application source.
+- **Permissions needed:** install PostgreSQL 16, PgBouncer and `wrangler` locally; run tests on synthetic data.
+- **Parameters:** profiles in 4.1; record mix, duration and pool sizes used.
+- **Evidence:** exact versions and config, logs per lane, PASS/FAIL/BLOCKED per case, LEGACY labels, connection counts, latency as observation only.
+- **Excluded:** provider accounts, hosted resources, application or schema changes, target parity claims, spend (USD 0).
+- **Entry:** Technical Lead closure of Q-A0 and a separate Q-A1 release. **Stop** at Technical Lead handover.
 
 ## 7. Limitations
 
 - No installation, test, build, provider or account access, deployment or data access. Live runtime, preview, environment configuration and Firestore/PostgreSQL contents are **unknown**.
 - Source inventory is by text search and targeted reading, not call-graph analysis.
-- Vendor facts are one-day documentary reads; unread items: Cloud SQL `europe-west1` prices and log retention, WorkOS factor deletion and export guides, Keycloak credential/session/timeout sections (not re-read today), Supabase export/restore.
+- Vendor facts are one-day documentary reads through a summarising fetch tool. Rechecked on 31 December 2026: Node 20 dates; WorkOS MFA, sessions and factor endpoints; Supabase sign-out, factor and MFA pages; Keycloak admin source and guide; Neon, Workers, Cloud Run, Cloud SQL and Scheduler prices; Workers, Hyperdrive and Neon limits. Not rechecked: Neon regions and idle behaviour, Cloudflare cron, placement and assets pages, Cloud Run/Functions quotas, Cloud SQL feature pages, WorkOS security, custom-domain and add-on prices.
+- Unread: Cloud SQL `europe-west1` prices and log retention, WorkOS export guides, Supabase export/restore.
 - This report is the author's assessment, not independent review.

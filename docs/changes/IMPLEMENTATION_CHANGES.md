@@ -6700,3 +6700,7 @@ Documentation and programme hold only. Corrected DEC-LOY-019 collision (October 
 ## 2026-12-31 — 11THONUS-REALIGN-001-Q-A0 documentary technology preflight
 
 Documentation only ([issue #321](https://github.com/Fkenogo/11THONUS/issues/321)). Added the [preflight report](../02-technical/11THONUS-REALIGN-001-Q-A0-TECHNOLOGY-PREFLIGHT.md) and R05-D closure pointers. No source, configuration, dependency, test, provider access, deployment or spend. Independent review pending.
+
+## 2026-12-31 — 11THONUS-REALIGN-001-Q-A0-CORR-001 preflight corrections
+
+Documentation only, on [PR #322](https://github.com/Fkenogo/11THONUS/pull/322). Separated identity authority from managed operation; separated existing-engine characterisation from target qualification; restaged the qualification roadmap; rechecked vendor evidence and cost arithmetic; recorded proposed workload profiles and recovery gaps. No code, install, test, provider access, merge or spend.
