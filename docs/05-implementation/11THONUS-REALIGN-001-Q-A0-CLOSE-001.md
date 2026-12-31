@@ -10,7 +10,7 @@ The [closure disposition](https://github.com/Fkenogo/11THONUS/pull/322#issuecomm
 |---|---|
 | Verify an independent exact-head receipt | Section 2 |
 | Reconcile stale review-pending pointers by a documentation-only delta | README, master workflow and R05 record |
-| Independent targeted confirmation of that delta | Recorded on PR #322, so that this file does not certify itself |
+| Independent targeted confirmation of that delta | Result to be posted on PR #322, so that this file does not certify itself |
 | Required CI | Section 3 |
 
 It selects no provider and releases no install, qualification execution, spend or application engineering. Q-A1 is proposed separately, after closure and applicable merge and release authority.
@@ -107,7 +107,7 @@ The three earlier blocking findings were: B1, a valid same-item race test labell
 
 ## 3. CI on the reviewed head
 
-[Run 52931848093](https://github.com/Fkenogo/11THONUS/actions/runs/52931848093) (`CI`, pull_request, attempt 1) on `8c4fd5ca3e608f710764672a8c4ae09ab1d2fad3`: **success**. Job "Build, Lint, Test, Emulator Validation" completed in 11m23s. It was not rerun. `main` has no branch protection or ruleset, so GitHub enforces no required check; this workflow is treated as required by programme practice. The run's annotations warn that several actions target the deprecated Node.js 20 and that `actions/setup-java@v4` is deprecated. CI on the closure commit is recorded on PR #322.
+[Run 52931848093](https://github.com/Fkenogo/11THONUS/actions/runs/52931848093) (`CI`, pull_request, attempt 1) on `8c4fd5ca3e608f710764672a8c4ae09ab1d2fad3`: **success**. Job "Build, Lint, Test, Emulator Validation" completed in 11m23s. It was not rerun. `main` has no branch protection or ruleset, so GitHub enforces no required check; this workflow is treated as required by programme practice. The run's annotations warn that several actions target the deprecated Node.js 20 and that `actions/setup-java@v4` is deprecated. CI on the closure commit is to be reported on PR #322.
 
 ## 4. Outstanding qualification requirements (carried forward, none resolved by closure)
 
@@ -133,3 +133,12 @@ The three earlier blocking findings were: B1, a valid same-item race test labell
 9. Workload mix, payload, duration and data volume; no SLO. The 20/100/500 client and 10/50/200 request-per-second profiles are planning assumptions.
 10. Deployed runtime and data state not inspected. Node 20 is past Google's decommission date.
 11. Target rules not implemented on `main` (item-specific streams, independent earning, fixed three-unit trial) and the other engineering prerequisites in section 6.3.
+
+**Design, commercial and legal blockers** (report sections 2.5 and 5; all carried forward, no policy proposed)
+
+12. Overflow and whole-record hold: admission order and pending-allocation mechanics.
+13. Representative and distributor revocation: no model or code; in-flight semantics undefined.
+14. Channel and organisation attribution: winner and conflict rules.
+15. Distributor settlement and exit liability (DEC-SUB-013).
+16. DEC-ID-004 and DEC-LEGAL-002: existing owners, fail closed.
+17. Whether DEC-LEGAL-006 extends to new processors or regions. Tenant isolation is application-enforced, so no host or identity change supplies it.
