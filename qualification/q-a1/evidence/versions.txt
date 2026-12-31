@@ -1,0 +1,23 @@
+# Exact versions and digests (recorded 2026-12-31T10:37:12Z)
+base_sha e7b9447d4e3a3e83fc8897339a593462b766f542
+Darwin 27.2.0 arm64
+8
+17179869184
+node(engine) v20.20.0
+node(miniflare host only) v22.23.2
+postgres (PostgreSQL) 16.16
+PgBouncer 1.26.2
+libevent 2.1.12-stable
+openjdk version "25.0.2" 2026-01-20 LTS
+bc3c7241160cda1648d34a89bea317b2a0be5db0a276b4232b4a880d603956d7  .local/dl/pgbouncer-1.26.2.tar.gz
+d678d6d4e583a567ef0f20e6f6a29ad00fa4521b0a388338cd10a1200fd27c12  .local/pgbouncer/bin/pgbouncer
+a5f882bf9deb80b8100ef18c41169600930786d49487a1429d831561a7c1dd70  <repo>/qualification/q-a1/node_modules/@embedded-postgres/darwin-arm64/native/bin/postgres
+a9a72f384f99521ffb8ed8196697f5d711f5047fe94ddd8ab47070232b00e228  pnpm-lock.yaml
+wrangler 4.177.0
+miniflare 5.20261217.1
+workerd 1.20261217.1
+esbuild 0.28.2
+@embedded-postgres/darwin-arm64 16.16.0-beta.19
+pg 8.22.0
+firebase-admin 13.10.0
+5dea15606b9bed60ddc845a2aa075dfbb68e846f86ebbdcfd8ab2641b3167e2e  pnpm-lock.yaml

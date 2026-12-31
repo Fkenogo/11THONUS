@@ -1,0 +1,2 @@
+      throw er; // Unhandled 'error' event
+exit 1

@@ -1,0 +1,15 @@
+i  emulators: Starting emulators: firestore
+i  emulators: Detected demo project ID "demo-11thonus", emulated services will use a demo configuration and attempts to access non-emulated services for this project will fail.
+⚠  firestore: Cloud Firestore Emulator does not support multiple databases yet.
+⚠  firestore: Did not find a Cloud Firestore rules file specified in a firebase.json config file.
+⚠  firestore: The emulator will default to allowing all reads and writes. Learn more about this option: https://firebase.google.com/docs/emulator-suite/install_and_configure#security_rules_configuration.
+i  firestore: Firestore Emulator logging to firestore-debug.log
+✔  firestore: Firestore Emulator was started in standard edition.
+✔  firestore: Firestore Emulator UI websocket is running on 55436.
+i  Running script: cd '<repo>/qualification/q-a1' && '~/.nvm/versions/node/v22.23.2/bin/node' harness/probe/run.mjs 'postgres://postgres:postgres@127.0.0.1:55432/qa1_probe'
+{"engineImport":"function","pg":"1","firestoreWriteRead":"ERROR EvalError: Code generation from strings disallowed for this context\n    at Function (<anonymous>)\n    at Codegen (file://<repo>/qualification/q-a1/.local/build/probe/worker.mjs:23807:18)\n    at Type.get (file://<repo>/qualification/q-a1/.local/build/probe/worker.mjs:25072:75)\n    at Field.resolve (file://<repo>/qualification/q-a1/.local/build/probe/worker.mjs:26052:21)\n    at Type.resolveAll (file://<repo>/qualification/q-a1/.local/build/probe/worker.mjs:25185:22)\n    at Namespace.resolveAll (file://<repo>/qualification/q-a1/.local/build/probe/worker.mjs:24177:24)\n    at Namespace.resolveAll (file:","firestoreTransactionQuery":"ERROR EvalError: Code generation from strings disallowed for this context\n    at Function (<anonymous>)\n    at Codegen (file://<repo>/qualification/q-a1/.local/build/probe/worker.mjs:23807:18)\n    at Type.get (file://<repo>/qualification/q-a1/.local/build/probe/worker.mjs:25072:75)\n    at Field.resolve (file://<repo>/qualification/q-a1/.local/build/probe/worker.mjs:26052:21)\n    at Type.resolveAll (file://<repo>/qualification/q-a1/.local/build/probe/worker.mjs:25185:22)\n    at Namespace.resolveAll (file://<repo>/qualification/q-a1/.local/build/probe/worker.mjs:24177:24)\n    at Namespace.resolveAll (file:"}
+✔  Script exited successfully (code 0)
+i  emulators: Shutting down emulators.
+i  firestore: Stopping Firestore Emulator
+i  hub: Stopping emulator hub
+i  logging: Stopping Logging Emulator
