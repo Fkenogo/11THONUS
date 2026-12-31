@@ -4,6 +4,15 @@
 > **Source-of-truth path:** `docs/02-technical/trd/23-traceability-and-completion-review.md`  
 > **Last controlled update:** 2026-07-16 (Phase 4 — §23.25 assumptions A-001..015 renamed to AS-001..015 per DEC-GOV-006; §23.28 note added; no wording changed)
 
+> **R05 reconciliation / 2026-12-30 (candidate):** Prior hold-until-redemption recommendation superseded by DEC-LOY-021; DEC-LOY-019 item scope preserved. No technical freeze; R05 initial matrix crosswalk and independent review required. See [R05 reconciliation register](../../05-implementation/11THONUS-REALIGN-001-R05-PROGRAMME-GOVERNANCE-RECONCILIATION.md); historical body retained where incompatible, not new engineering authority.
+
+
+> **R05 authority reconciliation (2026-12-30):** DEC-LOY-019 is the Founder-approved October item-specific Circle decision from PR #311 (merged to the open Staff Counter branch, not main); DEC-LOY-021 is the December independent earning/redemption amendment originally mislabelled DEC-LOY-019 on PR #320. Each stream is business + permanent beneficiary + programme + qualifying item. No pooling across distinct items; one active earning Circle per item stream, independently outstanding rewards; different item streams may earn concurrently. Existing business-level capacity and item-specific reservation/grace apply. No engineering authority.
+
+
+> **R03 realignment notice (2026-12-30):** R02 Founder directions and [R03 candidate](../11THONUS-REALIGN-001-R03-CAPABILITY-ARCHITECTURE.md) require a renewed capability and qualification crosswalk before technical freeze; historical closure, status and implementation evidence remain but confer no restart authority. Full row-level reconciliation remains R05.
+
+
 **11thONUS**
 
 **Technical Requirements Document**
@@ -247,7 +256,7 @@ Businesses create Reward Programs for recurring products and services.
 - fixed MVP threshold;
 - shared loyalty-number policy;
 - activation and retirement;
-- subscription entitlement checks.
+- commercial capacity/admission checks (historical subscription entitlement checks superseded).
 
 **Primary TRD Chapters**
 
@@ -402,7 +411,7 @@ Legitimate multiple-item purchases must not be blocked automatically.
 - Chapter 18;
 - Chapter 22.
 
-**Business Subscriptions**
+**Business Subscriptions (historical tier-first model; current Commercial requirements in TRD17 §17.0)**
 
 **Product Intent**
 
@@ -520,7 +529,7 @@ The final domain ownership model shall be:
 | Notification       | Notification intent, templates and message state                               |
 | Reporting          | Metric definitions, projections, exports and report freshness                  |
 | Search             | Search projections, indexing, discovery and search analytics                   |
-| Subscription       | Plans, entitlements, subscriptions, invoices and billing obligations           |
+| Commercial | Business commercial accounts, capacity/reservations, consumption, price snapshots, settlement and audit |
 | Integration        | Provider adapters, webhooks, external requests and delivery responses          |
 | Administration     | Platform governance, support cases, feature flags and administrator access     |
 | Intelligence       | Future models, recommendations and analytical intelligence                     |
@@ -541,21 +550,15 @@ Commerce Knowledge owns the standard classifications.
 
 Reward Programs owns the business-specific program configuration.
 
-**Subscription Domain**
+**Commercial Domain (DEC-SUB-014/015)**
 
-Subscription and billing are a dedicated domain.
-
-They shall not be described as merely part of Administration.
-
-Administration provides operational interfaces.
-
-Subscription owns the records and commercial rules.
+Commercial is a dedicated domain, succeeding the historical Subscription and billing domain. Administration provides only scoped operational interfaces. Commercial owns business accounts, capacity/reservations, consumption, price snapshots, settlement and audit. Integration owns provider adapters; subscription tiers are deferred and payment integration is not required for launch. See TRD17 §17.0; historical wording below is not target authority.
 
 **Integration Domain**
 
 The Integration Domain is the exclusive boundary for external providers.
 
-Notification, Subscription and future Wallet services consume Integration interfaces but do not own provider adapters.
+Notification, Commercial and future Wallet services consume Integration interfaces but do not own provider adapters.
 
 **Trust Versus Audit**
 
@@ -669,19 +672,7 @@ The Reward Program terms shall clearly define the qualifying and reward items.
 
 **23.11 Quantity and Cycle Policy Reconciliation**
 
-One open architectural policy concerns verified quantities that cross a Loyalty Cycle threshold.
-
-The TRD currently recommends:
-
-- complete the active cycle;
-- create one available reward;
-- retain remaining verified units as pending;
-- do not open another active cycle until the outstanding reward is redeemed;
-- apply pending units after redemption.
-
-This policy supports one outstanding reward and one active earning journey at a time.
-
-It shall be treated as the MVP default unless the product owner approves another policy before implementation of the Loyalty Domain.
+DEC-LOY-021 supersedes DEC-LOY-008's hold-until-redemption policy. DEC-LOY-019 preserves item-specific streams. Earning completes at ten admitted same-item verified units, earning the corresponding reward and one consumption fact; new earning is independent of redemption, subject to commercial admission. Existing whole-record hold, item-position grace, version binding, immutable correction and ordering evidence remain. Exact multi-quantity threshold crossing, historic pending allocation and capacity insufficiency mechanics require qualification and controlled design; no partial admission, retroactive charge or automatic release decided here.
 
 **23.12 Reward Redemption Actor Reconciliation**
 
@@ -858,7 +849,7 @@ No implementation shall assume every Firebase feature is equally available or su
 
 > **Register note (Phase 3, 16 July 2026):** The formal Decision Register now exists at `docs/00-governance/decisions/decision-register.md`. Every OPD, OTD, LCD and assumption below is registered there under a DEC-*/AS-* identifier with current status; the register is the operational record, while this chapter remains the historical source. No item below has been resolved by the register's creation.
 
-The following product decisions remain open and should be resolved before their implementation phase.
+The following historical product decision entries are retained as source evidence; the current Decision Register controls status. Subscription-tier names/limits are deferred, the trial is exactly three standard commercial units under DEC-SUB-015, and DEC-LOY-021 supersedes redemption-dependent continuation. No historical phase label authorises implementation.
 
 **OPD-001 - Final Subscription Plan Names**
 
@@ -872,13 +863,13 @@ Earlier product discussion also considered bronze, silver and gold-style tiers.
 
 The final naming should remain simple and commercially clear.
 
-**Required before:** Subscription UI and pricing publication.
+**Historical dependency (deferred):** subscription UI and pricing publication; not a current launch blocker.
 
 **OPD-002 - Final Staff Limits**
 
 Exact staff limits per plan remain undecided.
 
-**Required before:** Subscription entitlement implementation.
+**Historical dependency (deferred):** subscription entitlement implementation; not a current launch blocker.
 
 **OPD-003 - Trial Rule**
 
@@ -904,15 +895,11 @@ Already-earned, validly earned rewards remain redeemable during suspension **by 
 
 **Original options considered (preserved for traceability, not superseded — resolved among them as stated above):** throughout suspension; during grace only; subject to manual review; unavailable until reactivation.
 
-**Required before:** Subscription suspension implementation. *(Resolved — no longer blocking; implementation may proceed against the confirmed rule above.)*
+**Historical dependency:** subscription suspension implementation. Current earned-reward protection remains confirmed (DEC-LOY-011, DEC-SUB-014/015); implementation is not authorised during R05.
 
 **OPD-006 - Pending Unit Allocation Policy**
 
-The MVP recommendation is to hold overflow units until redemption.
-
-This requires formal confirmation.
-
-**Required before:** Loyalty Domain implementation.
+**Historical recommendation superseded:** DEC-LOY-008 superseded by DEC-LOY-021; DEC-LOY-019 item scope retained. Exact independent overflow/capacity reconciliation is a future technical gate, not a decision to hold until redemption.
 
 **OPD-007 - Customer Phone Lookup**
 
@@ -1056,7 +1043,7 @@ The initial provider must be selected based on:
 - sandbox;
 - commercial agreement.
 
-**Required before:** Subscription payment implementation.
+**Historical dependency (deferred):** subscription payment implementation; no launch payment integration required.
 
 **OTD-010 - PDF and Export Generation**
 
@@ -1100,7 +1087,7 @@ The following external-provider choices remain outstanding:
 | Customer Authentication | Reliable Burundi phone OTP               | Phase 2               |
 | Email                   | Transactional delivery and status        | Phase 9               |
 | SMS                     | Burundi transactional messaging          | Phase 9               |
-| Subscription Payment    | BIF mobile-money collection and callback | Phase 10              |
+| Commercial payment adapter (deferred) | BIF collection/callback only if later authorised | No launch deadline; separate disposition |
 | Error Monitoring        | Frontend and server error visibility     | Phase 1               |
 | Backup                  | Firestore and Storage recovery           | Phase 14              |
 | Domain and DNS          | Production PWA and email authentication  | Phase 16              |
@@ -1128,7 +1115,7 @@ Confirm:
 - business obligation to honor rewards;
 - customer dispute language;
 - platform liability;
-- subscription terms.
+- commercial relationship terms (historical subscription terms where relevant to retained records).
 
 **LCD-003 - Burundi Electronic Billing**
 
@@ -1193,7 +1180,7 @@ The platform will not process customer purchase payments in the MVP.
 
 **AS-005**
 
-Business subscription payments will be processed through an external provider.
+Historical assumption: business subscription payments would use an external provider. Superseded as launch scope; manual commercial settlement is permitted and no payment provider selected.
 
 **AS-006**
 
@@ -1233,7 +1220,7 @@ Public customer discovery is not required to prove the core loyalty model.
 
 **AS-015**
 
-The pilot can operate with one subscription payment provider.
+Historical assumption: pilot with one subscription payment provider. Not a launch prerequisite under DEC-SUB-014/015.
 
 Every assumption shall be validated during pilot planning.
 
@@ -1349,8 +1336,8 @@ Entities requiring final state tables include:
 - reward;
 - redemption;
 - notification;
-- subscription;
-- payment;
+- commercial account, capacity, consumption and settlement;
+- payment (only if later authorised; historical provider records retained);
 - knowledge object;
 - rule version;
 - support case;

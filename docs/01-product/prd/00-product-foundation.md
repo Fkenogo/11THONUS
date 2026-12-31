@@ -1,8 +1,16 @@
+> **R05-B (2026-12-30):** DEC-DATA-008 already approves PostgreSQL as authoritative durable transactional datastore, with Cloud SQL for PostgreSQL the previously approved preferred server-side managed host/access direction. The mixed Firebase/PostgreSQL implementation is a transition baseline, not approved dual authoritative target. Neon/Cloudflare evaluation candidates require a governed comparison and new disposition if selected; no automatic supersession, provisioning or migration. DEC-AUTH-002 already approves a separately controlled external managed IdP boundary (Firebase Auth is not the target) and DEC-SEC-004/005 TOTP-only internal Administrator recovery invariants remain binding, including R5 confirmed provider-session revocation before factor removal, R7 exact enrollment/stale replacement protection, no bypass, no self-approval. Project AUTH-ARCH-003 (PR #243) records Supabase Auth self-hosted qualification preference, Keycloak fallback/control, Auth0 incomplete/not selected; Miledge WorkOS preferred managed candidate is a proposed comparison, not automatic supersession. No provider chosen; MOA applicability and any change to prior project-specific policy require explicit reconciliation. [Detailed reconciliation](../../05-implementation/11THONUS-REALIGN-001-R05-B-DETAILED-RECONCILIATION.md) governs the candidate disposition; historical execution and acceptance statuses remain unchanged. Engineering, provider qualification, merge and deployment remain on HOLD.
+
 > **Title:** PRD Stage 1 — Product Foundation  
 > **Version:** 1.0 · **Status:** Draft for review (pre-freeze) · **Classification:** Authoritative Product  
 > **Governing document:** 11thONUS Platform Constitution  
 > **Source-of-truth path:** `docs/01-product/prd/00-product-foundation.md`  
-> **Last controlled update:** 2026-07-16 (Phase 3B — §14.3 corrected per DEC-LOY-010: individual rejection confirmed)
+> **Last controlled update:** 2026-12-30 (R02-D04 / DEC-SUB-015 — distributor commercial arrangements and fixed three-unit trial; documentation only). Prior: 2026-12-30 (R02-D03 / DEC-LOY-020 — Founder-approved individual and organisational referral participation; documentation only). Prior: 2026-12-30 (R02-D02 / DEC-ID-008 — Founder-approved business identity and distributor participation; documentation only). Prior: 2026-12-30 (R02-D01 / DEC-ID-007 — Founder-approved product identity direction; documentation only). Prior: 2026-12-30 (11THONUS-REALIGN-001 / R02 candidate; documentation only). Prior: 2026-07-16 (Phase 3B — §14.3 corrected per DEC-LOY-010: individual rejection confirmed)
+
+> **R05 authority reconciliation (2026-12-30):** DEC-LOY-019 is the Founder-approved October item-specific Circle decision from PR #311 (merged to the open Staff Counter branch, not main); DEC-LOY-021 is the December independent earning/redemption amendment originally mislabelled DEC-LOY-019 on PR #320. Each stream is business + permanent beneficiary + programme + qualifying item. No pooling across distinct items; one active earning Circle per item stream, independently outstanding rewards; different item streams may earn concurrently. Existing business-level capacity and item-specific reservation/grace apply. No engineering authority.
+
+
+> **R02 realignment candidate — 2026-12-30.** **Approved:** standalone and co-branded integrated experiences use the same loyalty rules, programme across authorised channels, no mandatory integrated customer account; PEWA launch is independent. **Approved (DEC-LOY-020):** individual and organisational code holders may earn from personal, shared or referred qualifying purchases where their programme permits, using the same customer-verified 10+1 engine. Organisations own their code independently of employee accounts; authorised representative mechanics require R03 design. **Approved (DEC-ID-008):** one permanent business identity with direct, distributor-led and multi-channel adoption, business-owned programmes and continuity on distributor change. **Candidate:** detailed distributor authorisation and organisational beneficiary representation/attribution workflows require resolution; technology reassessment is deferred to R03/R04. Existing MVP boundary describes the historical release, not permission to implement the expanded scope. This is documentation only, under DEC-GOV-012 / DEC-LOY-021 and the [strategic record](../../00-governance/11THONUS-STRATEGY-001.md). No engineering authority. Where historical text conflicts with these approved directions, the decisions govern.
+
 
 # 11thONUS
 
@@ -93,9 +101,9 @@ It is positioned as:
 
 # 3\. Executive Summary
 
-11thONUS is a Customer-Verified Loyalty Platform, delivered as a cloud-hosted service, designed for small and medium-sized businesses that want to increase repeat visits and recognize loyal customers without requiring a sophisticated Point-of-Sale system.
+11thONUS is independent, reusable customer-verified loyalty infrastructure for customer acquisition and retention, delivered through its own experiences and authorised third-party experiences (DEC-GOV-012).
 
-Businesses subscribe to the platform and create eligible Reward Programs for their recurring products or services. Customers register once and receive a unique loyalty identity that can be used across participating businesses.
+Each business has one permanent 11thONUS business identity and owns its eligible Reward Programs, operating directly, through authorised distributors or through multiple authorised channels (DEC-ID-008). Distribution changes do not replace identity, programmes or loyalty records. Each participant has one permanent loyalty identity and one reusable loyalty code; telephone number is the primary matching reference rather than immutable identity (DEC-ID-007). Integrated participants use the host experience without mandatory separate 11thONUS registration or login.
 
 Each business operates its own independent loyalty program within the 11thONUS ecosystem.
 
@@ -110,7 +118,7 @@ Progress remains separate by business and by eligible product.
 
 The defining operating rule of 11thONUS is customer verification.
 
-A business owner, manager or authorized staff member records a qualifying purchase. The purchase remains pending until the customer logs into the platform and verifies it.
+An authorised business recorder or channel submits a qualifying purchase. It remains pending until the entitled participant verifies it through an authorised experience; host order acceptance alone is not verification.
 
 Only customer-verified purchases formally contribute toward the customer's progress.
 
@@ -124,11 +132,11 @@ The product architecture must, however, allow future reward configurations witho
 
 # 4\. Product Vision
 
-To become Africa's simplest and most trusted customer loyalty platform for everyday businesses.
+To become trusted reusable loyalty infrastructure for customer acquisition and retention in Africa and beyond, while preserving simplicity and commercial independence.
 
 # 5\. Product Mission
 
-To help businesses retain customers through simple, transparent and meaningful loyalty programs while giving customers one trusted loyalty identity they can use across participating businesses.
+To help businesses acquire and retain customers through simple, transparent and meaningful verified loyalty programmes, across independent and authorised distributor experiences.
 
 # 6\. Long-Term Product Ambition
 
@@ -396,7 +404,7 @@ The customer's participation with one business must not affect or erase their pa
 
 ## OP-006 - Businesses Own Their Loyalty Offer
 
-Businesses decide which products or services participate in 11thONUS.
+Businesses decide which products or services participate in 11thONUS. They retain programme ownership and loyalty history independent of distribution channel (DEC-ID-008).
 
 The platform should not prescribe a fixed business product catalogue.
 
@@ -492,7 +500,7 @@ The On Us item should be treated as the next eligible item after ten verified pa
 
 A paid purchase that becomes the tenth verified unit unlocks the reward.
 
-It is not itself the free reward.
+It is not itself the free reward. At that threshold one commercial consumption unit is recorded and the reward becomes available; subsequent qualifying purchases progress the next earning circle subject to commercial admission, regardless of redemption (DEC-LOY-021).
 
 ## 13.3 Product-Level Progress
 
@@ -543,7 +551,7 @@ Each approved unit may contribute separately toward progress.
 
 ## 14.1 Cardinal Rule
 
-No recorded purchase contributes to customer progress until the customer verifies it.
+No recorded purchase contributes to participant progress until it is verified by the entitled participant. For organisations this means an authorised accountable representative acting for that organisation (DEC-LOY-020); exact authority design remains R03. The selling business or distributor cannot substitute its approval for participant verification.
 
 ## 14.2 Applies to All Recorders
 
@@ -854,42 +862,13 @@ The primary paying customer is the participating business.
 
 Consumers should not pay a subscription to join the basic loyalty ecosystem.
 
-## 18.2 Subscription Basis
+## 18.2 Consumption-first commercial model
 
-Subscription plans should initially be differentiated primarily by:
+DEC-SUB-014 / FD-COM-001 as amended by DEC-SUB-015 governs: USD 2 equivalent per completed earning circle, exactly 3 free commercial units as the standard trial, capacity admission for new circles, grace for already-active circles, earned-reward protection and auditable manual settlement. Redemption carries no consumption charge. Existing effective-dated local price rules remain in force.
 
-- number of active Reward Programs (capacity is counted in Reward Programs, not individual mapped products — see TRD Consolidation Audit §11.1);
-- number of staff accounts;
-- number of branches;
-- reporting depth;
-- promotion features;
-- exports;
-- API access;
-- support level.
+## 18.3 Distributor commercial relationship
 
-## 18.3 Initial Tier Direction
-
-The working tier structure is:
-
-### Entry Tier
-
-Up to 10 active Reward Programs.
-
-Designed for launch and small businesses.
-
-### Mid Tier
-
-Between 11 and 20 active Reward Programs.
-
-Designed for growing businesses.
-
-### Advanced Tier
-
-More than 20 active Reward Programs.
-
-Designed for broader operations and future multi-branch businesses.
-
-Final names, prices and feature limits will be defined in the commercial requirements section.
+A business may maintain a direct or authorised distributor-managed commercial relationship; 11thONUS remains commercially independent with authoritative business-level consumption, capacity and reconciliation (DEC-SUB-015). Distributors may manage collection, funding and settlement under separately approved arrangements; no new pooled credits, commission, discount, wholesale price, unsecured credit or PEWA launch dependency is authorised. Standard trial is fixed at three units; historical subscription tiers remain deferred.
 
 ## 18.4 Possible Future Revenue Streams
 
@@ -1186,13 +1165,13 @@ The following decisions are approved for the current product direction:
 | PD-001 | The customer-facing brand is 11thONUS.                                                |
 | PD-002 | The initial launch market is Burundi.                                                 |
 | PD-003 | Rwanda, Uganda and Kenya are the first planned expansion markets.                     |
-| PD-004 | Businesses are the paying subscribers.                                                |
+| PD-004 | Businesses are the primary commercial customers under the consumption-first model, with direct or authorised distributor-managed relationships.                                                |
 | PD-005 | Consumers do not pay for basic participation.                                         |
 | PD-006 | The launch mechanic is ten verified paid units followed by one eligible On Us unit.   |
 | PD-007 | Businesses define their own eligible products and services.                           |
 | PD-008 | Loyalty progress remains separate by business and product.                            |
 | PD-009 | Multiple units may be recorded in one purchase.                                       |
-| PD-010 | Friends and family may contribute only where the business allows it.                  |
+| PD-010 | Personal, shared and referred qualifying purchases are permitted only under the business's applicable Reward Program policy; individual or organisational code holders may benefit.                  |
 | PD-011 | Every staff member must have an individual account.                                   |
 | PD-012 | Shared staff accounts are not permitted.                                              |
 | PD-013 | Every purchase remains pending until verified by the customer.                        |
@@ -1201,8 +1180,8 @@ The following decisions are approved for the current product direction:
 | PD-016 | Approved purchases become locked and auditable.                                       |
 | PD-017 | Corrections occur through reversal and replacement, not deletion.                     |
 | PD-018 | The loyalty ledger is the source of truth.                                            |
-| PD-019 | Subscription tiers are initially differentiated largely by active Reward Program limits.     |
-| PD-020 | The initial technology direction is the Firebase ecosystem.                           |
+| PD-019 | Consumption-first commercial model applies; standard trial is exactly 3 commercial units and tier selection is deferred.     |
+| PD-020 | Historical Firebase direction; target technology remains under reassessment, not selected.                           |
 | PD-021 | The product will launch as a mobile-first PWA.                                        |
 | PD-022 | Fraud controls must flag unusual activity without blocking legitimate bulk purchases. |
 | PD-023 | The MVP will support one branch while preserving future multi-branch architecture.    |

@@ -4,6 +4,9 @@
 > **Source-of-truth path:** `docs/02-technical/trd/18-platform-governance-and-administration.md`  
 > **Last controlled update:** 2026-07-16 (Phase 2 — relocated and renamed; metadata block added)
 
+> **R05 reconciliation / 2026-12-30 (candidate):** Canonical activation retained with owner Terms and authorised Platform Administrator; distributor and representative grants scoped, audit; no newly differentiated admin roles. Q-03/Q-05. See [R05 reconciliation register](../../05-implementation/11THONUS-REALIGN-001-R05-PROGRAMME-GOVERNANCE-RECONCILIATION.md); historical body retained where incompatible, not new engineering authority.
+
+
 # 11thONUS
 
 # Technical Requirements Document

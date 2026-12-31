@@ -2,7 +2,10 @@
 > **Version:** 1.0 · **Status:** Draft for review (pre-freeze) · **Classification:** Authoritative Product  
 > **Governing document:** 11thONUS Platform Constitution  
 > **Source-of-truth path:** `docs/01-product/prd/05-purchase-verification.md`  
-> **Last controlled update:** 2026-07-16 (Phase 3B — §5 note added per DEC-DATA-003: monetary fields are reporting-only)
+> **Last controlled update:** 2026-12-30 (R02-D03 / DEC-LOY-020 — Founder-approved individual and organisational referral participation; documentation only). Prior: 2026-12-30 (11THONUS-REALIGN-001 / R02 candidate; documentation only). Prior: 2026-07-16 (Phase 3B — §5 note added per DEC-DATA-003: monetary fields are reporting-only)
+
+> **R02-D03 — 2026-12-30. Approved (DEC-LOY-020):** personal, shared and referred qualifying sales may be attributed to individual or organisational beneficiaries where the applicable Reward Program permits. Organisation-owned code and authorised individually accountable representatives; no personal verification delegation. Preserve whole-record verification, business review, pending vs verified progress, immutable attribution, version binding, commercial admission and disputes. A host order/booking or referral is not automatic verification. Exact qualifying event, competing attribution, representative authority, duplicates/cancellations/correction and partner evidence are R03 design. No new commission, provider or engineering authority.
+
 
 # 11thONUS
 
@@ -282,21 +285,13 @@ Businesses may locate customers by:
 - Phone number (subject to permissions)
 - Name search (future)
 
-The selected customer is always the registered owner of the loyalty number.
+The selected beneficiary is the registered individual or organisation that owns the loyalty number, subject to the applicable programme policy; telephone matching and code possession confer no protected access.
 
 The person presenting the number may be someone else.
 
-# 11\. Shared Loyalty Number
+# 11\. Shared and Referral Loyalty Number
 
-Where the Reward Program allows:
-
-A friend, family member or colleague may quote the registered customer's loyalty number.
-
-The business records the Purchase Record against the registered customer.
-
-The registered customer later verifies whether those qualifying units should count.
-
-This allows family or group purchasing without transferring ownership of the account.
+Where the applicable Reward Program version permits, a qualifying sale can be attributed to the registered individual or organisational code holder (DEC-LOY-007 / DEC-LOY-020). The purchase record identifies that beneficiary; purchaser, referrer, recorder/channel and verifier are distinct roles as applicable. The beneficiary verifies the purchase (organisation through an authorised accountable representative); quotation of a code grants no access, authentication or redemption authority. A referral or booking alone does not confer Verified Units. Exact eligibility event, attribution conflicts, cancellations, duplicate prevention and corrections must be reconciled in R03 without weakening existing purchase verification.
 
 # 12\. Waiting for Customer Verification
 
@@ -328,7 +323,7 @@ The registered customer may:
 - Reject
 - Raise a dispute
 
-Only the registered customer may complete these actions.
+Only the entitled beneficiary may complete these actions, personally for an individual or through an authorised accountable representative for an organisation. The selling business, recorder or distributor does not gain participant verification authority by recording or transmitting the purchase.
 
 # 14\. Verification Screen
 
@@ -546,7 +541,7 @@ Every Purchase Record shall belong to one Reward Program.
 
 ### FR-PVL-004
 
-Every Purchase Record shall belong to one customer.
+Every Purchase Record shall be attributable to one individual or organisational loyalty beneficiary; no automatic duplicate attribution.
 
 ### FR-PVL-005
 
@@ -558,7 +553,7 @@ Every Purchase Record shall generate Trust Events.
 
 ### FR-PVL-007
 
-Only the registered customer may verify a Purchase Record.
+Only the entitled beneficiary may verify a Purchase Record; an organisational beneficiary acts through an authorised accountable representative.
 
 ### FR-PVL-008
 
@@ -587,9 +582,9 @@ Every state transition shall be auditable.
 | BR-047  | Every commercial purchase recognised by the platform shall create one Purchase Record.                                                                                  |
 | BR-048  | Purchase Records are immutable after creation.                                                                                                                          |
 | BR-049  | Every Purchase Record belongs to exactly one Reward Program.                                                                                                            |
-| BR-050  | Every Purchase Record belongs to exactly one customer.                                                                                                                  |
+| BR-050  | Every Purchase Record belongs to exactly one individual or organisational loyalty beneficiary.                                                                                                                  |
 | BR-051  | Every Purchase Record belongs to exactly one business.                                                                                                                  |
-| BR-052  | Only the registered customer may verify a Purchase Record.                                                                                                              |
+| BR-052  | Only the entitled beneficiary may verify a Purchase Record; an organisation acts through an authorised accountable representative.                                                                                                              |
 | BR-053  | Verification creates Verified Units.                                                                                                                                    |
 | BR-054  | Rejection creates no Verified Units.                                                                                                                                    |
 | BR-055  | Every state transition creates one or more Trust Events.                                                                                                                |

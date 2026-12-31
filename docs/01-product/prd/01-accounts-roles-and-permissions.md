@@ -2,7 +2,10 @@
 > **Version:** 1.0 · **Status:** Draft for review (pre-freeze) · **Classification:** Authoritative Product  
 > **Governing document:** 11thONUS Platform Constitution  
 > **Source-of-truth path:** `docs/01-product/prd/01-accounts-roles-and-permissions.md`  
-> **Last controlled update:** 2026-07-16 (Phase 4 — §18 FR-RP-001..010 renamed to FR-AUTHZ-001..010 per DEC-GOV-006; no wording changed)
+> **Last controlled update:** 2026-12-30 (R02-D03 / DEC-LOY-020 — Founder-approved individual and organisational referral participation; documentation only). Prior: 2026-12-30 (R02-D02 / DEC-ID-008 — Founder-approved business identity and distributor participation; documentation only). Prior: 2026-12-30 (R02-D01 / DEC-ID-007 — Founder-approved product identity direction; documentation only). Prior: 2026-12-30 (11THONUS-REALIGN-001 / R02 candidate; documentation only). Prior: 2026-07-16 (Phase 4 — §18 FR-RP-001..010 renamed to FR-AUTHZ-001..010 per DEC-GOV-006; no wording changed)
+
+> **R02 realignment candidate — 2026-12-30.** **Approved:** integrated participation does not require a standalone 11thONUS account; loyalty identity, authentication, permissions and purchase verification remain distinct under DEC-IDENTITY-001. Existing individual accountability and business permission boundaries remain. **Approved (DEC-ID-008):** distributors act only within the authorised business/channel relationship; **R03 design:** distinguish distributor organisation, its authorised representatives and scoped channel/service actors from business owners and customers; no implicit access to another business or consumer history. **Approved (DEC-LOY-020):** an organisation may hold its own permanent loyalty identity and code, managed by authorised, individually accountable representatives. No personal verification delegation or shared account. Exact representative grant, revocation, conflict and consent model remain R03 work. This is documentation only, under DEC-GOV-012 / DEC-LOY-021 and the [strategic record](../../00-governance/11THONUS-STRATEGY-001.md). No engineering authority. Where historical text conflicts with these approved directions, the decisions govern.
+
 
 # 11thONUS
 
@@ -42,15 +45,13 @@ Every user shall receive only the permissions necessary to perform their role.
 
 ## AP-002 - Individual Accountability
 
-Every business user shall operate through an individual account.
+Every business user or authorised representative shall act as an individually accountable named actor, with authority scoped to the business or organisation. An authorised host may authenticate and convey the actor's verified assertion; no separate 11thONUS login is required solely for integrated participation.
 
 Shared staff or manager accounts are not permitted.
 
 ## AP-003 - Separation of Customer and Business Identity
 
-A customer account and a business account are distinct.
-
-A person may hold both identities, but permissions must remain separate.
+Permanent loyalty participant identity and business identity are distinct from authentication accounts and from one another. A person may hold both contexts, but permissions must remain separate. An organisation's loyalty identity is distinct from the representative's personal identity. Integrated participants may use their authorised host relationship without a standalone 11thONUS account.
 
 Example:
 
@@ -62,7 +63,7 @@ Their customer activity must not be accessible through their business role.
 
 The business owner may delegate operational permissions but remains responsible for:
 
-- subscription;
+- authorised commercial relationship obligations (not deferred subscription tiers);
 - ownership;
 - staff access;
 - business settings;
@@ -74,7 +75,7 @@ The business owner may delegate operational permissions but remains responsible 
 
 No business owner, manager, staff member or super administrator may verify a purchase on behalf of a customer as part of the normal workflow.
 
-Customer verification must come from the registered customer account owner.
+Verification must come from the entitled individual beneficiary personally or an individually accountable representative expressly authorised to act for the organisational beneficiary, including via an authorised host that conveys the verified actor, beneficiary and scope. A host/distributor assertion is not independent verification authority; a quoted code, telephone match, purchaser status or business/staff/admin role alone cannot verify. No business/distributor self-verification, shared credentials or silent permission escalation. Exact representative grant/revocation/conflict and host assertion mechanics remain gated under DEC-LOY-020 and DEC-ID-007/008; the existing approved verification and independently accountable actor rules remain.
 
 ## AP-006 - No Silent Permission Escalation
 
@@ -102,7 +103,7 @@ Deactivation or account deletion must not remove prior commercial or audit recor
 
 ## 3.1 One Person, One Platform Identity
 
-Each natural person should have one primary 11thONUS user identity.
+Each natural person should have one primary 11thONUS user identity. Loyalty participation also follows DEC-ID-007: one permanent participant identity and reusable Loyalty Number, with telephone as primary matching reference; integrated participation does not require a separate user account. Matching is not authentication or membership authority. Organisational beneficiary identity and delegation remain R02-D03.
 
 That identity may be associated with one or more role contexts.
 
@@ -154,7 +155,7 @@ This ID must not change when:
 
 ## 3.5 Public Customer Loyalty Number
 
-Customers shall also receive a public loyalty number.
+Participants shall receive or reuse one public loyalty number across authorised experiences, tied to the permanent identity (DEC-ID-007).
 
 This number:
 
@@ -184,11 +185,11 @@ The QR code should resolve to an internal customer lookup process.
 
 ## 4.1 Customer Account
 
-Represents the registered loyalty participant.
+Represents an optional standalone account of the permanent loyalty participant; integrated participants need no standalone account. Authentication and loyalty identity are distinct.
 
 ## 4.2 Business Account
 
-Represents the legal or commercial entity subscribed to 11thONUS.
+Represents the legal or commercial entity with one permanent 11thONUS business identity (DEC-ID-008), independent of distributor or channel relationships. The business retains ownership of its Reward Programs and records; integrated adoption requires no separate login solely for that purpose. Existing owner responsibility, member accountability and permissions remain. Distributor authorisation is a separate scoped relationship, not owner or member status by default.
 
 ## 4.3 Business Membership Account
 
@@ -256,24 +257,24 @@ A customer may not:
 
 ## 5.4 Customer Account Ownership
 
-The registered customer owns control of their customer identity.
+The individual beneficiary owns their permanent loyalty identity; an organisational identity belongs to the organisation, not its representative. Protected access is limited to the entitled actor within authorised scope.
 
-The loyalty number may be shared, but account access may not.
+The loyalty number may be shared where permitted by the programme, but protected access and verification authority may not.
 
-Only the registered customer may verify purchases recorded against the account.
+Only the beneficiary may verify purchases recorded against its loyalty identity: the individual holder personally, or an authorised accountable representative acting for the organisational holder (DEC-LOY-020; detailed authority pending R03).
 
-## 5.5 Friends and Family Contributions
+## 5.5 Shared and Referral Contributions
 
-Where a business allows shared loyalty-number use:
+Where the applicable Reward Program version permits shared or referred purchase attribution (DEC-LOY-007 / DEC-LOY-020):
 
 - Another person makes an eligible purchase.
-- That person quotes the registered customer's loyalty number.
-- The business records the purchase against the registered customer's account.
-- The registered customer sees the purchase as pending.
-- The registered customer approves, rejects or disputes it.
+- That person quotes the eligible beneficiary's loyalty number.
+- The business records the purchase against the beneficiary's permanent loyalty identity, not a new account.
+- The entitled beneficiary sees the purchase as pending through an authorised experience.
+- The entitled individual or authorised organisational representative approves, rejects or disputes it, under AP-005.
 - The purchase contributes only after verification.
 
-The person making the purchase does not gain access to the customer account.
+The person making the purchase does not gain protected access or verification authority merely by quoting the code.
 
 # 6\. Business Owner Role
 
@@ -300,7 +301,7 @@ The business owner may:
 - complete business onboarding;
 - manage business profile;
 - manage business contact details;
-- select and change subscription plan;
+- manage the authorised commercial relationship within the applicable owner permissions (subscription-tier selection is deferred);
 - view billing status;
 - manage payment methods where supported;
 - create, edit, activate and deactivate Reward Programs;
@@ -354,7 +355,7 @@ The owner is responsible for:
 - lawful use of customer data;
 - reward fulfillment;
 - internal reconciliation;
-- subscription compliance;
+- authorised commercial relationship obligations;
 - dispute handling;
 - staff deactivation after departure.
 
@@ -398,7 +399,7 @@ A default manager role may:
 
 A manager may not, unless specifically granted:
 
-- change subscription;
+- change commercial relationship within granted scope;
 - transfer ownership;
 - close the business account;
 - appoint another owner;
@@ -449,7 +450,7 @@ Staff may not:
 
 - create Reward Programs;
 - change product rules;
-- manage subscriptions;
+- manage the commercial relationship;
 - manage business owners;
 - manage platform settings;
 - approve customer verification;
@@ -496,7 +497,7 @@ A super administrator may:
 - view businesses;
 - approve or review business onboarding;
 - suspend or restore businesses;
-- manage subscription plans;
+- administer commercial standing and settlement only within existing Platform Administrator commercial authority (no subscription-plan management at launch);
 - manage countries;
 - manage currencies;
 - manage platform configuration;
@@ -567,7 +568,7 @@ These roles are not required in the first MVP unless operationally necessary.
 | View all business transactions | No                 | Limited       | Configurable  | Yes               | Support access          |
 | Process redemptions            | No                 | Configurable  | Yes           | Yes               | No by default           |
 | Reverse transactions           | No                 | No by default | Configurable  | Yes               | Controlled support only |
-| Manage subscription            | No                 | No            | No by default | Yes               | Yes                     |
+| Manage authorised commercial relationship | No | No | No by default | Owner scope only | Governed Platform Administrator scope only |
 | Configure fraud rules          | No                 | No            | Configurable  | Yes               | Global only             |
 | Transfer business ownership    | No                 | No            | No            | Yes               | Controlled support      |
 | Suspend business               | No                 | No            | No            | Self-suspend only | Yes                     |
@@ -623,7 +624,7 @@ Permissions should be grouped into:
 - edit profile;
 - edit fraud rules;
 - manage branches;
-- manage subscription;
+- manage commercial relationship within granted scope;
 - manage billing.
 
 ## 12.3 Permission Dependencies
@@ -684,7 +685,7 @@ The invited user must accept the invitation before becoming active.
 
 ## 13.3 Existing Users
 
-If the phone number or email already belongs to a user, the membership should attach to the existing platform identity.
+If the phone number or email matches a user, membership may attach to the existing platform identity only through the authorised invitation/acceptance and identity-resolution flow. Matching reference alone never grants membership or protected access. DEC-ID-007 is a loyalty recognition decision, not a change to staff authentication policy.
 
 ## 13.4 New Users
 
@@ -762,7 +763,7 @@ Such actions must follow a controlled verification process.
 
 ## 15.1 Ownership Rule
 
-The registered customer controls:
+The entitled individual beneficiary, or authorised organisational representative within scope, controls the following through an authorised experience (standalone account credentials only where such an account exists):
 
 - account credentials;
 - loyalty number;
@@ -778,7 +779,7 @@ Sharing a loyalty number does not transfer ownership.
 
 ## 15.3 Verification Authority
 
-Only the registered customer account may verify purchases.
+Only the entitled beneficiary may verify; an organisation acts through a separately authorised accountable representative. Code possession, a purchaser's identity or selling-business membership is not verification authority.
 
 ## 15.4 Phone Number Change
 
@@ -808,7 +809,7 @@ A business user may access only data belonging to businesses where they hold an 
 
 ## 16.2 Customer Isolation
 
-A customer may access only their own customer account.
+An individual may access only their own protected loyalty identity data; an organisational representative may access only the organisation's data within granted scope. Integrated access is subject to the same boundary.
 
 ## 16.3 Cross-Business Isolation
 
@@ -984,7 +985,7 @@ This section is accepted when the system design can demonstrate that:
 - Every user has an individual platform identity.
 - A user may hold multiple roles without data leakage.
 - Customer and business contexts remain separate.
-- Only the registered customer can verify purchases.
+- Only the entitled beneficiary can verify purchases (organisation through its authorised accountable representative; no personal delegation).
 - Sharing a loyalty number does not grant account access.
 - Owners can create and manage staff.
 - Owners can delegate selected permissions.
@@ -1006,7 +1007,7 @@ This section is accepted when the system design can demonstrate that:
 | BR-002  | Shared staff accounts are prohibited.                                                                       |
 | BR-003  | One user may hold multiple role contexts.                                                                   |
 | BR-004  | Customer and business role data shall remain isolated.                                                      |
-| BR-005  | Only the registered customer may verify purchases recorded against their loyalty account.                   |
+| BR-005  | Only the entitled beneficiary may verify purchases against its loyalty identity; organisational beneficiaries act through authorised accountable representatives.                   |
 | BR-006  | Sharing a loyalty number does not grant access to the loyalty account.                                      |
 | BR-007  | A business shall always have at least one active owner.                                                     |
 | BR-008  | Business owners control staff and manager access.                                                           |
@@ -1017,7 +1018,7 @@ This section is accepted when the system design can demonstrate that:
 | BR-013  | A business may access only business-related customer information.                                           |
 | BR-014  | A business may not access customer activity with other businesses.                                          |
 | BR-015  | Ownership transfer requires explicit acceptance and audit logging.                                          |
-| BR-016  | A quoted loyalty number identifies the registered customer but does not authenticate the person quoting it. |
+| BR-016  | A quoted loyalty number identifies the registered individual or organisational beneficiary but does not authenticate or authorise the person quoting it. |
 
 # 22\. Next Section
 

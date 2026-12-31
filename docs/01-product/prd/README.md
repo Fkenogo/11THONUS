@@ -1,6 +1,10 @@
+> **R05-B — 2026-12-30:** [Detailed reconciliation](../../05-implementation/11THONUS-REALIGN-001-R05-B-DETAILED-RECONCILIATION.md) records the current candidate: 934 requirement records, 35 commercial dispositions, 47 historical work packages mapped; no promotion of historical implementation/acceptance statuses. Independent R05-C review pending, engineering and qualification on HOLD. No merge or deployment authorised.
+
 # Product Requirements Document (PRD) — Index
 
-**Classification:** Authoritative Product · **Status:** Version 1.0, pre-freeze
+> **R05 / 2026-12-30:** [Governance reconciliation candidate](../../05-implementation/11THONUS-REALIGN-001-R05-PROGRAMME-GOVERNANCE-RECONCILIATION.md) preserves October item-specific DEC-LOY-019 and December independent earning DEC-LOY-021 (prior identifier corrected); no new approval or engineering.
+
+**Classification:** Authoritative Product · **Status:** historical Version 1.0 baseline with R02 realignment candidate (all four product dispositions Founder-approved; PR #320 not merged or independently reviewed). See the chapter-level R02 notes and the [strategic record](../../00-governance/11THONUS-STRATEGY-001.md). Existing chapter/requirement IDs preserved; technical mappings and implementation status remain subject to R03/R05. Engineering on hold.
 Eleven files: Stage 1 (foundation) + Stage 2 Sections 1–10. Do not merge chapters. Implementation phases refer to TRD Chapter 22 (Phases 0–16).
 
 **Companion document:** [Product Experience Principles](../product-experience-principles.md) — the product philosophy of *how 11thONUS should feel*, read before any wireframe, mockup, component, design system, or frontend implementation begins. Not a PRD chapter; sits alongside this folder at `01-product/`.

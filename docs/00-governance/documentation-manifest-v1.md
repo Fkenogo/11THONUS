@@ -1,3 +1,5 @@
+> **R05-B — 2026-12-30:** Add candidate R03/R04/R05 and R05-B to navigation; Constitution v1.2 candidate on PR #320, not merged; historical v1 manifest/readiness declaration preserved. [Detailed reconciliation](../05-implementation/11THONUS-REALIGN-001-R05-B-DETAILED-RECONCILIATION.md) records the current candidate: 934 requirement records, 35 commercial dispositions, 47 historical work packages mapped; no promotion of historical implementation/acceptance statuses. Independent R05-C review pending, engineering and qualification on HOLD. No merge or deployment authorised.
+
 > **Title:** 11thONUS Documentation Manifest — Version 1.0
 > **Version:** 1.0 · **Status:** Controlled reference · **Classification:** Working (governance record)
 > **Governing document:** 11thONUS Platform Constitution

@@ -4,6 +4,15 @@
 > **Source-of-truth path:** `docs/02-technical/trd/11-cloud-functions-and-domain-services.md`  
 > **Last controlled update:** 2026-08-07 (`F9B-DEC-001` — §11.35 error-category governance note added recording the Founder decision on Architecture Review Finding F9b: the governed error taxonomy remains the existing 14 categories, unchanged; non-idempotency identity conflicts continue to map to `VALIDATION_FAILED`, `IDEMPOTENCY_CONFLICT` stays reserved for genuine idempotency conflicts, no general `CONFLICT` category is introduced. Previously: 2026-07-16 (Phase 2 — relocated and renamed; metadata block added))
 
+> **R05 reconciliation / 2026-12-30 (candidate):** Target same-item allocation independent of redemption, admission and durable completion evidence; provider-specific callables baseline only. Q-01/Q-02/Q-08. See [R05 reconciliation register](../../05-implementation/11THONUS-REALIGN-001-R05-PROGRAMME-GOVERNANCE-RECONCILIATION.md); historical body retained where incompatible, not new engineering authority.
+
+
+> **R05 authority reconciliation (2026-12-30):** DEC-LOY-019 is the Founder-approved October item-specific Circle decision from PR #311 (merged to the open Staff Counter branch, not main); DEC-LOY-021 is the December independent earning/redemption amendment originally mislabelled DEC-LOY-019 on PR #320. Each stream is business + permanent beneficiary + programme + qualifying item. No pooling across distinct items; one active earning Circle per item stream, independently outstanding rewards; different item streams may earn concurrently. Existing business-level capacity and item-specific reservation/grace apply. No engineering authority.
+
+
+> **R03 realignment notice (2026-12-30):** DEC-LOY-021 requires subsequent earning independent of redemption; earlier pending-until-redemption allocation is superseded. [R03 candidate](../11THONUS-REALIGN-001-R03-CAPABILITY-ARCHITECTURE.md) preserves verified-unit, commercial admission, permission and idempotency invariants while identifying adaptation; Firebase transport is not selected target.
+
+
 # 11thONUS
 
 # Technical Requirements Document
@@ -659,36 +668,11 @@ Potential outcome:
 - one reward becomes available;
 - remaining 3 units require a defined business rule.
 
-For the MVP, the default policy should be explicitly configured.
-
-Recommended MVP rule:
-
-Additional verified units shall not enter a new Loyalty Cycle until the current reward is redeemed.
-
-Those units shall remain recorded as unapplied verified units associated with the customer and Reward Program.
-
-Alternative rules may be introduced later through Rules Studio.
-
-This policy prevents silently losing legitimate units while preserving one open cycle per Reward Program.
+**Current direction (DEC-LOY-019/021, DEC-SUB-014/015):** the same qualifying item's admitted quantity completes at ten; the corresponding reward and durable completion/consumption identity are created once. With sufficient required new-position capacity the remaining quantity is eligible to progress the next Circle without waiting on redemption. Example 8 + 5 of one item -> 10 and 3/10, one reward and one consumption. No cross-item pooling. Exact overflow ordering, historic pending reconciliation, version binding and whole-record admission/grace interaction remain design/evidence items; no new partial-admission policy inferred.
 
 # 11.21 Pending Verified Unit Allocation
 
-Where verified units cannot yet be applied because a reward remains available, the Loyalty Domain shall track them as pending allocation.
-
-The system must not:
-
-- discard them;
-- merge them into another Reward Program;
-- create multiple active cycles in the MVP.
-
-Once the outstanding reward is redeemed:
-
-- close the completed cycle;
-- create the next cycle;
-- apply pending verified units in order;
-- determine whether another reward becomes available.
-
-This processing must be idempotent.
+Preserve all verified-unit provenance, immutable allocation history and item-specific sequence. The old hold-until-redemption rule (DEC-LOY-008) is superseded. Do not discard units, mix qualifying items/programmes, create multiple active Circles in the same item stream or let redemption create the next earning slot. Commercial pending admission is a distinct pre-admission purchase state, not reward-blocked verified progress. Existing whole-record hold and retry rules remain authoritative until expressly changed. Prior verified pending units require a governed migration/reconciliation plan, not automatic release or retroactive charge. Allocation and consumption must be idempotent.
 
 # 11.22 Purchase Rejection Flow
 

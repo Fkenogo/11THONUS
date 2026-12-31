@@ -4,6 +4,9 @@
 > **Source-of-truth path:** `docs/02-technical/trd/21-privacy-and-data-protection.md`  
 > **Last controlled update:** 2026-08-07 (`DEC-PROD-012` Option D — §21.11 annotated: gender not collected at MVP; section governs only a future gender-collecting governed release). Previously: 2026-07-16 (Phase 2 — relocated and renamed; metadata block added)
 
+> **R05 reconciliation / 2026-12-30 (candidate):** Minimise phone/reference sharing; distinguish participant, actor, programme, distributor and payer; data retention and partner processing assessment before operational qualification. Q-03/Q-06/Q-07. See [R05 reconciliation register](../../05-implementation/11THONUS-REALIGN-001-R05-PROGRAMME-GOVERNANCE-RECONCILIATION.md); historical body retained where incompatible, not new engineering authority.
+
+
 **11thONUS**
 
 **Technical Requirements Document**

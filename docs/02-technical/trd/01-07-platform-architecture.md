@@ -4,6 +4,14 @@
 > **Source-of-truth path:** `docs/02-technical/trd/01-07-platform-architecture.md`  
 > **Last controlled update:** 2026-07-16 (Phase 2 — relocated and renamed; metadata block added)
 
+> **R05-B authority clarification:** DEC-DATA-008 already approves PostgreSQL as authoritative durable transactional datastore, with Cloud SQL for PostgreSQL the previously approved preferred server-side managed host/access direction. The mixed Firebase/PostgreSQL implementation is a transition baseline, not approved dual authoritative target. Neon/Cloudflare evaluation candidates require a governed comparison and new disposition if selected; no automatic supersession, provisioning or migration. DEC-AUTH-002 already approves a separately controlled external managed IdP boundary (Firebase Auth is not the target) and DEC-SEC-004/005 TOTP-only internal Administrator recovery invariants remain binding, including R5 confirmed provider-session revocation before factor removal, R7 exact enrollment/stale replacement protection, no bypass, no self-approval. Project AUTH-ARCH-003 (PR #243) records Supabase Auth self-hosted qualification preference, Keycloak fallback/control, Auth0 incomplete/not selected; Miledge WorkOS preferred managed candidate is a proposed comparison, not automatic supersession. No provider chosen; MOA applicability and any change to prior project-specific policy require explicit reconciliation.
+
+> **R05 reconciliation / 2026-12-30 (candidate):** Replace target domain assumptions with R03 logical boundaries; no separate service per capability; platform owns business, programme, item stream and commercial truth. See [R05 reconciliation register](../../05-implementation/11THONUS-REALIGN-001-R05-PROGRAMME-GOVERNANCE-RECONCILIATION.md); historical body retained where incompatible, not new engineering authority.
+
+
+> **R03 realignment notice (2026-12-30):** DEC-GOV-012 expands the mandate to independent reusable loyalty infrastructure. [R03 candidate](../11THONUS-REALIGN-001-R03-CAPABILITY-ARCHITECTURE.md) proposes logical boundaries; prior standalone/Firebase-deployment assumptions are historical where incompatible. No new provider or technical freeze.
+
+
 **11thONUS**
 
 **Technical Requirements Document (TRD)**
@@ -173,7 +181,7 @@ No domain shall directly manipulate another domain's internal state.
 
 **Platform Domains**
 
-> **Domain-model note (Phase 1 consolidation, 16 July 2026):** This chapter originally described twelve domains. The approved final domain model contains **fifteen** domains (TRD Chapter 23 §23.7 and TRD Consolidation Audit §5): Identity, Commerce Knowledge, Rules, **Reward Programs**, Purchase, Loyalty, Reward, Trust, Notification, Reporting, Search, **Subscription**, **Integration**, Administration and Intelligence (future). The three domains previously missing from this chapter are defined below (Domains 13–15), and Administration no longer owns Subscriptions. Where any earlier wording in this chapter conflicts with TRD Chapter 23 §23.7, Chapter 23 governs.
+> **Domain-model note (R05-C-CORR-001, 2026-12-30):** Fifteen logical domains are retained from the Phase 1 consolidation; DEC-SUB-014/015 supersede the former Subscription Domain with Commercial ownership. Current domain model: Identity, Commerce Knowledge, Rules, Reward Programs, Purchase, Loyalty, Reward, Trust, Notification, Reporting, Search, Commercial, Integration, Administration and Intelligence (future). Chapter 23 §23.7–23.8 and Canonical Reference reflect this amendment. Historical subscription terminology and physical path examples are not target or engineering authority.
 
 11thONUS Platform
 
@@ -209,7 +217,7 @@ Notification
 
 Reporting
 
-Subscription
+Commercial
 
 Integration
 
@@ -301,7 +309,7 @@ Verification Rules
 
 Country Rules
 
-Subscription Rules
+Commercial Rules (historical subscription rules superseded where conflicting)
 
 Notification Rules
 
@@ -499,7 +507,7 @@ Rules Studio
 
 Platform Monitoring
 
-Note: Administration provides operational interfaces only. Subscriptions are owned by the dedicated Subscription Domain (Domain 14; TRD Chapter 23 §23.8), and Administration does not own the authoritative business identity record (owned by Identity).
+Note: Administration provides operational interfaces only. Commercial owns business commercial records (Domain 14; TRD Chapter 23 §23.8), and Administration does not own the authoritative business identity record (owned by Identity).
 
 **Domain 12**
 
@@ -553,6 +561,13 @@ Commerce Knowledge owns the standard classifications; Reward Programs owns the b
 
 **Domain 14**
 
+**Commercial Domain**
+
+Current under DEC-SUB-014/015. Own business commercial accounts, capacity, reservations, consumption, price snapshots, settlement and audit. Consumption occurs once per eligible completed Circle; exactly three standard trial units; no redemption charge; preserve earned rewards and active-circle grace. Administration provides scoped operational interfaces; Integration owns external provider interfaces. See TRD17 §17.0. No subscription tier or payment provider approved for launch.
+
+<details>
+<summary>Historical Phase 1 Subscription Domain (superseded where conflicting)</summary>
+
 **Subscription Domain**
 
 *(Added during Phase 1 consolidation per TRD Chapter 23 §23.7–23.8 and TRD Consolidation Audit §5.4.)*
@@ -577,6 +592,8 @@ Billing Obligations
 
 Administration provides billing support interfaces; Integration owns payment-provider adapters and callbacks.
 
+</details>
+
 **Domain 15**
 
 **Integration Domain**
@@ -599,7 +616,7 @@ Provider References and Status Mapping
 
 Dead-Letter Queues
 
-Notification, Subscription and future Wallet services consume Integration interfaces; they do not own provider adapters.
+Notification, Commercial and future Wallet services consume Integration interfaces; they do not own provider adapters.
 
 **Chapter 5**
 
@@ -676,8 +693,8 @@ This event-driven model ensures that domains remain independent while working to
 | Search             | Discovery                       | Commerce Knowledge                   |
 | Notification       | Messaging                       | Reward, Purchase, Integration        |
 | Reporting          | Analytics                       | All domains                          |
-| Subscription       | Plans, entitlements, subscriptions, invoices, billing obligations | Identity, Integration |
-| Integration        | Provider adapters, webhooks, external requests | (consumed by Notification, Subscription) |
+| Commercial | Business accounts, capacity, reservations, consumption, price snapshots, commercial settlement and audit | Identity, Integration |
+| Integration        | Provider adapters, webhooks, external requests | (consumed by Notification, Commercial) |
 | Administration     | Platform Governance             | All domains                          |
 | Intelligence       | Recommendations                 | Reporting, Trust, Commerce Knowledge |
 
@@ -753,7 +770,7 @@ reporting/
 
 search/
 
-subscription/
+commercial/ (logical target; historical `subscription/` path is not a migration or rename instruction)
 
 integration/
 

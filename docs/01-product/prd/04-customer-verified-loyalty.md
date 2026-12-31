@@ -2,7 +2,13 @@
 > **Version:** 1.0 · **Status:** Draft for review (pre-freeze) · **Classification:** Authoritative Product  
 > **Governing document:** 11thONUS Platform Constitution  
 > **Source-of-truth path:** `docs/01-product/prd/04-customer-verified-loyalty.md`  
-> **Last controlled update:** 2026-07-16 (Phase 4 — §19 gained IDs FR-CVLE-001..013 per DEC-GOV-006; no wording changed)
+> **Last controlled update:** 2026-12-30 (R02-D03 / DEC-LOY-020 — Founder-approved individual and organisational referral participation; documentation only). Prior: 2026-12-30 (11THONUS-REALIGN-001 / R02 candidate; documentation only). Prior: 2026-07-16 (Phase 4 — §19 gained IDs FR-CVLE-001..013 per DEC-GOV-006; no wording changed)
+
+> **R05 authority reconciliation (2026-12-30):** DEC-LOY-019 is the Founder-approved October item-specific Circle decision from PR #311 (merged to the open Staff Counter branch, not main); DEC-LOY-021 is the December independent earning/redemption amendment originally mislabelled DEC-LOY-019 on PR #320. Each stream is business + permanent beneficiary + programme + qualifying item. No pooling across distinct items; one active earning Circle per item stream, independently outstanding rewards; different item streams may earn concurrently. Existing business-level capacity and item-specific reservation/grace apply. No engineering authority.
+
+
+> **R02 realignment candidate — 2026-12-30.** **Approved:** fixed 10+1, independent earning and reward lifecycles; capacity admission and earned-reward protection are unchanged. Preserve one active earning circle per beneficiary/programme/qualifying item, multiple available rewards, authoritative verification and immutable history. Exact overflow mechanics remain unresolved. This is documentation only, under DEC-GOV-012 / DEC-LOY-021 and the [strategic record](../../00-governance/11THONUS-STRATEGY-001.md). No engineering authority. Where historical text conflicts with these approved directions, the decisions govern.
+
 
 # 11thONUS
 
@@ -53,7 +59,7 @@ The following terms become official platform terminology.
 
 ## Reward Program
 
-A business-defined loyalty program.
+A business-defined grouping of one or more qualifying-item loyalty offers. Distinct items never pool into a Circle (DEC-LOY-019).
 
 Examples:
 
@@ -67,7 +73,7 @@ Regular Coffee
 
 ## Verified Unit
 
-A qualifying unit that has been verified by the registered customer.
+Verified quantity of one specific qualifying item, verified by the entitled beneficiary under governed verification/admission.
 
 One verified coffee
 
@@ -91,25 +97,7 @@ Not receipts.
 
 ## Loyalty Cycle
 
-A complete earn-and-redeem cycle within one Reward Program.
-
-Example
-
-Cycle 1
-
-10 Verified Units
-
-↓
-
-Reward Available
-
-↓
-
-Reward Redeemed
-
-↓
-
-Cycle 2 begins.
+An earning circle for exactly one qualifying item within one Reward Program, completed at ten admitted verified units of that item. The On Us reward corresponds to the qualifying item. Reward entitlement and redemption are separate lifecycles. Cycle 1 reaches ten and earns one reward and one commercial consumption; Cycle 2 can earn on the next admitted qualifying purchase while Cycle 1's reward remains available.
 
 ## Reward Available
 
@@ -131,7 +119,7 @@ Progress never mixes between Reward Programs.
 
 ### CVLE-002
 
-Every customer maintains independent Loyalty Cycles for every Reward Program.
+Every beneficiary maintains independent Loyalty Cycles for each qualifying item in each Reward Program.
 
 ### CVLE-003
 
@@ -151,7 +139,7 @@ Disputed Units never contribute until resolved.
 
 ### CVLE-007
 
-Redeeming a reward starts the next Loyalty Cycle.
+Reaching ten Verified Units completes earning; the next earning circle progresses independently of redemption, subject to commercial admission.
 
 ### CVLE-008
 
@@ -227,7 +215,7 @@ Archived
 
 # 6\. Loyalty Cycle Structure
 
-Each customer has an independent Loyalty Cycle.
+Each beneficiary has an independent Loyalty Circle track for each qualifying item in each Reward Program.
 
 Example
 
@@ -331,19 +319,9 @@ This applies equally to:
 - laundry items
 - any qualifying unit defined by the business.
 
-# 9\. Shared Loyalty Number Rules
+# 9\. Shared and Referral Loyalty Number Rules
 
-Where enabled:
-
-Another person may quote the registered customer's loyalty number.
-
-The business records the qualifying units.
-
-The registered customer verifies those units.
-
-Only after verification do they become Verified Units.
-
-The person making the purchase never owns the loyalty progress.
+Under DEC-LOY-020 and DEC-LOY-007, personal, shared or referred qualifying sales may be attributed to an individual or organisational code holder where the applicable Reward Program permits. The selling business or authorised channel records the qualifying purchase; its beneficiary verifies it (organisation through an authorised accountable representative, authority mechanism pending R03). Only verified and commercially admitted units contribute. The purchaser does not gain the beneficiary's account access or loyalty progress from quoting the code. Referral alone is not a qualifying sale and no automatic double attribution is allowed. Exact attribution, eligible event and correction rules remain R03 reconciliation.
 
 # 10\. Reward Calculation
 
@@ -499,23 +477,7 @@ Customers should always understand which version governed a completed cycle.
 
 # 17\. Cycle Completion
 
-A Loyalty Cycle is complete only after:
-
-Required Verified Units achieved
-
-↓
-
-Reward Available
-
-↓
-
-Reward Redeemed
-
-↓
-
-Cycle Closed
-
-A reward that is available but never redeemed remains an open cycle.
+Earning is complete when ten admitted Verified Units are reached; one reward becomes available and one commercial consumption unit is recorded. The earned reward remains independently available until an authorised state transition under existing policy. Redemption neither opens nor gates the next earning circle. Preserve one active earning circle per beneficiary/programme/qualifying item, existing version binding and purchase provenance. Exact multi-quantity overflow allocation, ordering and capacity edge cases require R03 reconciliation; do not apply the superseded hold-until-redemption rule.
 
 # 18\. Engine Integrity
 
@@ -607,7 +569,7 @@ Rejected Units never contribute.
 
 BR-040
 
-Every Reward Program maintains independent Loyalty Cycles.
+Every Reward Program maintains independent Loyalty Cycles per beneficiary and qualifying item; no cross-item pooling.
 
 BR-041
 
@@ -615,7 +577,7 @@ Verified Units never move between Reward Programs.
 
 BR-042
 
-Redeeming a reward begins the next Loyalty Cycle.
+The next earning circle can progress independently of redemption, subject to commercial admission.
 
 BR-043
 

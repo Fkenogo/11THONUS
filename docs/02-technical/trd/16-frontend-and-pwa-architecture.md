@@ -4,6 +4,9 @@
 > **Source-of-truth path:** `docs/02-technical/trd/16-frontend-and-pwa-architecture.md`  
 > **Last controlled update:** 2026-07-16 (Phase 2 — relocated and renamed; metadata block added)
 
+> **R05 reconciliation / 2026-12-30 (candidate):** Preserve accepted independent experiences and co-branded integrated scope; no obligatory separate account; Firebase SDK and subscription screens baseline/historical. Q-01/Q-03/Q-04. See [R05 reconciliation register](../../05-implementation/11THONUS-REALIGN-001-R05-PROGRAMME-GOVERNANCE-RECONCILIATION.md); historical body retained where incompatible, not new engineering authority.
+
+
 # 11thONUS
 
 # Technical Requirements Document

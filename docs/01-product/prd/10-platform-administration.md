@@ -2,7 +2,10 @@
 > **Version:** 1.0 · **Status:** Draft for review (pre-freeze) · **Classification:** Authoritative Product  
 > **Governing document:** 11thONUS Platform Constitution  
 > **Source-of-truth path:** `docs/01-product/prd/10-platform-administration.md`  
-> **Last controlled update:** 2026-07-16 (Phase 4 — §19 FR-RP-001..008 renamed to FR-RBAC-001..008 per DEC-GOV-006; no wording changed)
+> **Last controlled update:** 2026-12-30 (R02-D04 / DEC-SUB-015 — distributor commercial arrangements and fixed three-unit trial; documentation only). Prior: 2026-12-30 (R02-D02 / DEC-ID-008 — Founder-approved business identity and distributor participation; documentation only). Prior: 2026-12-30 (11THONUS-REALIGN-001 / R02 candidate; documentation only). Prior: 2026-07-16 (Phase 4 — §19 FR-RP-001..008 renamed to FR-RBAC-001..008 per DEC-GOV-006; no wording changed)
+
+> **R02 realignment candidate — 2026-12-30.** **Approved:** preserve sole launch Platform Administrator and explicit non-authorisation boundaries under DEC-SUB-014/DEC-GOV-011; no differentiated operator RBAC or business loyalty control introduced. **Approved (DEC-ID-008):** distributors may onboard and manage authorised loyalty functions for a business; existing Platform Administrator canonical activation and owner authority remain unchanged. **Approved (DEC-SUB-015):** direct or authorised distributor-managed funding and settlement under separate agreements, business-level authoritative records and exactly 3 standard trial units; no extension or new commercial privilege inferred. **R03 design:** scoped distributor administration, business/channel authorisation, revocation, dispute/support routing and commercial reporting. Partner onboarding, credential management, data access, review and operational roles require explicit design/decision; DEC-GOV-007 remains open. No production or provider selection. This is documentation only, under DEC-GOV-012 / DEC-LOY-021 and the [strategic record](../../00-governance/11THONUS-STRATEGY-001.md). No engineering authority. Where historical text conflicts with these approved directions, the decisions govern.
+
 
 # 11thONUS
 
