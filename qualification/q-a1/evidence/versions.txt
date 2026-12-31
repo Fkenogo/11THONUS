@@ -20,4 +20,6 @@ esbuild 0.28.2
 @embedded-postgres/darwin-arm64 16.16.0-beta.19
 pg 8.22.0
 firebase-admin 13.10.0
+firebase-tools 15.24.0
+cloud-firestore-emulator 1.21.0
 5dea15606b9bed60ddc845a2aa075dfbb68e846f86ebbdcfd8ab2641b3167e2e  pnpm-lock.yaml

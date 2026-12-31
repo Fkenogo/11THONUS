@@ -14,12 +14,12 @@ This report describes what the existing engine on main does. It makes no claim a
 - **Workerd lanes (L3, L4) cannot run any command that needs Firestore.** Recording, redemption and the held-purchase processor wiring are BLOCKED.
 - **The existing suites are not clean through transaction pooling** because of a test, not the engine.
 
-| Lane | Path | PASS | FAIL | BLOCKED | N/A |
-|---|---|---|---|---|---|
-| L1 | Node 20, direct PostgreSQL | 18 | 4 | 2 | 6 |
-| L2 | Node 20, PgBouncer transaction mode | 22 | 6 | 2 | 0 |
-| L3 | workerd, direct PostgreSQL | 21 | 1 | 2 | 6 |
-| L4 | workerd, PgBouncer transaction mode | 27 | 0 | 3 | 0 |
+| Lane | Path                                | PASS | FAIL | BLOCKED | N/A |
+| ---- | ----------------------------------- | ---- | ---- | ------- | --- |
+| L1   | Node 20, direct PostgreSQL          | 18   | 4    | 2       | 6   |
+| L2   | Node 20, PgBouncer transaction mode | 22   | 6    | 2       | 0   |
+| L3   | workerd, direct PostgreSQL          | 21   | 1    | 2       | 6   |
+| L4   | workerd, PgBouncer transaction mode | 27   | 0    | 3       | 0   |
 
 ## Findings
 
@@ -37,7 +37,7 @@ Every terminate, lost-acknowledgement and (L2) drop fault ended the engine proce
 `40P01` errors appeared in record, verify and redeem at every load profile in the full runs, including pilot (L1 5 errors, L2 6). The PostgreSQL log extract is in `evidence/probe/deadlocks.txt`. The recurring shape: recording locks the reward programme row and then its version row `FOR UPDATE`; a first verification or redemption inserting a loyalty cycle takes foreign-key share locks on the same two rows.
 
 - The lock-order explanation is read from the log and the code. It has not been confirmed by a controlled two-transaction reproduction.
-- A targeted burst of 3,200 concurrent record and first-verification requests per Node lane did **not** reproduce it. The load profiles do (`harness/lane.sh L1 --diagnose`), but not on every run: the pilot re-run had none.
+- Targeted bursts of concurrent record, redeem and verify requests did **not** reproduce it. That trial case and its output were not retained, so it is not evidence either way. The load profiles do reproduce it (`harness/lane.sh L1 --diagnose`), but not on every run: the pilot re-run had none. `evidence/probe/deadlocks.txt` was extracted from the local server log with a one-off script; no committed command regenerates it.
 - A deadlocked request was rolled back whole. No integrity violation resulted.
 
 ### F3. Firestore cannot run in workerd (L3, L4)
@@ -63,16 +63,16 @@ Latency is observation only, on one 8-CPU, 16 GB laptop with the load generator,
 
 ## Method
 
-| Item | Value |
-|---|---|
-| Base | `e7b9447d4e3a3e83fc8897339a593462b766f542` |
-| Versions and digests | [evidence/versions.txt](evidence/versions.txt) |
-| Fixed before run | [config/plan.json](config/plan.json): seed 20261231, 100 repetitions per concurrency case and fault point |
-| Commercial gate | `admissionGateMode: "enforce"` with `createCommercialAdmissionPort()`; unmodified reconciliation with `admissionEarmarkResolver` until `unprojectedRewardCount` is 0 |
-| Positive evidence | C3 per Node lane: 100 redemptions, 100 charged units, 0 claims added by redemption. C4: 300 holds, 300 releases, 500 admissions |
-| Fault injection | Outside the engine: a wire proxy holds or drops at `COMMIT`; a harness-only deferred trigger on an advisory lock, in the disposable case database, holds the server inside `COMMIT`. A run counts only when the harness observed the fault point |
-| Integrity checks | Shown able to fail on a corrupted copy in every lane (`CHECKS:detect-corruption`) |
-| Existing behaviour labels | LEGACY table in the matrix; a LEGACY pass is not target compliance |
+| Item                      | Value                                                                                                                                                                                                                                            |
+| ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Base                      | `e7b9447d4e3a3e83fc8897339a593462b766f542`                                                                                                                                                                                                       |
+| Versions and digests      | [evidence/versions.txt](evidence/versions.txt)                                                                                                                                                                                                   |
+| Fixed before run          | [config/plan.json](config/plan.json): seed 20261231, 100 repetitions per concurrency case and fault point                                                                                                                                        |
+| Commercial gate           | `admissionGateMode: "enforce"` with `createCommercialAdmissionPort()`; unmodified reconciliation with `admissionEarmarkResolver` until `unprojectedRewardCount` is 0                                                                             |
+| Positive evidence         | C3 per Node lane: 100 redemptions, 100 charged units, 0 claims added by redemption. C4: 300 holds, 300 releases, 500 admissions                                                                                                                  |
+| Fault injection           | Outside the engine: a wire proxy holds or drops at `COMMIT`; a harness-only deferred trigger on an advisory lock, in the disposable case database, holds the server inside `COMMIT`. A run counts only when the harness observed the fault point |
+| Integrity checks          | Shown able to fail on a corrupted copy in every lane (`CHECKS:detect-corruption`)                                                                                                                                                                |
+| Existing behaviour labels | LEGACY table in the matrix; a LEGACY pass is not target compliance                                                                                                                                                                               |
 
 Reproduce from a clean checkout (macOS arm64):
 
@@ -84,7 +84,7 @@ cd qualification/q-a1 && npx pnpm@9.15.9 install --ignore-workspace --frozen-loc
 ./harness/stack.sh start
 ./harness/existing-suites.sh L1          # and L2; ./harness/l2-isolated.sh for per-file L2
 ./harness/lane.sh L1                     # one lane; L2, L3, L4 likewise. ./harness/all-lanes.sh runs all four
-node harness/matrix.mjs
+node harness/matrix.mjs && npx prettier --write evidence/MATRIX.md
 ./harness/stack.sh stop
 ```
 
@@ -100,10 +100,20 @@ The release brief asked for these to be classified before the run; this was done
 
 ## Limitations
 
+- **Connection limits were not evaluated by the harness.** Peak server backends were sampled but never compared with a limit. L4 peaked at 41 against a PgBouncer `default_pool_size` of 40; the cause was not investigated, so the brief's "never above pool size" condition is **not demonstrated** for L4.
+- **Consistency between Firestore records and PostgreSQL was not checked.** The integrity queries are PostgreSQL only.
+- Some verdict rules are lenient and could hide a failure: same-key errors in C1, processor failures in C4, retry counts in C6, and the accepted-refusal pattern. The reviewer found no case of this in the committed evidence.
+- Isolation sampling does not cover the Firebase CLI or the Firestore emulator process.
+- Results vary between runs. In the review re-run `LOAD:pilot` passed on L1 and L2, and the serial L2 suites had 20 failures (703 passed, 23 skipped), against 45 here. The number of failures from F4 depends on which clients receive the affected pooled connection.
+- Lint and format fixes were applied to the harness, and Prettier reformatted the evidence JSON and Markdown (whitespace only), after the full runs. The harness was then re-checked with 3-repetition smoke runs, not repeated at full size.
 - Fixtures do not include duplicate or recycled telephone numbers, an organisation, separate manager and staff users, platform administrators, two programmes with items A and B, rejected purchases or trial capacity, all of which release brief §5 lists. The harness cases do not exercise those behaviours.
 - Node 22.23.2 hosted wrangler and miniflare, which require it. The engine ran on Node 20 (L1, L2) and workerd (L3, L4).
 - One executor process for Node lanes; multi-instance behaviour was not tested.
 - L3 and L4 characterise verification, held-purchase re-evaluation and reconciliation only.
+
+## Cleanup
+
+The stack is stopped after each session and ports 55431 to 55438 have no listeners. Databases live under the git-ignored `.local/` directory, which is retained with the worktree. No container, hosted resource or system-wide package was created.
 
 ## START-01 and PRG-01
 

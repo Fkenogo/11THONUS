@@ -1,3 +1,4 @@
+/* global process, URL */
 import { createRequire } from "node:module";
 const require = createRequire(new URL("../../../functions/package.json", import.meta.url));
 const { Client } = require("pg");

@@ -5,9 +5,15 @@
   "faultRepetitionsPerPoint": 100,
   "nodeExecutor": { "processes": 1, "poolMax": 10, "poolMaxCodeDefault": 3 },
   "workerExecutor": { "poolPerRequest": 1, "note": "workerd cannot share sockets across requests" },
-  "servers": { "postgresMaxConnections": 200, "pgbouncerDefaultPoolSize": 40, "pgbouncerMaxDbConnections": 80, "pgbouncerMaxClientConn": 2000 },
+  "servers": {
+    "postgresMaxConnections": 200,
+    "pgbouncerDefaultPoolSize": 40,
+    "pgbouncerMaxDbConnections": 80,
+    "pgbouncerMaxClientConn": 2000
+  },
   "load": {
-    "warmupSeconds": 10, "durationSeconds": 60,
+    "warmupSeconds": 10,
+    "durationSeconds": 60,
     "profiles": [
       { "name": "pilot", "clients": 20, "rps": 10 },
       { "name": "growing", "clients": 100, "rps": 50 },
@@ -16,6 +22,7 @@
     "mixNode": { "record": 0.5, "verify": 0.4, "redeem": 0.1 },
     "mixWorker": { "verify": 0.9, "reconcile": 0.1 },
     "keyContention": "10% of record/verify requests reuse the previous idempotency key",
-    "fixtureCustomers": 200, "purchaseQuantity": "1..5"
+    "fixtureCustomers": 200,
+    "purchaseQuantity": "1..5"
   }
 }

@@ -5,7 +5,7 @@
 # session state.
 set -uo pipefail
 source "$(dirname "${BASH_SOURCE[0]}")/../config/env.sh"
-out="$QA1/evidence/L2/isolated"; mkdir -p "$out"; : >"$out/summary.txt"
+out="$QA1/evidence/L2/isolated"; mkdir -p "$out"; : >"$out/summary.txt"; mkdir -p "$LOCAL/tmp"
 cd "$ROOT"
 files=$(cd functions && find src -name '*.postgres.test.ts' | sort)
 cat >"$LOCAL/tmp/l2iso.sh" <<EOS
